@@ -1,7 +1,7 @@
 # Learn section: how lessons are written
 
-The `/learn` section of attentionisallyouneed.in is a free course for students and for the author,
-who is a full-stack developer (PHP/Laravel, JS/React, 4+ years) learning design and AI/ML. Readers
+The `/learn` section of attentionisallyouneed.in holds the author's study notes, shared with students. The author is
+a full-stack developer (PHP/Laravel, JS/React, 4+ years) learning design and AI/ML. Readers
 may be beginners. Lessons must read as the author's own notes: first person ("I"), plain and warm.
 Never mention AI assistants, "Claude", "Anthropic" or "generated".
 
@@ -60,3 +60,21 @@ Case-study lessons (parking lot, LRU cache...) use instead: `## In one line`, `#
 - 700 to 1,200 words. Short paragraphs. Bold the one key phrase per section, not more.
 - No em dashes. No hype ("powerful", "game-changer", "seamless"). No emojis.
 - Link to related lessons with absolute paths, e.g. `[Open/Closed](/learn/lld/02-solid/02-open-closed)`.
+
+## HLD (high-level design) lessons
+
+HLD lessons are about whole systems, so code matters less and diagrams and numbers matter more.
+
+- Concept lessons use the normal lesson headings, but `## The problem` / `## The fix` become
+  `## The problem` (what breaks at scale, with numbers) and `## How it works` (the mechanism, with an
+  ASCII diagram in a ```text block). Code is optional: a short Python sketch only where it makes the idea
+  concrete (consistent hashing ring, token bucket, retry with backoff).
+- Always include rough numbers: requests per second, data size, latency (memory ~100 ns, SSD read
+  ~100 us, same-datacenter round trip ~0.5 ms, cross-continent ~150 ms). Show the arithmetic.
+- Name real tools as examples (Nginx, Redis, Kafka, PostgreSQL, Cassandra, S3, CloudFront,
+  Elasticsearch) without vendor marketing.
+- Case-study lessons use: `## In one line`, `## Requirements` (functional, non-functional, out of
+  scope), `## Estimates` (back-of-envelope), `## API`, `## Data model`, `## High-level design`
+  (ASCII diagram + walkthrough), `## Deep dives` (2-3 hard parts), `## Bottlenecks and trade-offs`,
+  `## Interview angle`. 1,200 to 1,800 words.
+- Word "course" is not used for the site; say "track" or "notes".

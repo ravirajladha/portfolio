@@ -1,7 +1,7 @@
 ---
 title: Your first local AI agent: Ollama + LangChain in 60 lines
 date: 2026-10-21
-tag: AI / ML
+tag: LLMs & Agents
 minutes: 8
 summary: An agent is just a loop: the model picks a tool, your code runs it, the result goes back in. Here is a working one that runs entirely on your laptop.
 ---

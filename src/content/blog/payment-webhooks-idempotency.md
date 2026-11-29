@@ -1,7 +1,7 @@
 ---
 title: Payment webhooks that never double-ship an order
 date: 2026-09-14
-tag: Software
+tag: Backend
 minutes: 7
 summary: Gateways retry. Networks duplicate. Lessons from high-volume e-commerce on verifying signatures and making every handler idempotent.
 ---

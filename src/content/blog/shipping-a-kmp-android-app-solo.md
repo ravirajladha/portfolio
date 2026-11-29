@@ -1,7 +1,7 @@
 ---
 title: Shipping an Android app solo, without Android Studio on my laptop
 date: 2026-11-22
-tag: Software
+tag: Mobile
 minutes: 6
 summary: How I build and ship Epoch, my AI/ML revision app: Kotlin Multiplatform, a FastAPI backend, APKs built by GitHub Actions and a self-hosted download page.
 ---

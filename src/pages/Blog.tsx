@@ -22,10 +22,10 @@ export default function Blog() {
 
       <Reveal>
         <Link className="lld-series learn-promo" to="/learn">
-          <p className="mono small lld-kicker">New · Learn section</p>
-          <h2>Free courses, starting with low-level design</h2>
-          <p className="muted">Foundations, SOLID, ten design patterns, lessons from my projects and classic interview problems, with runnable Python and progress saved in your browser. High-level design is next.</p>
-          <span className="post-more">Open the courses →</span>
+          <p className="mono small lld-kicker">Learn</p>
+          <h2>Study tracks: low-level and high-level design</h2>
+          <p className="muted">My design notes in order: OOP and SOLID, design patterns, building blocks of large systems, AI systems and classic interview problems.</p>
+          <span className="post-more">Open the tracks →</span>
         </Link>
       </Reveal>
 

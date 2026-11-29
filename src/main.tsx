@@ -12,6 +12,7 @@ import Admin from './pages/Admin'
 import { LearnHome, TrackPage, LessonPage } from './pages/Learn'
 import './styles.css'
 import './design.css'
+import './cinema.css'
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

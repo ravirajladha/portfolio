@@ -11,7 +11,7 @@ export type Lesson = {
   title: string; summary: string; minutes: number; level: string; body: string
 }
 export type Category = { track: string; slug: string; title: string; summary: string; lessons: Lesson[] }
-export type Track = { slug: string; title: string; summary: string; status: 'live' | 'soon'; categories: Category[]; lessons: Lesson[] }
+export type Track = { slug: string; title: string; summary: string; status: 'live' | 'soon'; order: number; categories: Category[]; lessons: Lesson[] }
 
 const files = import.meta.glob(['../content/learn/*/_track.md', '../content/learn/*/*/*.md'], { query: '?raw', import: 'default', eager: true }) as Record<string, string>
 
@@ -30,7 +30,7 @@ const pretty = (slug: string) => slug.replace(/^\d+-/, '').replace(/-/g, ' ').re
 const trackMap = new Map<string, Track>()
 const catMap = new Map<string, Category>()
 const getTrack = (slug: string) => {
-  if (!trackMap.has(slug)) trackMap.set(slug, { slug, title: pretty(slug), summary: '', status: 'live', categories: [], lessons: [] })
+  if (!trackMap.has(slug)) trackMap.set(slug, { slug, title: pretty(slug), summary: '', status: 'live', order: 99, categories: [], lessons: [] })
   return trackMap.get(slug)!
 }
 const getCat = (track: string, slug: string) => {
@@ -48,7 +48,7 @@ for (const [file, raw] of Object.entries(files).sort(([a], [b]) => a.localeCompa
   const { meta, body } = front(raw)
   if (parts.length === 2) {
     const t = getTrack(parts[0])
-    Object.assign(t, { title: meta.title ?? t.title, summary: meta.summary ?? '', status: meta.status === 'soon' ? 'soon' : 'live' })
+    Object.assign(t, { title: meta.title ?? t.title, summary: meta.summary ?? '', status: meta.status === 'soon' ? 'soon' : 'live', order: Number(meta.order) || 99 })
   } else if (parts[2] === '_category') {
     const c = getCat(parts[0], parts[1])
     Object.assign(c, { title: meta.title ?? c.title, summary: meta.summary ?? '' })
@@ -70,7 +70,7 @@ export const tracks: Track[] = [...trackMap.values()]
     t.lessons = t.categories.flatMap(c => c.lessons)
     return t
   })
-  .sort((a, b) => (a.status === b.status ? a.slug.localeCompare(b.slug) : a.status === 'live' ? -1 : 1))
+  .sort((a, b) => (a.status === b.status ? a.order - b.order || a.slug.localeCompare(b.slug) : a.status === 'live' ? -1 : 1))
 
 export const findTrack = (slug?: string) => tracks.find(t => t.slug === slug)
 

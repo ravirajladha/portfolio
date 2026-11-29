@@ -23,9 +23,9 @@ function Key({ label, x, z, w = 0.54, store }: { label: string; x: number; z: nu
   return (
     <group ref={group} position={[x, 0, z]}>
       <RoundedBox args={[w, 0.22, 0.54]} radius={0.07} smoothness={3} castShadow>
-        <meshStandardMaterial ref={mat} color="#3b1424" emissive="#ff5c8a" emissiveIntensity={0.05} roughness={0.45} />
+        <meshStandardMaterial ref={mat} color="#1d1d20" emissive="#d9b77e" emissiveIntensity={0.05} roughness={0.45} />
       </RoundedBox>
-      <Text position={[0, 0.115, 0]} rotation={[-Math.PI / 2, 0, 0]} fontSize={0.2} color="#ffd6e2" anchorX="center" anchorY="middle">
+      <Text position={[0, 0.115, 0]} rotation={[-Math.PI / 2, 0, 0]} fontSize={0.2} color="#e9e4da" anchorX="center" anchorY="middle">
         {label === ' ' ? '' : label}
       </Text>
     </group>
@@ -43,7 +43,7 @@ function Board({ store }: { store: KeyStore }) {
   return (
     <group ref={tilt}>
       <RoundedBox args={[6.7, 0.2, 2.75]} radius={0.12} position={[0, -0.18, 0.05]} receiveShadow>
-        <meshStandardMaterial color="#b0234f" roughness={0.35} metalness={0.2} />
+        <meshStandardMaterial color="#2b2b30" roughness={0.3} metalness={0.55} />
       </RoundedBox>
       {rows.map((row, r) =>
         [...row].map((k, i) => (
@@ -58,10 +58,10 @@ function Board({ store }: { store: KeyStore }) {
 export default function KeyboardHero({ store }: { store: KeyStore }) {
   return (
     <div className="keyboard-3d" aria-hidden="true">
-      <Canvas camera={{ position: [0, 3.2, 4.6], fov: 38 }} dpr={[1, 2]} shadows>
+      <Canvas camera={{ position: [0, 3.4, 5.2], fov: 44 }} dpr={[1, 2]} shadows>
         <ambientLight intensity={0.7} />
         <directionalLight position={[3, 6, 4]} intensity={1.6} castShadow />
-        <pointLight position={[-3, 2, -2]} intensity={6} color="#ff5c8a" />
+        <pointLight position={[-3, 2, -2]} intensity={4} color="#d9b77e" />
         <Float speed={2} rotationIntensity={0.15} floatIntensity={0.35}>
           <Board store={store} />
         </Float>

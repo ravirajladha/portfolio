@@ -32,7 +32,9 @@ export function Head({ n, title, eyebrow, look = 'chip', sub }: {
     >
       {look === 'num' && num && <span className="sh-ghost" aria-hidden="true">{num}</span>}
       <p className="sh-eyebrow"><i aria-hidden="true" />{eyebrow}</p>
-      <h2>{look !== 'num' && num && <span className="sh-n">{num}</span>}<span className="sh-t">{title}</span></h2>
+      <h2>{look !== 'num' && num && <span className="sh-n">{num}</span>}<motion.span className="sh-t" initial={{ opacity: 0, filter: 'blur(10px)', letterSpacing: '0.02em' }}
+        whileInView={{ opacity: 1, filter: 'blur(0px)', letterSpacing: '-0.035em' }} viewport={{ once: true }}
+        transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1], delay: 0.1 }}>{title}</motion.span></h2>
       {look === 'line' && (
         <motion.span className="sh-bar" aria-hidden="true"
           initial={{ scaleX: 0 }} whileInView={{ scaleX: 1 }} viewport={{ once: true }}

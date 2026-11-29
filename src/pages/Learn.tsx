@@ -33,9 +33,9 @@ export function LearnHome() {
   const { done } = useDone()
   return (
     <main className="article">
-      <Reveal><p className="preprint">Learn · free, for students and for me</p></Reveal>
-      <WordsIn text="Courses I'm building as I learn" />
-      <Reveal><p>Short lessons with runnable code, written in plain words with everyday examples. Each one ends with an interview answer. Your progress is saved in this browser, so you can pick up where you stopped, at home or at the office.</p></Reveal>
+      <Reveal><p className="preprint">Learn · study notes</p></Reveal>
+      <WordsIn text="Study tracks" />
+      <Reveal><p>My notes on design and engineering, arranged as tracks you can follow in order. Short lessons, plain words, runnable code, and an interview answer at the end of each. Progress is saved in this browser, so you can pick up where you stopped.</p></Reveal>
       <div className="learn-tracks">
         {tracks.map((t, i) => {
           const n = t.lessons.filter(l => done.has(l.path)).length
@@ -72,7 +72,7 @@ export function TrackPage() {
 
   return (
     <main className="article">
-      <p className="back"><Link to="/learn">← All courses</Link></p>
+      <p className="back"><Link to="/learn">← All tracks</Link></p>
       <WordsIn text={track.title} />
       <Reveal><p>{track.summary}</p></Reveal>
       <Progress done={n} total={track.lessons.length} />
@@ -129,7 +129,7 @@ export function LessonPage() {
       <hr />
       <nav className="learn-pager">
         {prev ? <Link to={prev.path}><span className="mono small">← Previous</span><strong>{prev.title}</strong></Link> : <span />}
-        {next ? <Link to={next.path} className="right"><span className="mono small">Next →</span><strong>{next.title}</strong></Link> : <Link to={`/learn/${track.slug}`} className="right"><span className="mono small">Finished</span><strong>Back to the course</strong></Link>}
+        {next ? <Link to={next.path} className="right"><span className="mono small">Next →</span><strong>{next.title}</strong></Link> : <Link to={`/learn/${track.slug}`} className="right"><span className="mono small">Finished</span><strong>Back to the track</strong></Link>}
       </nav>
     </main>
   )

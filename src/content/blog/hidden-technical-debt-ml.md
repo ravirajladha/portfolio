@@ -1,7 +1,7 @@
 ---
 title: Hidden technical debt in ML, read from inside a production app
 date: 2026-11-22
-tag: AI / ML
+tag: MLOps
 minutes: 8
 summary: The 2015 Google paper says the model is a small box in a big system. Six of its debts, and the cheap habits I use to avoid them when an ML model lives inside a business app.
 ---

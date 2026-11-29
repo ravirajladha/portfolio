@@ -44,7 +44,7 @@ export function Highlight({ text }: { text: string }) {
     <p className="big-line">
       {text.split(/(\*[^*]+\*)/).map((part, i) =>
         part.startsWith('*')
-          ? <motion.mark key={i} initial={{ backgroundSize: '0% 100%' }} whileInView={{ backgroundSize: '100% 100%' }} viewport={{ once: true, margin: '-60px' }} transition={{ duration: 0.8, delay: 0.2 + i * 0.1, ease: 'easeOut' }}>{part.slice(1, -1)}</motion.mark>
+          ? <motion.mark key={i} initial={{ backgroundSize: '0% 2px' }} whileInView={{ backgroundSize: '100% 2px' }} viewport={{ once: true, margin: '-60px' }} transition={{ duration: 0.8, delay: 0.2 + i * 0.1, ease: 'easeOut' }}>{part.slice(1, -1)}</motion.mark>
           : <span key={i}>{part}</span>,
       )}
     </p>

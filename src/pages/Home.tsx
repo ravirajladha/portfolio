@@ -1,46 +1,20 @@
-import { lazy, Suspense, useCallback, useRef } from 'react'
 import { Link } from 'react-router'
 import { ai, experience, now, profile, results, sectors, stack, training } from '../data/resume'
 import { posts, formatDate } from '../lib/posts'
-import { Reveal, Typed, WordsIn } from '../components/Motion'
+import { Reveal } from '../components/Motion'
 import { ExperienceSwitcher, Highlight, MagneticContact, NeuralNet, ScrollTimeline, StackExplode, StatTiles, Ticker, TiltCard } from '../components/Cinematic'
 import AttentionFigure from '../components/AttentionFigure'
 import SectorTabs from '../components/SectorTabs'
 import Ride from '../components/Ride'
 import { Head, Section } from '../components/Section'
 import ContactForm from '../components/ContactForm'
-import type { KeyStore } from '../components/KeyboardHero'
-
-const KeyboardHero = lazy(() => import('../components/KeyboardHero'))
+import CinemaHero from '../components/CinemaHero'
 
 export default function Home() {
-  const keys = useRef<KeyStore>({ key: '', t: 0 })
-  const onKey = useCallback((k: string) => { keys.current.key = k; keys.current.t = performance.now() }, [])
-
   return (
     <main>
-      {/* E1 Hero */}
-      <section className="title-block">
-        <Reveal><p className="preprint">{profile.location} · v2026.11</p></Reveal>
-        <WordsIn text={profile.title} />
-        <Reveal delay={0.4} className="name-card">
-          <div className="authors">
-            <div><strong>{profile.name}</strong></div>
-            <div className="affil">{profile.affiliation[0]}<br />{profile.affiliation[1]}</div>
-            <Typed words={profile.typed} onKey={onKey} />
-          </div>
-          <Suspense fallback={<div className="keyboard-3d" />}>
-            <KeyboardHero store={keys.current} />
-          </Suspense>
-        </Reveal>
-        <Reveal delay={0.5}><p className="tagline">{profile.tagline}</p></Reveal>
-        <Reveal delay={0.6} className="actions">
-          <a className="button primary" href="#contact">Get in touch</a>
-          <a className="button" href={profile.resume} target="_blank" rel="noopener">Résumé</a>
-          <Link className="button" to="/projects">Projects</Link>
-          <Link className="button" to="/epoch">📱 Epoch app</Link>
-        </Reveal>
-      </section>
+      {/* E1 Hero: cinematic opening banner */}
+      <CinemaHero />
 
       {/* The Ride: scroll story */}
       <Ride />

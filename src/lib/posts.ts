@@ -2,8 +2,7 @@
 // ---
 // title: ...
 // date: YYYY-MM-DD
-// tag: Software | AI / ML | LLD
-// part: 1            (optional: order inside a series, used by LLD)
+// tag: Backend | APIs | Databases | Mobile | MLOps | LLMs & Agents (shown as filter chips on /blog)
 // minutes: 7
 // summary: ...
 // ---

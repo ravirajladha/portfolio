@@ -1,7 +1,7 @@
 ---
 title: Making a slow MySQL-backed API fast without rewriting it
 date: 2026-08-09
-tag: Software
+tag: Databases
 minutes: 9
 summary: EXPLAIN first, indexes second, payloads third. A repeatable checklist I use on production REST APIs before reaching for caching or a new stack.
 ---

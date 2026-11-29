@@ -1,7 +1,7 @@
 ---
 title: REST, GraphQL or gRPC? How I pick an API style
 date: 2026-11-22
-tag: Software
+tag: APIs
 minutes: 7
 summary: Three API styles, one question each: who calls it, how much do they need, and how fast must it be? A practical decision guide with small examples of each.
 ---
