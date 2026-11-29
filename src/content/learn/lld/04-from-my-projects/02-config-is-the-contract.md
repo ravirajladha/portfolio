@@ -1,13 +1,11 @@
 ---
-title: LLD 2: Config is the contract. Make the next change a one-file edit
-date: 2026-11-29
-tag: LLD
-part: 2
+title: Config is the contract. Make the next change a one-file edit
+level: Intermediate
 minutes: 6
 summary: How one validated YAML file made our pipeline dataset-agnostic, why config should fail loudly at startup, and how to decide what belongs in config versus code.
 ---
 
-*Part 2 of my LLD series. [Part 1](/blog/lld-01-pure-core-thin-edges) split the code into a pure core and thin edges. This part is about the values that core runs on.*
+*From my projects: one design idea from ChurnOps, an M.Tech group project ([code on GitHub](https://github.com/ravirajladha/churnops-group80)), written so you can apply it anywhere.*
 
 ## The problem: names scattered everywhere
 
@@ -77,4 +75,3 @@ The spec has a decision table. Each row says what we chose, why, and **what woul
 
 **In one interview line:** *"I put every dataset- or environment-specific value in one validated config file that fails fast at startup, keep behaviour in code and secrets in the environment, so the likely next change is a one-file edit."*
 
-Next: [Part 3, design an API by its status codes](/blog/lld-03-api-by-status-codes).

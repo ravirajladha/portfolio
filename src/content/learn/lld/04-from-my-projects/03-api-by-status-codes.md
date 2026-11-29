@@ -1,13 +1,11 @@
 ---
-title: LLD 3: Design an API by its status codes
-date: 2026-11-30
-tag: LLD
-part: 3
+title: Design an API by its status codes
+level: Intermediate
 minutes: 7
 summary: Before writing a handler, list every way it can fail and give each one its own status code. Notes from building a FastAPI service and a typed REST client, covering 404, 409, 422, 502 and 503.
 ---
 
-*Part 3 of my LLD series. [Part 1](/blog/lld-01-pure-core-thin-edges) was about layers and [Part 2](/blog/lld-02-config-is-the-contract) about config. This one is about the outer edge: the API.*
+*From my projects: one design idea from ChurnOps, an M.Tech group project ([code on GitHub](https://github.com/ravirajladha/churnops-group80)), written so you can apply it anywhere.*
 
 ## The habit
 

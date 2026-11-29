@@ -1,13 +1,11 @@
 ---
-title: LLD 1: Pure core, thin edges. Keep the framework at the door
-date: 2026-11-28
-tag: LLD
-part: 1
+title: Pure core, thin edges. Keep the framework at the door
+level: Intermediate
 minutes: 7
 summary: My first real low-level design lesson, learned on a data pipeline. Business logic as plain functions, the framework in one thin file, and a rule about which layer may import which.
 ---
 
-*This is Part 1 of an LLD series I'm writing as I learn. Each part is one idea I applied in a real project, written so you can use it anywhere: a Laravel app, a React frontend, a data pipeline or an ML service.*
+*From my projects: one design idea from ChurnOps, an M.Tech group project ([code on GitHub](https://github.com/ravirajladha/churnops-group80)), written so you can apply it anywhere.*
 
 **LLD** (low-level design) is the part of design that lives inside one service: which classes and functions exist, what each one promises, and who is allowed to call whom. System design draws boxes between services. LLD draws the lines inside one box.
 
@@ -77,4 +75,3 @@ Pick one file where a framework call sits in the middle of business logic. Move 
 
 **In one interview line:** *"I keep business logic in plain, framework-free functions and put the framework in a thin outer layer, with a written import rule, so the core is fast to test and the framework is cheap to replace."*
 
-Next: [Part 2, config is the contract](/blog/lld-02-config-is-the-contract).

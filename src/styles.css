@@ -425,7 +425,7 @@ footer { margin-top: 96px; }
 }
 
 /* ===== Game HUD navbar ===== */
-.hud { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 10px); z-index: 30; display: flex; align-items: center; gap: 10px; width: min(980px, calc(100% - 24px)); margin: 10px auto 0; padding: 6px; border-radius: 999px;
+.hud { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 10px); z-index: 30; display: flex; align-items: center; gap: 10px; width: min(1120px, calc(100% - 24px)); margin: 10px auto 0; padding: 6px; border-radius: 999px;
   background: color-mix(in srgb, var(--card) 82%, transparent); backdrop-filter: blur(14px) saturate(1.4); -webkit-backdrop-filter: blur(14px) saturate(1.4);
   border: 1px solid rgba(var(--heat), .35); box-shadow: 0 12px 40px -18px rgba(var(--heat), .7), inset 0 1px 0 rgba(255,255,255,.06); }
 .hud-logo { display: flex; align-items: center; gap: 8px; padding-right: 6px; text-decoration: none; flex-shrink: 0; }
@@ -499,3 +499,34 @@ footer { margin-top: 96px; }
 .lld-list a { display: flex; flex-direction: column; gap: 2px; padding: 10px 0; color: var(--ink); text-decoration: none; transition: padding-left .2s; }
 .lld-list a:hover { padding-left: 8px; }
 .lld-list a:hover strong { color: var(--accent); }
+
+/* Learn section */
+.learn-promo { display: block; color: var(--ink); text-decoration: none; }
+.learn-promo:hover h2 { color: var(--accent); }
+.learn-tracks { display: grid; gap: 16px; margin-top: 22px; }
+.learn-track { display: flex; flex-direction: column; gap: 6px; padding: 20px 22px; border: 1px solid var(--rule); border-radius: 12px; color: var(--ink); text-decoration: none; background: color-mix(in srgb, var(--card, var(--paper)) 70%, transparent); transition: border-color .2s, transform .2s; }
+a.learn-track:hover { border-color: var(--accent); transform: translateY(-2px); }
+a.learn-track:hover strong { color: var(--accent); }
+.learn-track strong { font-size: 1.25rem; }
+.learn-soon { opacity: .6; border-style: dashed; }
+.learn-progress { display: flex; align-items: center; gap: 12px; margin: 10px 0; }
+.learn-bar { flex: 1; max-width: 320px; height: 6px; border-radius: 999px; background: var(--rule); overflow: hidden; }
+.learn-bar span { display: block; height: 100%; background: var(--accent); transition: width .3s; }
+.learn-next { display: inline-block; margin: 6px 0 4px; padding: 10px 16px; border-radius: 999px; background: var(--accent); color: var(--paper); text-decoration: none; font-weight: 600; }
+.learn-section { margin: 34px 0 8px; }
+.learn-section h2 { margin: 2px 0 6px; }
+.learn-lessons { list-style: none; padding: 0; margin: 10px 0 0; }
+.learn-lessons li { display: flex; gap: 14px; align-items: flex-start; border-top: 1px solid var(--rule); }
+.learn-lessons a { flex: 1; display: flex; flex-direction: column; gap: 2px; padding: 12px 0; color: var(--ink); text-decoration: none; transition: padding-left .2s; }
+.learn-lessons a:hover { padding-left: 6px; }
+.learn-lessons a:hover strong { color: var(--accent); }
+.learn-lessons .muted { font-size: .92rem; }
+.learn-lessons li.is-done strong { opacity: .65; }
+.learn-check { flex: none; width: 24px; height: 24px; margin-top: 14px; border-radius: 6px; border: 1.5px solid var(--rule); background: transparent; color: var(--paper); font-weight: 700; cursor: pointer; line-height: 1; }
+.learn-lessons li.is-done .learn-check { background: var(--accent); border-color: var(--accent); }
+.learn-done-btn { cursor: pointer; font-size: .85rem; }
+.learn-done-btn.chip-on { background: var(--accent); color: var(--paper); border-color: var(--accent); }
+.learn-pager { display: flex; justify-content: space-between; gap: 16px; margin: 10px 0 30px; }
+.learn-pager a { display: flex; flex-direction: column; gap: 2px; max-width: 48%; color: var(--ink); text-decoration: none; }
+.learn-pager a.right { text-align: right; margin-left: auto; }
+.learn-pager a:hover strong { color: var(--accent); }

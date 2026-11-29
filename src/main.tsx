@@ -9,6 +9,7 @@ import Post from './pages/Post'
 import NotFound from './pages/NotFound'
 import Epoch from './pages/Epoch'
 import Admin from './pages/Admin'
+import { LearnHome, TrackPage, LessonPage } from './pages/Learn'
 import './styles.css'
 import './design.css'
 
@@ -21,6 +22,9 @@ createRoot(document.getElementById('root')!).render(
           <Route path="projects" element={<Projects />} />
           <Route path="blog" element={<Blog />} />
           <Route path="blog/:slug" element={<Post />} />
+          <Route path="learn" element={<LearnHome />} />
+          <Route path="learn/:track" element={<TrackPage />} />
+          <Route path="learn/:track/:category/:lesson" element={<LessonPage />} />
           <Route path="epoch" element={<Epoch />} />
           <Route path="admin" element={<Admin />} />
           <Route path="*" element={<NotFound />} />

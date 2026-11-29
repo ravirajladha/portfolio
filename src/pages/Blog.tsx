@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link, useSearchParams } from 'react-router'
-import { posts, formatDate, LLD_TAG } from '../lib/posts'
+import { posts, formatDate } from '../lib/posts'
 import { Reveal, WordsIn } from '../components/Motion'
 
 const ALL = 'All'
@@ -12,7 +12,6 @@ export default function Blog() {
   const [active, setActive] = useState(params.get('tag') ?? ALL)
   const pick = (t: string) => { setActive(t); setParams(t === ALL ? {} : { tag: t }, { replace: true }) }
 
-  const lld = posts.filter(p => p.tag === LLD_TAG).sort((a, b) => (a.part ?? 0) - (b.part ?? 0))
   const shown = posts.filter(p => active === ALL || p.tag === active)
 
   return (
@@ -21,25 +20,14 @@ export default function Blog() {
       <WordsIn text="Notes from the production floor" />
       <Reveal><p>Practical posts on backend engineering and applied AI. Each one solves a real problem I've faced and includes code you can run. One new post a month.</p></Reveal>
 
-      {lld.length > 0 && (
-        <Reveal>
-          <section className="lld-series">
-            <p className="mono small lld-kicker">Special category · LLD</p>
-            <h2>Low-level design, as I learn it</h2>
-            <p className="muted">Design lessons I picked up building real projects, written so they apply to any codebase: a web app, a data pipeline or an ML service. Read them in order.</p>
-            <ol className="lld-list">
-              {lld.map(p => (
-                <li key={p.slug}>
-                  <Link to={`/blog/${p.slug}`}>
-                    <span className="mono small">Part {p.part} · {p.minutes} min</span>
-                    <strong>{p.title}</strong>
-                  </Link>
-                </li>
-              ))}
-            </ol>
-          </section>
-        </Reveal>
-      )}
+      <Reveal>
+        <Link className="lld-series learn-promo" to="/learn">
+          <p className="mono small lld-kicker">New · Learn section</p>
+          <h2>Free courses, starting with low-level design</h2>
+          <p className="muted">Foundations, SOLID, ten design patterns, lessons from my projects and classic interview problems, with runnable Python and progress saved in your browser. High-level design is next.</p>
+          <span className="post-more">Open the courses →</span>
+        </Link>
+      </Reveal>
 
       <div className="chips blog-filter" role="tablist" aria-label="Filter posts by category">
         {tags.map(t => (

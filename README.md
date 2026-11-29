@@ -14,6 +14,7 @@ npm run dev        # http://localhost:5173
 ## Edit content
 
 - **Résumé content** (experience, sectors, skills, AI/ML, "Now" feed): `src/data/resume.ts`
+- **Learn courses** (LLD now, HLD next): Markdown folders in `src/content/learn/<track>/<NN-section>/`; how to write a lesson is in `docs/learn-style.md`
 - **Blog posts**: add a Markdown file to `src/content/blog/` with the front-matter shown in `src/lib/posts.ts`
 - **Résumé PDF**: replace `public/Resume_Ravi_Raj_Ladha.pdf`
 - **Styles**: `src/styles.css` · **Animations**: `src/components/Motion.tsx`
@@ -22,8 +23,8 @@ npm run dev        # http://localhost:5173
 
 ```bash
 npm run build
-scp -r dist/* secret-hair-care-staging:/tmp/portfolio-dist/
-ssh secret-hair-care-staging 'sudo rsync -a --delete /tmp/portfolio-dist/ /var/www/resume/ && sudo chown -R www-data:www-data /var/www/resume'
+scp -r dist/* attentionisallyouneed:/tmp/portfolio-dist/
+ssh attentionisallyouneed 'sudo rsync -a --delete /tmp/portfolio-dist/ /var/www/resume/ && sudo chown -R www-data:www-data /var/www/resume'
 ```
 
 Nginx serves `/var/www/resume` with `try_files $uri $uri/ /index.html;` so client-side routes like `/blog/<slug>` work on refresh.

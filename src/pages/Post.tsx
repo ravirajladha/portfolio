@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import { Link, useParams } from 'react-router'
+import { Link, Navigate, useParams } from 'react-router'
 import Markdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
 import { posts, formatDate } from '../lib/posts'
@@ -12,6 +12,9 @@ export default function Post() {
   const post = posts.find(p => p.slug === slug)
 
   useEffect(() => { if (post) document.title = `${post.title} | Ravi Raj Ladha` }, [post])
+  // The LLD posts moved into the Learn section.
+  const moved = slug?.match(/^lld-(0\d)-(.+)$/)
+  if (!post && moved) return <Navigate to={`/learn/lld/04-from-my-projects/${moved[1]}-${moved[2]}`} replace />
   if (!post) return <NotFound />
 
   return (
