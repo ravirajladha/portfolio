@@ -7,6 +7,7 @@ export type Repo = { name: string; group: string; stack: string; text: string; u
 export const projects: Repo[] = [
   { group: 'Building now', name: 'Epoch (Android app)', stack: 'Kotlin Multiplatform · Compose · FastAPI · PostgreSQL', text: 'Learn AI/ML one epoch a day: 6,393 revision questions with spaced repetition. Install the APK from the Epoch page.', url: '/epoch' },
   { group: 'Building now', name: 'Threadline', stack: 'Next.js 16 · Payload CMS 3 · PostgreSQL · TypeScript', text: 'A modern clothing store built in public, one stage at a time: catalogue, cart, checkout and a headless CMS.', url: gh('threadline') },
+  { group: 'Machine learning', name: 'ChurnOps (DataOps pipeline + REST API)', stack: 'Python · Prefect Cloud · FastAPI · scikit-learn · GitHub Actions', text: 'M.Tech group project: a telecom-churn pipeline that cleans, explores and retrains a model every 2 minutes on Prefect Cloud, with its own FastAPI service and a typed client over the Prefect REST API. 130 tests, CI green.', url: gh('churnops-group80') },
   { group: 'Machine learning', name: 'Applied AI/ML portfolio', stack: 'Python · Jupyter · Git LFS', text: 'M.Tech coursework as runnable notebooks: search agents, RL environments, NLP pipelines and ML for software engineering.', url: gh('applied-ai-ml-portfolio') },
   { group: 'Machine learning', name: 'Web-page phishing detection', stack: 'Python · scikit-learn', text: 'Classification models that flag phishing pages from URL and page features, compared on precision and recall.', url: gh('2025005974-ml-assignment-2-web-page-phishing-detection') },
   { group: 'Machine learning', name: 'Bike-sharing demand prediction', stack: 'Python · regression models', text: 'Builds and compares regression models to forecast hourly bike-rental demand from weather and time features.', url: gh('-Bike-Sharing-Demand-Prediction-ML-Assignment-1') },
@@ -27,6 +28,21 @@ export type Step = { node: string; text: string }
 export type Design = { id: string; title: string; tagline: string; steps: Step[]; question: string; answer: string }
 
 export const designs: Design[] = [
+  {
+    id: 'churnops',
+    title: 'A data pipeline that retrains itself every 2 minutes',
+    tagline: 'ChurnOps: plain functions at the core, Prefect at the edge, two APIs on top.',
+    steps: [
+      { node: 'Config', text: 'One YAML file names every column, bin and threshold. Swapping the dataset is a config edit, not a code change.' },
+      { node: 'Ingest', text: 'Download once, verify the SHA-256, then take a growing batch so each run sees more rows and the dashboard has something to show.' },
+      { node: 'Clean', text: 'Quality gates, then duplicates, median imputation, IQR outlier capping and scaling, as pure functions: DataFrame in, result object out.' },
+      { node: 'Train', text: 'A class-weighted logistic regression, judged on recall (0.78) because 73% of customers stay and accuracy would lie.' },
+      { node: 'Orchestrate', text: 'Prefect tasks wrap the functions, run every 120 seconds, and publish logs, tables and charts to Prefect Cloud.' },
+      { node: 'Serve', text: 'Our FastAPI service reads run folders and predicts; a typed httpx client reads flows, runs and logs back from the Prefect REST API.' },
+    ],
+    question: 'The course switches from Prefect to Airflow next semester. How much code changes?',
+    answer: 'Only the orchestration file (about 100 lines). The core modules never import Prefect, so ingest, cleaning, EDA and training move over untouched.',
+  },
   {
     id: 'checkout',
     title: 'Checkout that never double-charges',

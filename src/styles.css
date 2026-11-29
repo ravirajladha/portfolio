@@ -486,3 +486,16 @@ footer { margin-top: 96px; }
 .sde-builds li { display: flex; flex-direction: column; gap: 2px; }
 .sde-builds .journey-links { margin-top: auto; padding-top: 8px; }
 .epoch-page .tagline { margin-left: 0; max-width: 34rem; }
+
+/* Blog: category filter and the LLD series */
+.blog-filter { margin: 22px 0 4px; }
+.blog-filter .chip { cursor: pointer; }
+.blog-filter .chip-on { background: var(--accent); color: var(--paper); border-color: var(--accent); }
+.lld-series { margin: 26px 0 10px; padding: 20px 22px; border: 1px solid rgba(var(--heat), .35); border-left: 4px solid var(--accent); border-radius: 12px; background: rgba(var(--heat), .05); }
+.lld-series h2 { margin: 4px 0 6px; }
+.lld-kicker { color: var(--accent); text-transform: uppercase; letter-spacing: .08em; }
+.lld-list { margin: 12px 0 0; padding-left: 0; list-style: none; counter-reset: lld; }
+.lld-list li { border-top: 1px solid var(--rule); }
+.lld-list a { display: flex; flex-direction: column; gap: 2px; padding: 10px 0; color: var(--ink); text-decoration: none; transition: padding-left .2s; }
+.lld-list a:hover { padding-left: 8px; }
+.lld-list a:hover strong { color: var(--accent); }

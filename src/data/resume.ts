@@ -141,7 +141,8 @@ export const training = [
 export const now = [
   'Building ML into inspection workflows',
   'Studying NLP & Deep RL at BITS',
-  'Writing one practical post a month',
+  'Shipped ChurnOps: Prefect + FastAPI DataOps pipeline',
+  'Writing an LLD series as I learn',
   'Playing with local LLM agents',
 ]
 

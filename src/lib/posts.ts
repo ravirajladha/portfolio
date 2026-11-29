@@ -2,12 +2,15 @@
 // ---
 // title: ...
 // date: YYYY-MM-DD
-// tag: Software | AI / ML
+// tag: Software | AI / ML | LLD
+// part: 1            (optional: order inside a series, used by LLD)
 // minutes: 7
 // summary: ...
 // ---
 
-export type Post = { slug: string; title: string; date: string; tag: string; minutes: number; summary: string; body: string }
+export type Post = { slug: string; title: string; date: string; tag: string; minutes: number; summary: string; part?: number; body: string }
+
+export const LLD_TAG = 'LLD'
 
 const files = import.meta.glob('../content/blog/*.md', { query: '?raw', import: 'default', eager: true }) as Record<string, string>
 
@@ -19,7 +22,7 @@ function parse(path: string, raw: string): Post {
   }))
   return {
     slug: path.split('/').pop()!.replace(/\.md$/, ''),
-    title: meta.title, date: meta.date, tag: meta.tag, minutes: Number(meta.minutes), summary: meta.summary, body,
+    title: meta.title, date: meta.date, tag: meta.tag, minutes: Number(meta.minutes), summary: meta.summary, part: meta.part ? Number(meta.part) : undefined, body,
   }
 }
 
