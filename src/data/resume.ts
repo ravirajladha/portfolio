@@ -142,6 +142,8 @@ export const now = [
   'Building ML into inspection workflows',
   'Studying NLP & Deep RL at BITS',
   'Shipped ChurnOps: Prefect + FastAPI DataOps pipeline',
+  'Built 3 LLM demos: WhatsApp screening agent, document extractor, RAG support bot',
+  'Epoch v0.4.0: open stages, Skip test, XP, badges and themes',
   'Writing an LLD series as I learn',
   'Playing with local LLM agents',
 ]
@@ -239,6 +241,9 @@ export const sdeJourney: JourneyChapter[] = [
     text: 'Taking ML from notebooks to production, and shipping my own apps.',
     builds: [
       { name: 'Epoch', what: 'Android app: learn AI/ML one epoch a day', live: '/epoch' },
+      { name: 'WhatsApp AI screening agent', what: 'Tool-use agent that screens candidates over WhatsApp', code: gh('whatsapp-ai-screening-agent') },
+      { name: 'AI document extractor', what: 'PDFs to validated JSON with checks and cited Q&A', code: gh('ai-document-extractor') },
+      { name: 'RAG support bot', what: 'Cited answers from your docs + lead capture', code: gh('claude-rag-support-bot') },
       { name: 'E-commerce recommender', what: 'Real-time recommendations demo on Hugging Face', live: 'https://ravirajladha-seml-ecommerce-reco.hf.space' },
       { name: 'Applied AI/ML portfolio', what: 'Coursework as runnable notebooks', code: gh('applied-ai-ml-portfolio') },
       { name: 'ReviewLens', what: 'Fine-tuned T5 review summariser, Streamlit + Flask API', code: gh('applied-ai-ml-portfolio') },

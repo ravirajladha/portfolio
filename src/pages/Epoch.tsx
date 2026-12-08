@@ -7,13 +7,16 @@ import { Reveal, WordsIn } from '../components/Motion'
 const API = 'https://epoch-api.attentionisallyouneed.in'
 const DOWNLOAD = API + '/download/'
 const APK = DOWNLOAD + 'Epoch-latest.apk'
-const VERSION = '0.3.2'
+const VERSION = '0.4.0'
 
 const features = [
   { title: '6,393 questions', text: 'A ladder from Python basics to shipping LLM apps: ML, deep learning, NLP, RL, MLOps, cloud-native and edge ML.' },
   { title: 'Spaced repetition', text: 'Epoch tracks what you forget and brings it back right before you would lose it.' },
   { title: 'Two minutes a day', text: 'Short quizzes built for a tea break, a metro ride or the gap between meetings.' },
   { title: 'Works offline', text: 'Questions ship inside the app. Progress syncs when you are back online.' },
+  { title: 'Start where you are', text: 'The first three stages are open on day one. Already know Python? Take a Skip test and jump ahead.' },
+  { title: 'XP, ranks and badges', text: 'Earn XP for every right answer, climb ranks, keep a streak and fill a daily goal ring.' },
+  { title: 'Your colours', text: 'Light, dark or system, five colour themes, and a colour for every stage of the ladder.' },
 ]
 
 const AndroidLogo = () => (
