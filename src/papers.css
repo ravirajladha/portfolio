@@ -1,0 +1,75 @@
+/* =====================================================================
+   Paper explainers: the presentation player (.pv) and inline loop figures (.pf).
+   Diagram colours: ink/muted/rule/accent follow the cinema theme; a-d are four
+   muted category hues that keep enough contrast in light and dark.
+   ===================================================================== */
+:root {
+  --pv-ink: var(--ink); --pv-muted: var(--muted); --pv-rule: var(--rule); --pv-accent: var(--accent);
+  --pv-a: #8a6a32; --pv-b: #3d6a8e; --pv-c: #4a7a57; --pv-d: #9a4a5c;
+  --pv-stage: #fbfaf7;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --pv-a: #d9b77e; --pv-b: #8db5d8; --pv-c: #93c4a0; --pv-d: #dc9aa8; --pv-stage: #101012; }
+}
+:root[data-theme="dark"] { --pv-a: #d9b77e; --pv-b: #8db5d8; --pv-c: #93c4a0; --pv-d: #dc9aa8; --pv-stage: #101012; }
+
+.pv svg text, .pf svg text { font-family: var(--serif); }
+.pv svg .pv-mono, .pf svg .pv-mono { font-family: var(--mono); }
+
+/* ---------- presentation player ---------- */
+.pv { margin: 36px 0 44px; border: 1px solid var(--rule); border-radius: 10px; background: var(--card); overflow: hidden; outline: none; }
+.pv:focus-visible { box-shadow: 0 0 0 2px var(--accent); }
+.pv-loading { aspect-ratio: 16 / 9; }
+.pv-stage { position: relative; background: var(--pv-stage); cursor: pointer; }
+.pv-stage svg { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; }
+.pv-poster { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 24px;
+  background: radial-gradient(60% 60% at 50% 40%, rgba(var(--heat), .14), transparent 70%), var(--pv-stage); }
+.pv-poster h3 { font-size: clamp(1.3rem, 3.4vw, 2.1rem); margin: 6px 0 4px; max-width: 26ch; }
+.pv-poster p { margin: 0; }
+.pv-big { margin-top: 22px; width: 74px; height: 74px; border-radius: 50%; border: 0; background: var(--accent); color: var(--accent-ink); font-size: 1.7rem; cursor: pointer; padding-left: 6px; transition: transform .15s; }
+.pv-big:hover { transform: scale(1.07); }
+.pv-paused { position: absolute; right: 14px; top: 12px; font-size: .9rem; color: var(--muted); font-family: var(--mono); pointer-events: none; }
+.pv-cap { margin: 0; padding: 12px 18px; min-height: 3.6em; font-size: .98rem; line-height: 1.55; border-top: 1px solid var(--rule); background: var(--card); }
+.pv-bar { display: flex; gap: 3px; height: 14px; padding: 5px 12px; cursor: pointer; background: var(--card); }
+.pv-bar span { position: relative; background: var(--rule); border-radius: 2px; overflow: hidden; }
+.pv-bar i { position: absolute; inset: 0 auto 0 0; background: var(--accent); }
+.pv-ctl { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 6px 12px 10px; font-size: .8rem; }
+.pv-ctl button, .pf-ctl button { font-family: var(--mono); font-size: .75rem; min-width: 34px; padding: 5px 10px; border-radius: 999px; border: 1px solid var(--rule); background: var(--card); color: var(--ink); cursor: pointer; }
+.pv-ctl button:hover, .pf-ctl button:hover { border-color: var(--accent); }
+.pv-ctl button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.pv-ctl .pv-main { min-width: 44px; }
+.pv-where { flex: 1; min-width: 140px; color: var(--ink); font-size: .74rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: 0 6px; }
+.pv-time { color: var(--muted); font-size: .72rem; margin-right: 4px; }
+.pv-chapters { list-style: none; margin: 0; padding: 4px 12px 12px; display: flex; flex-wrap: wrap; gap: 5px; border-top: 1px dashed var(--rule); padding-top: 10px; }
+.pv-chapters button { font: .7rem var(--mono); padding: 3px 9px; border-radius: 4px; border: 1px solid transparent; background: none; color: var(--muted); cursor: pointer; }
+.pv-chapters button:hover { color: var(--ink); border-color: var(--rule); }
+.pv-chapters button.on { color: var(--accent); border-color: var(--accent); }
+.pv:fullscreen { display: flex; flex-direction: column; justify-content: center; background: var(--pv-stage); border: 0; border-radius: 0; }
+.pv:fullscreen .pv-stage svg { max-height: calc(100vh - 150px); }
+.pv:fullscreen .pv-chapters { display: none; }
+
+/* recording mode (?pvrec=1): the player fills the window, nothing else shows */
+.pv-rec { position: fixed; inset: 0; z-index: 1000; margin: 0; border: 0; border-radius: 0; display: flex; flex-direction: column; background: var(--pv-stage); }
+.pv-rec .pv-stage { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; cursor: default; }
+.pv-rec .pv-stage svg { width: auto; height: 100%; max-width: 100%; }
+.pv-rec .pv-cap, .pv-rec .pv-bar { flex: none; max-width: none; width: 100%; box-sizing: border-box; }
+.pv-rec .pv-cap { font-size: 1.25rem; text-align: center; min-height: 3.4em; padding: 14px 40px; }
+
+/* ---------- inline loop figure ---------- */
+.pf { margin: 30px 0 34px; padding: 14px 14px 10px; border: 1px solid var(--rule); border-radius: 8px; background: var(--pv-stage); }
+.pf-loading { min-height: 260px; }
+.pf svg { display: block; width: 100%; height: auto; cursor: pointer; }
+.pf-ctl { display: flex; align-items: center; gap: 6px; margin-top: 6px; }
+.pf-ctl input { flex: 1; accent-color: var(--accent); }
+.pf figcaption { font-size: .86rem; color: var(--muted); margin-top: 8px; line-height: 1.5; }
+
+/* the series navigation at the end of each paper post */
+.prose .paper-series { font-size: .9rem; }
+
+@media (max-width: 640px) {
+  .pv-time { display: none; }
+  .pv-cap { font-size: .9rem; }
+}
+.pv-fo, .prose .pv-fo { margin: 0; font-size: 18px; line-height: 1.4; hyphens: manual; color: var(--pv-muted); font-family: var(--serif); }
+.pv-dl { font-family: var(--mono); font-size: .75rem; padding: 5px 10px; border-radius: 999px; border: 1px solid var(--rule); color: var(--ink); text-decoration: none; }
+.pv-dl:hover { border-color: var(--accent); }

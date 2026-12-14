@@ -13,6 +13,7 @@ import { LearnHome, TrackPage, LessonPage } from './pages/Learn'
 import './styles.css'
 import './design.css'
 import './cinema.css'
+import './papers.css'
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

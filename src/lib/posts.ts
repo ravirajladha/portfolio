@@ -27,7 +27,7 @@ function parse(path: string, raw: string): Post {
 
 export const posts: Post[] = Object.entries(files)
   .map(([path, raw]) => parse(path, raw))
-  .sort((a, b) => b.date.localeCompare(a.date))
+  .sort((a, b) => b.date.localeCompare(a.date) || (a.part ?? 0) - (b.part ?? 0))
 
 export const formatDate = (ymd: string) =>
   new Date(ymd + 'T00:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })
