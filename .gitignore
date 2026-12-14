@@ -9,3 +9,5 @@ dist/
 WORKLOG.md
 .shots/
 public/videos/
+standalone-dist/
+exports/

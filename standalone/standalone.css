@@ -1,0 +1,8 @@
+html, body { margin: 0; background: var(--pv-stage); }
+body::before, body::after { display: none !important; }
+.sa { max-width: none; padding: 0; }
+.sa .pv { margin: 0 auto; border-radius: 0; border: 0; max-width: calc((100vh - 150px) * 16 / 9); }
+.sa .pv-stage svg { max-height: calc(100vh - 150px); }
+.sa .pv-chapters { display: none; }
+.sa .pv-cap { max-width: none; }
+.sa-foot { text-align: center; font: .7rem var(--mono); color: var(--muted); margin: 6px 0; }
