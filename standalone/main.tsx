@@ -13,6 +13,6 @@ document.title = `${deck.title} · animated explainer`
 createRoot(document.getElementById('root')!).render(
   <main className="sa">
     <Presentation deck={deck} />
-    <p className="sa-foot">attentionisallyouneed.in · 10 AI papers for software engineers</p>
+    <p className="sa-foot">{(deck as { foot?: string }).foot ?? 'attentionisallyouneed.in · 10 AI papers for software engineers'}</p>
   </main>,
 )
