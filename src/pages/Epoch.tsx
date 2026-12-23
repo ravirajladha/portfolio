@@ -7,7 +7,7 @@ import { Reveal, WordsIn } from '../components/Motion'
 const API = 'https://epoch-api.attentionisallyouneed.in'
 const DOWNLOAD = API + '/download/'
 const APK = DOWNLOAD + 'Epoch-latest.apk'
-const VERSION = '0.5.0'
+const VERSION = '0.6.0'
 
 const features = [
   { title: '6,393 questions', text: 'A ladder from Python basics to shipping LLM apps: ML, deep learning, NLP, RL, MLOps, cloud-native and edge ML.' },
