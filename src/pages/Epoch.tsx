@@ -7,15 +7,16 @@ import { Reveal, WordsIn } from '../components/Motion'
 const API = 'https://epoch-api.attentionisallyouneed.in'
 const DOWNLOAD = API + '/download/'
 const APK = DOWNLOAD + 'Epoch-latest.apk'
-const VERSION = '0.6.0'
+const VERSION = '0.9.0'
 
 const features = [
-  { title: '6,393 questions', text: 'A ladder from Python basics to shipping LLM apps: ML, deep learning, NLP, RL, MLOps, cloud-native and edge ML.' },
+  { title: '6,517 questions', text: 'A ladder from Python basics to shipping LLM apps: ML, deep learning, NLP, RL, MLOps, cloud-native and edge ML.' },
+  { title: 'A lesson for every topic', text: '438 short lessons: what the topic is, the key points, a small example and the trap to watch for. Read first, then practise that topic.' },
   { title: 'Spaced repetition', text: 'Epoch tracks what you forget and brings it back right before you would lose it.' },
   { title: 'Goals with a countdown', text: 'Add an exam or an interview. Epoch shows the days left, how ready you are, and a plan for today drawn from your weakest topics.' },
   { title: 'Two-minute Sprints', text: 'Eight quick questions against the clock, with combos for answers in a row. Built for a tea break or the gap between meetings.' },
   { title: 'Beat your Nemesis', text: 'Questions you keep missing turn into bosses. Answer one right three times in a row to beat it.' },
-  { title: 'Works offline', text: 'Questions ship inside the app. Progress syncs when you are back online.' },
+  { title: 'Works offline', text: 'Questions ship inside the app. Progress syncs when you are back online, and follows you to a new phone.' },
   { title: 'Start where you are', text: 'The first three stages are open on day one. Already know Python? Take a Skip test and jump ahead.' },
   { title: 'XP, ranks and badges', text: 'Earn XP for every right answer, climb ranks, keep a streak and fill a daily goal ring.' },
   { title: 'Your colours', text: 'Light, dark or system, five colour themes, and a colour for every stage of the ladder.' },
