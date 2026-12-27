@@ -4,7 +4,7 @@
 //   src/content/lab/<slug>.json    the words shown around it
 // Adding the files is enough: the gallery, home page and routes pick them up. See docs/lab-guide.md.
 
-export type Piece = { slug: string; title: string; date: string; tagline: string; try: string; how: string[]; tech: string[]; file: string; poster: string }
+export type Piece = { slug: string; title: string; date: string; tagline: string; try: string; how: string[]; tech: string[]; seoTitle?: string; file: string; poster: string }
 
 const files = import.meta.glob('../content/lab/*.json', { import: 'default', eager: true }) as Record<string, Omit<Piece, 'slug' | 'file' | 'poster'>>
 

@@ -28,7 +28,8 @@ async function check(slug) {
   for (const k of ['title', 'date', 'tagline', 'try']) if (typeof meta[k] !== 'string' || !meta[k]) bad(`"${k}" is missing`)
   for (const k of ['how', 'tech']) if (!Array.isArray(meta[k]) || !meta[k].length) bad(`"${k}" must be a list`)
   if (!/^\d{4}-\d\d-\d\d$/.test(meta.date)) bad('date must be YYYY-MM-DD')
-  if (readFileSync(file).length > 300_000) bad('is over 300 KB')
+  const maxKB = meta.maxKB ?? 300 // raise it in the JSON only when the piece carries real data
+  if (readFileSync(file).length > maxKB * 1000) bad(`is over ${maxKB} KB`)
 
   await Promise.all([['desktop', 1200, 750], ['phone', 390, 700]].map(async ([name, width, height]) => {
     const page = await browser.newPage({ viewport: { width, height } })

@@ -55,7 +55,7 @@ export function LabHome() {
 export function LabPiece() {
   const { slug } = useParams()
   const piece = pieces.find(p => p.slug === slug)
-  useEffect(() => { if (piece) document.title = `${piece.title} | Ravi Raj Ladha` }, [piece])
+  useEffect(() => { if (piece) document.title = piece.seoTitle ?? `${piece.title} | Ravi Raj Ladha` }, [piece])
   if (!piece) return <NotFound />
   return (
     <main className="lab lab-piece">

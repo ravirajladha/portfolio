@@ -1,0 +1,17 @@
+{
+  "title": "Tonight's sky",
+  "date": "2026-12-27",
+  "tagline": "A free planetarium with a guided tour of the stars, planets and Moon above you tonight.",
+  "try": "Press Start the tour. Then drag the strip at the bottom to run the night forwards.",
+  "how": [
+    "Set your place and the page works out which planets, stars and constellations are up in a dark sky. It puts them in order: things about to set come first, and things worth staying up for come at the time they have climbed high enough to see.",
+    "The planets, the Moon and Jupiter's four big moons are calculated for the exact minute, and checked against NASA's published positions. The 41,487 stars come from a real catalogue. The hills and the texture of the Milky Way are drawn for looks.",
+    "Each stop tells you which way to face and how high to look, measured in fists held at arm's length. An eyepiece shows what binoculars or a small telescope would add. Search also understands Indian star names such as Rohini, Swati and Krittika.",
+    "It is free, with no account and nothing to install. Your location is used only inside your browser. Outdoors, turn on the red light under View to protect your night vision."
+  ],
+  "tech": ["WebGL", "Canvas 2D", "Astronomy Engine", "HYG star catalogue"],
+  "maxKB": 750,
+  "seoTitle": "Tonight's Sky: free online planetarium with a guided tour",
+  "description": "Free online planetarium. See the stars, planets and Moon above you tonight, with a guided tour of what to look for and when. No sign-up, no download.",
+  "category": "EducationalApplication"
+}

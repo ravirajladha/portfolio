@@ -8,7 +8,7 @@ The lab (`/lab`) holds small interactive pieces. A weekly scheduled Claude task 
 |---|---|
 | `public/lab-files/<slug>.html` | The piece: one self-contained HTML file |
 | `public/lab-files/<slug>.jpg` | Poster, written by the checker |
-| `src/content/lab/<slug>.json` | `title`, `date` (YYYY-MM-DD), `tagline`, `try`, `how` (list), `tech` (list) |
+| `src/content/lab/<slug>.json` | `title`, `date` (YYYY-MM-DD), `tagline`, `try`, `how` (list), `tech` (list). Optional: `seoTitle` and `description` for search results, `category` (a schema.org application category), `maxKB` |
 
 Routes, gallery and home page find the files by themselves. Do not edit other files to add a piece.
 
@@ -22,7 +22,7 @@ Routes, gallery and home page find the files by themselves. Do not edit other fi
 
 ## Rules
 
-- One HTML file under 300 KB. No network requests, CDNs, web fonts, trackers or libraries. System fonts only.
+- One HTML file under 300 KB (`planetarium` has a larger `maxKB` because it carries a star catalogue and its own font; build it with `tools/build_single.mjs` in its own project, never edit it here). No network requests, CDNs, web fonts, trackers or libraries. System fonts only.
 - Works with mouse and touch, at 1200 px and 390 px wide, without scrolling sideways. Buttons at least 40 px high, with visible keyboard focus.
 - Honours `prefers-reduced-motion`. Draws only when something changes, or stops when the tab is hidden.
 - Sound starts only after the visitor asks for it, at a gentle volume.
