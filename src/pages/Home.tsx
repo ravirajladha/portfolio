@@ -1,6 +1,8 @@
 import { Link } from 'react-router'
 import { ai, experience, now, profile, results, sectors, stack, training } from '../data/resume'
 import { posts, formatDate } from '../lib/posts'
+import { pieces } from '../lib/lab'
+import { LabCards } from './Lab'
 import { Reveal } from '../components/Motion'
 import { ExperienceSwitcher, Highlight, MagneticContact, NeuralNet, ScrollTimeline, StackExplode, StatTiles, Ticker, TiltCard } from '../components/Cinematic'
 import AttentionFigure from '../components/AttentionFigure'
@@ -82,13 +84,20 @@ export default function Home() {
         </div>
       </Section>
 
+      {/* Lab: the newest creative pieces */}
+      <Section id="lab" tone="amber" band="dark">
+        <Head n={8} eyebrow="Made for fun" title="The lab" look="line" sub="Small interactive pieces that run in your browser. Play with them, then see how they work." />
+        <LabCards items={pieces.slice(0, 2)} />
+        <Reveal><p className="more"><Link className="button primary" to="/lab">Open the lab →</Link></p></Reveal>
+      </Section>
+
       {/* E9 Now + E10 Contact */}
       <Section id="now" tone="rose" band="dark" className="band-join-next">
-        <Head n={8} eyebrow="This month" title="Now" look="num" />
+        <Head n={9} eyebrow="This month" title="Now" look="num" />
         <Ticker items={now} />
       </Section>
       <Section id="contact" tone="rose" band="dark" className="band-last">
-        <Head n={9} eyebrow="Say hello" title="Let's work together" look="line"
+        <Head n={10} eyebrow="Say hello" title="Let's work together" look="line"
           sub="Looking for a mentor, a developer for your web, app or AI project, a study partner for AI/ML, or hiring? Tell me a little and I will get back to you." />
         <Reveal><ContactForm /></Reveal>
         <p className="cf-or">or reach me directly</p>

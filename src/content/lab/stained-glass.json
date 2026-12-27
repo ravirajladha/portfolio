@@ -1,0 +1,13 @@
+{
+  "title": "Stained glass studio",
+  "date": "2026-12-27",
+  "tagline": "Draw a window in lead and coloured glass, then watch the sun carry it across a stone floor.",
+  "try": "Pick a glass and click a piece. Then drag the wall to move the sun.",
+  "how": [
+    "Your lines are lead. A flood fill finds every closed area between them, and each one becomes a piece of glass that keeps its colour when you recut it.",
+    "The room is one WebGL fragment shader. For any spot on the floor it looks back along the sun's direction to the window and reads the colour found there.",
+    "The beams use the same idea at 40 points along each line of sight. In window coordinates that line is straight, so the shader only samples where there is light.",
+    "Use as banner packs your finished window into a link or a single file, so the same live light can run at the top of any website."
+  ],
+  "tech": ["WebGL 2", "Flood fill", "Distance fields", "No libraries"]
+}

@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kolam loom</title>
+<style>
+/* A red-oxide floor, rice flour, and a strip of brass for the controls */
+:root{--floor:#7b2c20;--deep:#4b1710;--rice:#fbf4e6;--brass:#e2b45c;font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{display:grid;grid-template-rows:minmax(0,1fr) auto;background:var(--floor);color:var(--rice);font-size:17px;overflow:hidden}
+#floor{position:relative;min-height:0;touch-action:manipulation}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:pointer}
+#count{position:absolute;left:0;right:0;top:14px;text-align:center;pointer-events:none;font-size:20px}
+#bar{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px 20px;padding:12px 16px;background:var(--deep)}
+#bar div{display:flex;gap:6px}
+label{display:flex;align-items:center;gap:10px}
+button{font:inherit;color:var(--rice);background:none;border:1px solid #b9735f;border-radius:99px;padding:7px 16px;min-height:42px;cursor:pointer;white-space:nowrap}
+button:hover{border-color:var(--rice)}
+button[aria-pressed=true]{background:var(--rice);border-color:var(--rice);color:var(--deep)}
+#one{background:var(--brass);border-color:var(--brass);color:#32100a}
+input{accent-color:var(--brass);width:110px;height:28px}
+:focus-visible{outline:3px solid var(--brass);outline-offset:3px}
+@media (max-width:640px){body{font-size:16px}#bar{gap:8px 12px;padding:10px}button{padding:6px 11px}#bar div{flex-wrap:wrap;justify-content:center}}
+</style>
+</head>
+<body>
+<div id="floor"><canvas id="c" role="img" aria-label="A kolam: looping white lines of rice flour drawn around a grid of dots on a red floor"></canvas><div id="count" role="status"></div></div>
+<div id="bar">
+  <div><button id="one">Make it one line</button><button id="fresh">New kolam</button><button id="again">Draw again</button></div>
+  <label>Dots <input id="size" type="range" min="3" max="11" step="2" value="7"></label>
+  <div role="group" aria-label="Grid"><button id="square">Square</button><button id="diamond">Diamond</button></div>
+  <button id="sym">Symmetry</button>
+</div>
+<script>
+'use strict';
+/* A sikku kolam is one or more closed lines woven around a grid of dots.
+   Between two neighbouring dots there is a gate. Open: two strands cross there.
+   Shut: both strands turn back, each staying with its own dot.
+   Every kolam here is just a set of open gates. */
+const $=id=>document.getElementById(id),cv=$('c'),g=cv.getContext('2d');
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let n=7,diamond=true,sym=true,open=new Set(),loops=[],hot=null;
+const DX=[0,1,0,-1],DY=[-1,0,1,0];                       // sides of a dot: up, right, down, left
+const has=(x,y)=>x>=0&&y>=0&&x<n&&y<n&&(!diamond||Math.abs(x-(n-1)/2)+Math.abs(y-(n-1)/2)<=(n-1)/2);
+// One name per gate: the right or lower side of the first dot
+const gate=(x,y,s)=>s===3?gate(x-1,y,1):s===0?gate(x,y-1,2):x+','+y+','+s;
+const real=(x,y,s)=>has(x,y)&&has(x+DX[s],y+DY[s]);
+function gates(){const a=[];for(let y=0;y<n;y++)for(let x=0;x<n;x++)for(const s of [1,2])if(real(x,y,s))a.push([x,y,s]);return a;}
+function turned([x,y,s]){                                 // the four quarter turns of a gate
+  if(!sym) return [gate(x,y,s)];
+  const out=[];for(let i=0;i<4;i++){out.push(gate(x,y,s));[x,y,s]=[n-1-y,x,(s+1)%4];}
+  return [...new Set(out)];
+}
+/* Follow the line. Inside a dot's cell it goes from one side to a neighbouring side,
+   turning clockwise (w=1) or anticlockwise (w=-1) about the dot. An open gate carries it to the next dot
+   with the opposite turn; a shut one keeps it circling the same dot. */
+function trace(){
+  loops=[];const seen=new Map();
+  for(let y=0;y<n;y++)for(let x=0;x<n;x++)if(has(x,y))for(let s=0;s<4;s++){
+    if(seen.has(`${x},${y},${s}`)) continue;
+    let cx=x,cy=y,from=s,w=1;const pts=[],id=loops.length;
+    for(;;){
+      const to=(from+w+4)%4,key=`${cx},${cy},${w>0?from:to}`;  // each quarter arc is walked once
+      if(seen.has(key)) break; seen.set(key,id);
+      const o=open.has(gate(cx,cy,to))&&real(cx,cy,to),r=o?.5:.37,t=(to+w+4)%4;
+      // where it meets the gate, and which way it is heading there
+      let vx=DX[t],vy=DY[t]; if(o){vx=(DX[t]+DX[to])*.7071;vy=(DY[t]+DY[to])*.7071;}
+      pts.push([cx+DX[to]*r,cy+DY[to]*r,vx,vy]);
+      if(o){cx+=DX[to];cy+=DY[to];from=(to+2)%4;w=-w;} else from=to;
+    }
+    loops.push(pts);
+  }
+  return seen;
+}
+// Opening or shutting a gate where two different lines meet always joins them, so this must end at one
+function makeOne(){
+  let tries=0;
+  while(loops.length>1&&tries++<400){
+    const before=loops.length,all=gates().sort(()=>Math.random()-.5);let done=false;
+    for(const e of all){const t=turned(e);t.forEach(flip);trace();if(loops.length<before){done=true;break;}t.forEach(flip);}
+    if(!done){                                            // symmetry is stuck: join two lines at a single gate
+      trace();for(const e of all){const k=gate(...e);flip(k);trace();if(loops.length<before) break;flip(k);}
+      trace();
+    }
+  }
+}
+const flip=k=>open.has(k)?open.delete(k):open.add(k);
+function fresh(){
+  open.clear();const done=new Set();
+  for(const e of gates()){const t=turned(e);if(t.some(k=>done.has(k))) continue;t.forEach(k=>done.add(k));if(Math.random()<.68) t.forEach(k=>open.add(k));}
+  trace();
+}
+// Prefer a symmetric kolam that already happens to be one line; force one only if none turns up
+function freshOne(){for(let i=0;i<150;i++){fresh();if(loops.length===1) return;} makeOne();}
+
+/* ---------- Rice flour ---------- */
+let W=0,H=0,R=1,U=50,X0=0,Y0=0,floor=null,flour=null,path=[],drawn=0,speed=0,busy=false;
+function layout(){
+  R=Math.min(devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;if(!W||!H) return;
+  cv.width=W*R;cv.height=H*R;U=Math.min((W-24)/n,(H-76)/n,96);X0=W/2-(n-1)/2*U;Y0=(H+34)/2-(n-1)/2*U;
+  floor=new OffscreenCanvas(cv.width,cv.height);const f=floor.getContext('2d');
+  const l=f.createRadialGradient(W*R*.35,H*R*.2,0,W*R*.5,H*R*.5,Math.max(W,H)*R*.8);
+  l.addColorStop(0,'#9a3d2b');l.addColorStop(.55,'#7b2c20');l.addColorStop(1,'#561b12');f.fillStyle=l;f.fillRect(0,0,cv.width,cv.height);
+  for(let i=0;i<W*H/160;i++){f.fillStyle=Math.random()<.5?'#ffffff09':'#0000000d';const s=Math.random()*3*R;f.fillRect(Math.random()*cv.width,Math.random()*cv.height,s*3,s);}
+}
+function lay(instant){                                    // turn the loops into one long list of points
+  path=[];
+  for(const p of loops)for(let i=0;i<p.length;i++){
+    const a=p[(i+p.length-1)%p.length],b=p[i],k=Math.hypot(b[0]-a[0],b[1]-a[1])*1.12,m=Math.max(6,Math.ceil(k*U/1.1));
+    for(let j=0;j<m;j++){const t=j/m,t2=t*t,t3=t2*t,h=[2*t3-3*t2+1,t3-2*t2+t,-2*t3+3*t2,t3-t2];
+      path.push([0,1].map(q=>h[0]*a[q]+h[1]*k*a[q+2]+h[2]*b[q]+h[3]*k*b[q+2]));}
+  }
+  flour=new OffscreenCanvas(cv.width,cv.height);const f=flour.getContext('2d');
+  f.scale(R,R);f.fillStyle='#fbf4e6';
+  for(let y=0;y<n;y++)for(let x=0;x<n;x++)if(has(x,y))for(let i=0;i<70;i++){
+    const a=Math.random()*6.28,r=Math.sqrt(Math.random())*U*.045+Math.random()**6*4;f.fillRect(X0+x*U+r*Math.cos(a),Y0+y*U+r*Math.sin(a),1.1,1.1);}
+  drawn=0;speed=instant||still?path.length:Math.max(12,path.length/330);
+  $('count').textContent=loops.length===1?'One unbroken line':loops.length+' separate lines';kick();
+}
+function kick(){if(!busy){busy=true;requestAnimationFrame(step);}}
+function step(){
+  busy=false;if(!floor) return;const f=flour.getContext('2d'),end=Math.min(path.length,Math.ceil(drawn+speed)),wd=Math.max(1.3,U*.034);
+  f.globalAlpha=.9;
+  for(;drawn<end;drawn++){const [px,py]=path[drawn],x=X0+px*U,y=Y0+py*U,thick=wd*(.85+.25*Math.sin(drawn*.021));
+    for(let k=0;k<7;k++){const a=Math.random()*6.28,r=Math.random()<.05?thick*(1+Math.random()*1.6):thick*Math.sqrt(Math.random());f.fillRect(x+r*Math.cos(a)-.5,y+r*Math.sin(a)-.5,1.15,1.15);}}
+  g.drawImage(floor,0,0);
+  g.shadowColor='#2a0a0599';g.shadowBlur=3*R;g.shadowOffsetY=1.2*R;g.drawImage(flour,0,0);g.shadowColor='transparent';
+  if(hot){g.save();g.scale(R,R);g.strokeStyle='#e2b45c';g.lineWidth=2.5;const [x,y,s]=hot;g.beginPath();g.arc(X0+(x+DX[s]*.5)*U,Y0+(y+DY[s]*.5)*U,U*.17,0,7);g.stroke();g.restore();}
+  if(drawn<path.length) kick();
+}
+
+/* ---------- Touching the floor ---------- */
+function near(e){
+  const b=cv.getBoundingClientRect(),x=(e.clientX-b.left-X0)/U,y=(e.clientY-b.top-Y0)/U;let best=.42,hit=null;
+  for(const k of gates()){const d=Math.hypot(k[0]+DX[k[2]]*.5-x,k[1]+DY[k[2]]*.5-y);if(d<best){best=d;hit=k;}}
+  return hit;
+}
+cv.onpointermove=e=>{if(e.pointerType==='touch') return;const h=near(e);if(String(h)!==String(hot)){hot=h;kick();}};
+cv.onpointerleave=()=>{hot=null;kick();};
+cv.onclick=e=>{const k=near(e);if(!k) return;turned(k).forEach(flip);trace();lay(true);};
+function marks(){$('square').setAttribute('aria-pressed',!diamond);$('diamond').setAttribute('aria-pressed',diamond);$('sym').setAttribute('aria-pressed',sym);}
+function restart(){freshOne();layout();lay();marks();}
+$('one').onclick=()=>{if(loops.length>1) makeOne();lay();};
+$('fresh').onclick=()=>{fresh();lay();};
+$('again').onclick=()=>lay();
+$('size').oninput=e=>{n=+e.target.value;restart();};
+$('square').onclick=()=>{diamond=false;restart();};
+$('diamond').onclick=()=>{diamond=true;restart();};
+$('sym').onclick=()=>{sym=!sym;marks();};
+new ResizeObserver(()=>{layout();if(floor) lay(true);}).observe($('floor'));
+restart();
+</script>
+</body>
+</html>

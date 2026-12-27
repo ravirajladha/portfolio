@@ -1,0 +1,12 @@
+{
+  "title": "Kolam loom",
+  "date": "2026-12-27",
+  "tagline": "The looping rice-flour drawings of South Indian doorsteps, woven around dots and always closed.",
+  "try": "Click between two dots to cross or part the lines. Then make it one unbroken line.",
+  "how": [
+    "Between every two neighbouring dots there is a gate. When it is open two strands cross; when it is shut each turns back around its own dot. A whole kolam is only a list of open gates.",
+    "The page walks the strands from gate to gate and counts how many separate loops it finds.",
+    "Changing a gate where two different loops meet always joins them, so repeating that is certain to end in a single line."
+  ],
+  "tech": ["Canvas 2D", "Mirror curves", "Graph walk", "No libraries"]
+}

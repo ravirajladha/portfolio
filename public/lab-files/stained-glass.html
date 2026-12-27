@@ -1,0 +1,836 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stained glass studio</title>
+<style>
+:root{
+  --lead:#20262a; --lead-2:#39434a; --box:#e6ebea; --box-2:#d3dbda; --ink:#1b2226; --soft:#4c5a61;
+  --focus:#0b5fd0;
+  font-family:"Gill Sans","Gill Sans MT",Candara,"Trebuchet MS",sans-serif;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{display:grid;grid-template-columns:minmax(0,1fr) 296px;background:var(--lead);color:var(--ink);font-size:16px;line-height:1.35;overflow:hidden}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+
+/* The room */
+#room{position:relative;min-height:0;display:grid;grid-template-rows:minmax(0,1fr) auto}
+#stage{position:relative;min-height:0;overflow:hidden;touch-action:none;background:#14181a}
+#stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#over{pointer-events:none}
+#say{position:absolute;left:0;right:0;bottom:14px;margin:auto;width:fit-content;max-width:min(92%,520px);padding:7px 14px;background:#10151ae0;color:#f0f3f2;border-radius:4px;pointer-events:none;opacity:0;transition:opacity .25s;text-align:center}
+#say.on{opacity:1}
+#light{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;padding:10px 16px;color:#e8edec}
+#light label{display:flex;align-items:center;gap:10px}
+#light .sun{flex:1 1 260px}
+#light .sun input{flex:1;min-width:80px}
+#clock{min-width:4.6em;font-variant-numeric:tabular-nums}
+#light button{background:var(--lead-2);border:0;border-radius:4px;padding:8px 13px;min-height:40px;white-space:nowrap}
+#light button:hover:not(:disabled){background:#4b5860}
+#light button:disabled{opacity:.4;cursor:default}
+#light :focus-visible{outline-color:#8fc2ff}
+input[type=range]{accent-color:#f0b64a;height:28px}
+.row{display:flex;gap:6px}
+
+/* The light box */
+#box{background:linear-gradient(#f2f5f4,var(--box) 40%,var(--box-2));padding:18px 18px 22px;overflow-y:auto;display:flex;flex-direction:column;gap:20px}
+h1{font-size:23px;line-height:1.1;margin:0;font-weight:600}
+fieldset{border:0;margin:0;padding:0;min-width:0}
+legend{padding:0;margin-bottom:7px;font-weight:600}
+legend span{font-weight:400;color:var(--soft)}
+.opts{display:grid;gap:5px;grid-template-columns:repeat(var(--n,3),minmax(0,1fr))}
+#stampbox{--n:1}
+.opts button{background:#fff9;border:1px solid #9babb0;border-radius:4px;padding:7px 4px;min-height:40px}
+.opts button:hover{background:#fff}
+.opts button[aria-pressed=true]{background:var(--lead);border-color:var(--lead);color:#fff}
+#tools button{display:grid;justify-items:center;gap:3px;padding:9px 2px 6px}
+#tools svg,.icons svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#stampbox{margin-top:8px}
+#stampbox[hidden]{display:none}
+.icons button{display:grid;place-items:center;padding:5px 0;min-width:0}
+#stamps svg{width:18px;height:18px}
+/* swatches are leaded together like a panel */
+#glass{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;padding:4px;background:var(--lead);border-radius:3px}
+#glass button,#glass label{aspect-ratio:1;border:0;padding:0;position:relative;min-width:0;border-radius:1px;background:
+  linear-gradient(135deg,#ffffff70,#fff0 45%,#0000002e),var(--c);cursor:pointer}
+#glass [aria-pressed=true]{box-shadow:inset 0 0 0 3px #fff,inset 0 0 0 5px var(--lead)}
+#glass :focus-visible{outline-color:#8fc2ff;z-index:1}
+#mix{margin-top:8px;display:flex;align-items:center;gap:10px}
+#mix input{width:52px;height:36px;padding:2px;border:1px solid #9babb0;border-radius:4px;background:#fff;cursor:pointer}
+#nogl{position:absolute;inset:0;display:grid;place-items:center;padding:30px;color:#fff;text-align:center}
+#nogl[hidden]{display:none}
+
+@media (max-width:760px){
+  body{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) 40%}
+  #light{padding:8px 12px;gap:6px 12px}
+  #light .haze{display:none}
+  #light .row{flex:1 1 100%;flex-wrap:wrap}
+  #light .row button{flex:1 1 auto;padding:8px 10px}
+  #box{padding:14px}
+  h1{display:none}
+}
+@media (prefers-reduced-motion:reduce){#say{transition:none}}
+#ex{width:min(680px,calc(100% - 24px));max-height:calc(100% - 24px);overflow:auto;border:0;border-radius:6px;padding:22px;background:var(--box);color:var(--ink)}
+#ex::backdrop{background:#0b0f11b8}
+#ex h2{margin:0;font-size:23px;line-height:1.15}
+#ex p{margin:5px 0 14px;color:var(--soft)}
+#ex #exsay{margin:12px 0 0}
+#shot{position:relative;aspect-ratio:1280/520;overflow:hidden;background:#14181a;margin-bottom:16px}
+#shot iframe{position:absolute;left:0;top:0;width:1280px;height:520px;border:0;transform-origin:0 0}
+.pair{display:grid;grid-template-columns:1fr 1.35fr;gap:16px;margin-bottom:16px}
+#code{display:block;width:100%;margin:7px 0 12px;padding:9px;border:1px solid #9babb0;border-radius:4px;background:#fff;color:var(--ink);font:13px/1.45 Consolas,Menlo,monospace;resize:vertical;word-break:break-all}
+.acts{display:flex;flex-wrap:wrap;gap:8px}
+.acts button{background:#fff9;border:1px solid #9babb0;border-radius:4px;padding:8px 16px;min-height:42px}
+.acts button:hover{background:#fff}
+#copy{background:var(--lead);border-color:var(--lead);color:#fff}
+#copy:hover{background:var(--lead-2)}
+@media (max-width:560px){.pair{grid-template-columns:1fr}}
+body.embed{grid-template:100% / 100%}
+body.embed :is(#box,#light,#say){display:none}
+body.embed #stage{pointer-events:none}
+</style>
+</head>
+<body>
+<main id="room">
+  <div id="stage">
+    <canvas id="gl" role="img" aria-label="A stained glass window in a stone room with sunlight falling through it. Draw on the window with a pointer."></canvas>
+    <canvas id="over"></canvas>
+    <div id="nogl" hidden>This studio needs WebGL 2 to draw the light. Turn on hardware acceleration in your browser settings, then reload.</div>
+    <div id="say" role="status"></div>
+  </div>
+  <div id="light">
+    <label class="sun"><span id="clock"></span><input id="hour" type="range" min="6" max="18" step="0.05" aria-label="Time of day"></label>
+    <button id="play" aria-pressed="false">Move sun</button>
+    <label class="haze">Haze <input id="haze" type="range" min="0" max="1" step="0.01" style="width:90px"></label>
+    <div class="row">
+      <button id="view"></button>
+      <button id="undo" title="Ctrl+Z">Undo</button>
+      <button id="redo" title="Ctrl+Shift+Z">Redo</button>
+      <button id="save">Save image</button>
+      <button id="banner">Use as banner</button>
+    </div>
+  </div>
+</main>
+<aside id="box" aria-label="Tools and glass">
+  <h1>Stained glass studio</h1>
+  <fieldset><legend>Tool</legend><div class="opts" id="tools" style="--n:5"></div>
+    <div class="opts icons" id="stampbox" hidden role="group" aria-label="Shape to draw"><div class="opts icons" id="stamps" style="--n:8"></div></div></fieldset>
+  <fieldset><legend>Glass <span id="gname"></span></legend><div id="glass"></div>
+    <label id="mix"><input id="custom" type="color" value="#7a3fb0"> Mix your own</label></fieldset>
+  <fieldset><legend>Surface</legend><div class="opts" id="finish" style="--n:2"></div></fieldset>
+  <fieldset><legend>Repeat</legend><div class="opts" id="repeat" style="grid-template-columns:1fr 1.55fr 1fr 1fr 1fr"></div></fieldset>
+  <fieldset><legend>Window <span id="wname"></span></legend><div class="opts icons" id="shape" style="--n:6"></div></fieldset>
+  <fieldset><legend>Start from</legend><div class="opts" id="starter" style="--n:2"></div></fieldset>
+</aside>
+
+<dialog id="ex" aria-labelledby="extitle">
+  <h2 id="extitle">Use this window as a banner</h2>
+  <p>Your design, with live light, on any website. Free to use.</p>
+  <div id="shot"><iframe title="Preview of the banner" tabindex="-1"></iframe></div>
+  <div class="pair">
+    <fieldset><legend>Window sits</legend><div class="opts" id="side"></div></fieldset>
+    <fieldset><legend>Sun</legend><div class="opts" id="sunmode"></div></fieldset>
+  </div>
+  <label for="code">Paste this where the banner should go</label>
+  <textarea id="code" readonly rows="3" spellcheck="false"></textarea>
+  <div class="acts"><button id="copy">Copy code</button><button id="file">Download file instead</button><button id="shut">Close</button></div>
+  <p id="exsay" role="status">The code loads the window from attentionisallyouneed.in. The file works on its own, so you can host it yourself.</p>
+</dialog>
+
+<script id="fs" type="x-shader">#version 300 es
+precision highp float; precision highp int; precision highp usampler2D;
+uniform vec2 uRes, uTex, uSlope;      // uSlope: sideways and downward travel of light per unit of depth
+uniform vec3 uView, uSun, uSky;       // uView: centre x, centre y, world units per pixel
+uniform float uHaze, uClose; uniform int uHover;
+uniform sampler2D tDist, tLight, tPal, tShape; uniform usampler2D tId;
+out vec4 o;
+const float WY=2.5, CY=1.75, CZ=8.5;
+
+// Integer hash: a float one drifts between neighbouring cells on some GPUs and tears the noise
+float h1(vec2 p){uvec2 v=uvec2(ivec2(floor(p*8.+.5)))*uvec2(1597334673u,3812015801u);uint n=(v.x^v.y)*1597334673u;
+  n^=n>>15;n*=2246822519u;n^=n>>13;return float(n>>8)/16777216.;}
+vec2 h2(vec2 p){float n=h1(p);return vec2(n,h1(p+n+7.1));}
+float ns(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
+  return mix(mix(h1(i),h1(i+vec2(1,0)),f.x),mix(h1(i+vec2(0,1)),h1(i+vec2(1,1)),f.x),f.y);}
+float fbm(vec2 p){float a=.5,s=0.;for(int i=0;i<4;i++){s+=a*ns(p);p=mat2(1.6,1.2,-1.2,1.6)*p+3.7;a*=.5;}return s;}
+
+// Distance to the edge of the window opening, positive inside (texture covers -2.6..2.6)
+float shape(vec2 q){vec2 c=clamp(q,-2.59,2.59);return texture(tShape,c/5.2+.5).r-length(q-c);}
+vec3 beam(vec2 q,float lod){return textureLod(tLight,q/uTex+.5,lod).rgb;}
+
+vec3 glass(vec2 q,vec2 w){
+  uint id=texelFetch(tId,ivec2((q/uTex+.5)*vec2(textureSize(tId,0))),0).r;
+  vec4 p=texelFetch(tPal,ivec2(int(id),0),0);
+  int fin=int(p.a*255.+.5);
+  vec3 c=max(p.rgb,vec3(.004));
+  float r=h1(vec2(float(id)*.37,1.7));
+  float a=r*6.28; vec2 g=mat2(cos(a),-sin(a),sin(a),cos(a))*q+r*20.;
+  float thick=.85+.5*fbm(g*2.6), shine=1.;
+  if(fin==1){ // hammered: a field of small dimples that each act as a lens
+    vec2 s=g*17.,i=floor(s);float d=9.;
+    for(int y=-1;y<2;y++)for(int x=-1;x<2;x++){vec2 k=i+vec2(x,y);d=min(d,length(k+.2+.6*h2(k)-s));}
+    shine=.66+1.0*smoothstep(.75,.0,d); thick+=.5*d;
+  }else if(fin==2){ // streaky: drawn-out swirls of thin and dense colour
+    float f=fbm(vec2(g.x*1.3,g.y*6.)+2.5*fbm(g*1.8));
+    thick=.45+1.9*smoothstep(.25,.75,f); shine=1.05;
+  }else if(fin==3){ // opal: milky, scatters the light evenly
+    float f=fbm(g*2.+2.*fbm(g*2.2));
+    c=mix(c,vec3(.82,.84,.8),.12+.4*smoothstep(.35,.75,f)); thick=.9; shine=.72;
+  }else{ // clear: faint ripples and a few trapped bubbles
+    shine=.93+.16*sin(g.y*24.+5.*ns(g*4.));
+    vec2 s=g*8.,i=floor(s);vec2 k=h2(i);float d=length(fract(s)-.2-.6*k);
+    if(k.x>.72) shine+=.45*smoothstep(.02,.0,abs(d-.055));
+  }
+  vec2 sunAt=vec2(-CZ*uSlope.x,CY-WY+CZ*uSlope.y);
+  float hot=exp(-.16*length(q-sunAt));
+  vec3 back=uSky*(1.25+.22*q.y)+uSun*(.35+1.5*hot);
+  vec3 col=pow(c,vec3(thick))*back*shine;
+  if(int(id)==uHover) col=col*1.25+.05;
+  float d=texture(tDist,q/uTex+.5).r;
+  col*=.55+.45*smoothstep(.0,.06,d-.014);           // putty shadow beside the lead
+  float hw=.0165, aa=max(uView.z*.8,.0015);
+  float m=smoothstep(hw+aa,hw-aa,d);
+  float e=.004; vec2 u=q/uTex+.5;
+  vec2 n=vec2(texture(tDist,u+vec2(e,0)/uTex).r-texture(tDist,u-vec2(e,0)/uTex).r,
+              texture(tDist,u+vec2(0,e)/uTex).r-texture(tDist,u-vec2(0,e)/uTex).r)/(2.*e);
+  float bulge=clamp(d/hw,0.,1.);
+  vec3 lead=vec3(.028,.032,.036)*(1.+1.6*bulge*dot(n,normalize(vec2(-.4,.8))))+.014*ns(q*60.);
+  col=mix(col,max(lead,vec3(.004)),m);
+  return col+(beam(q,3.5)*.09+beam(q,5.5)*.10)*(uSun+uSky)*.7;  // halation around bright pieces
+}
+
+vec3 plaster(vec2 w){
+  float n=fbm(w*1.7)*.6+fbm(w*7.)*.3+ns(w*46.)*.1;
+  return vec3(.42,.44,.43)*(.72+.5*n);
+}
+
+void main(){
+  vec2 w=uView.xy+(gl_FragCoord.xy-.5*uRes)*uView.z, q=w-vec2(0,WY);
+  vec3 C=vec3(0,CY,CZ), dir=vec3(w,0)-C;
+  float tHit=1.; vec3 col, avg=textureLod(tLight,vec2(.5),9.).rgb*(uSun+uSky);
+  avg=mix(avg,vec3(dot(avg,vec3(.3,.5,.2))),.45);
+  float grain=fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))));
+  vec2 s=vec2(uSlope.x,-uSlope.y);
+  float poolZ=min(WY/uSlope.y,9.); vec2 pool=vec2(poolZ*uSlope.x,poolZ);
+
+  if(w.y<0.){                                        // floor
+    tHit=CY/(CY-w.y); vec3 P=C+dir*tHit; vec2 f=P.xz;
+    vec2 cell=f/vec2(1.15,.8); cell.x+=.5*mod(floor(cell.y),2.);
+    vec2 id=floor(cell), e=abs(fract(cell)-.5), fw=fwidth(f/vec2(1.15,.8));
+    float joint=max(smoothstep(.488-fw.x,.494,e.x),smoothstep(.484-fw.y,.492,e.y));
+    vec3 alb=vec3(.46,.45,.42)*(.72+.34*h1(id))*(.75+.5*fbm(f*3.+id*3.));
+    alb*=1.-.6*joint;
+    float R=.004+P.z*.0055; vec3 L=vec3(0);
+    for(int i=0;i<14;i++){float k=float(i)+grain,a=k*2.39996;
+      L+=beam(f.x*vec2(1,0)+vec2(0,-WY)-P.z*s+R*sqrt(k/14.)*vec2(cos(a),sin(a)),1.6);}
+    L/=14.;
+    float under=1./(1.+.35*dot(f,f));
+    col=alb*(L*uSun*3.4*(.35+.65*normalize(vec3(s,1)).y*-1.)+avg*.32*under+avg*.16*exp(-.12*dot(f-pool,f-pool))+uSky*.012);
+    // polished stone: the mirror image of a wall point (x,y) is seen at (x,-y)
+    vec2 m=vec2(w.x+.03*(ns(f*9.)-.5),-w.y-WY);
+    float fres=.05+.55*pow(1.-CY/length(P-C),4.);
+    col+=beam(m,4.2)*(uSky+uSun*.5)*fres*(1.-joint)*(.6+.6*h1(id+3.));
+  }else{
+    float d=shape(q);
+    if(d>0.) col=glass(q,w);
+    else{
+      float e=.02; vec2 n=normalize(vec2(shape(q+vec2(e,0))-shape(q-vec2(e,0)),shape(q+vec2(0,e))-shape(q-vec2(0,e)))+1e-5);
+      vec3 alb=plaster(w);
+      vec2 far=q-pool*vec2(1,0);
+      col=alb*(avg*.17*exp(d*.75)+avg*.09*exp(-.25*dot(w-vec2(pool.x,0),w-vec2(pool.x,0)))+uSky*.011);
+      if(d>-.17){                                    // splayed stone reveal catches the colour beside it
+        float k=-d/.17;
+        vec3 near=beam(q+n*(.12-d),4.6)*(uSky+uSun*.6);
+        float face=.55+.45*dot(n,vec2(uSlope.x,-uSlope.y)*.5);
+        col=alb*(near*mix(.62,.12,k)*face+avg*.1)*smoothstep(0.,.012,-d);
+        col*=1.-.55*smoothstep(.9,1.,k);
+      }
+    }
+  }
+  // Light in the air. Traced back along the sun's direction, the view ray is a straight
+  // line across the window plane, so the lit stretch can be found exactly.
+  vec2 q0=C.xy-vec2(0,WY)-C.z*s, qd=dir.xy-dir.z*s, hs=uTex*.5;
+  vec2 ta=(-hs-q0)/qd, tb=(hs-q0)/qd, lo=min(ta,tb), hi=max(ta,tb);
+  float t0=max(max(lo.x,lo.y),0.), t1=min(min(hi.x,hi.y),tHit);
+  if(t1>t0&&uHaze>0.){
+    const int N=40; float dt=(t1-t0)/float(N); vec3 sum=vec3(0);
+    for(int i=0;i<N;i++){
+      float t=t0+(float(i)+grain)*dt, z=C.z+t*dir.z;
+      sum+=beam(q0+t*qd,2.4+min(z*.3,1.6))*exp(-z*.16)*smoothstep(0.,.25,z);
+    }
+    col+=sum*dt*length(dir)*uSun*uHaze*mix(.17,.014,uClose);
+  }
+  vec2 v=gl_FragCoord.xy/uRes-.5; col*=1.-.55*dot(v,v);
+  col=1.-exp(-col*1.25);
+  col=mix(col*12.92,1.055*pow(col,vec3(1./2.4))-.055,step(.0031308,col));
+  o=vec4(col+(grain-.5)/200.,1);
+}
+</script>
+
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+
+/* ---------- Choices ---------- */
+const GLASS=[
+ ['Ruby','#b8101c'],['Rose','#e0486a'],['Tangerine','#ee5a12'],['Amber','#f29a0c'],['Straw','#f6d23c'],['Champagne','#f3dfb0'],
+ ['Moss','#6f8f1c'],['Spring','#8fcf3c'],['Emerald','#0a8a48'],['Pine','#0b5240'],['Teal','#0a9094'],['Sea mist','#a5dccb'],
+ ['Cobalt','#1530b4'],['Azure','#1c7be0'],['Sky','#79bdf0'],['Violet','#5a24a8'],['Plum','#8c1c6e'],['Clear','#e8f0ec']];
+const TOOLS=[
+ ['paint','Paint','<path d="M5 20 3 9l8-6 10 5-3 11z" fill="currentColor" fill-opacity=".35"/>','Click a piece to set its glass'],
+ ['line','Line','<path d="M4 20 20 4"/>','Drag a straight lead line. Hold Shift for even angles'],
+ ['curve','Curve','<path d="M3 17C8 1 13 24 21 6"/>','Drag a freehand lead line'],
+ ['stamp','Shape','<path d="M12 3l2.6 5.6 6 .7-4.400 4.200 1.100 6L12 16.500 6.700 19.500l1.100-6L3.400 9.300l6-.7z"/>','Drag from the centre. The shape grows and turns toward your pointer'],
+ ['erase','Erase','<path d="M4 20 20 4M7 7l10 10"/>','Click a lead line to take it out']];
+const FINISH=[[0,'Clear'],[1,'Hammered'],[2,'Streaky'],[3,'Opal']];
+const REPEAT=[[1,'Off'],['m','Mirror'],[4,'4×'],[6,'6×'],[8,'8×']];
+
+/* Banner mode shows only the room, for use inside another page. It is on when the address has ?embed,
+   or when an exported file sets window.BANNER. Settings:
+     start=Hills    a starter window, or #d=... for a packed design
+     hour=10        time of day, 6 to 18
+     side=0.25      how far right of centre the window sits, as a share of the width (negative is left)
+     sun=mouse      mouse, slow or still
+   The page around it can also steer the sun: frame.contentWindow.postMessage({hour: 14}, '*') */
+const SOURCE='<!doctype html>\n'+document.documentElement.outerHTML;   // this file, before anything changes it
+const Q=new URLSearchParams(location.search),B=window.BANNER||Object.fromEntries(Q),EMBED=!!window.BANNER||Q.has('embed');
+if(EMBED) document.body.classList.add('embed');
+// Designs can arrive from a link, so keep only what a window can be made of
+function clean(d){
+  const num=v=>Number.isFinite(v)&&Math.abs(v)<10;
+  if(!d||!Array.isArray(d.lines)||!Array.isArray(d.fills)||!OUT[d.shape]) return null;
+  return {shape:d.shape,
+    lines:d.lines.slice(0,600).filter(l=>l&&Array.isArray(l.p)&&l.p.length>1&&l.p.length<1500&&l.p.every(q=>Array.isArray(q)&&num(q[0])&&num(q[1]))).map((l,i)=>({g:Number.isFinite(l.g)?l.g:i,p:l.p.map(q=>[q[0],q[1]])})),
+    fills:d.fills.slice(0,4000).filter(f=>Array.isArray(f)&&num(f[0])&&num(f[1])&&/^#[0-9a-f]{6}$/i.test(f[2])&&[0,1,2,3].includes(f[3]))};
+}
+
+/* ---------- State ----------
+   doc.lines: polylines {g, p:[[x,y]...]} in window units, centred on the window
+   doc.fills: [x, y, colour, finish], one point inside each piece */
+let doc={shape:2,lines:[],fills:[]};
+let tool='paint', stamp='Circle', glass=GLASS[0][1], finish=0, repeat=1;
+let hour=10.4, haze=.55, close=false, zoom=0, playing=false;
+let undo=[], redo=[], hover=0, hotLines=[], draft=null;
+const PPU=320, PAD=16, LEADGAP=3.5, MAXD=24;     // raster pixels per unit; margin; joint size; distance cap
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+/* ---------- Geometry ---------- */
+// Each window is an outline (a closed polygon). Its distance field is worked out once on a
+// SN x SN grid, which both the cutting code and the shader read.
+const ring=(n,f)=>Array.from({length:n},(_,i)=>f(i/n*2*Math.PI));
+const star=(R,r)=>ring(10,a=>{const k=Math.round(a/Math.PI*5)%2?r:R;return [k*Math.sin(a),k*Math.cos(a)];});
+const heart=a=>[16*Math.sin(a)**3,13*Math.cos(a)-5*Math.cos(2*a)-2*Math.cos(3*a)-Math.cos(4*a)];
+const mirrorX=p=>[...p,...p.slice().reverse().filter(q=>q[0]>1e-6).map(([x,y])=>[-x,y])];
+const sweep=(n,f)=>Array.from({length:n+1},(_,i)=>f(i/n));
+const OUT=[
+  ['Arch',1,1.5,()=>mirrorX([[1,-1.5],...sweep(40,t=>{const a=t*Math.acos(.48/1.48);return [1.48*Math.cos(a)-.48,.1+1.48*Math.sin(a)];})])],
+  ['Rectangle',1,1.5,()=>[[1,-1.5],[1,1.5],[-1,1.5],[-1,-1.5]]],
+  ['Round',1.25,1.25,()=>ring(160,a=>[1.25*Math.cos(a),1.25*Math.sin(a)])],
+  ['Oval',1,1.45,()=>ring(160,a=>[Math.cos(a),1.45*Math.sin(a)])],
+  ['Mughal arch',1.05,1.5,()=>mirrorX([[1.05,-1.5],...sweep(40,t=>{const u=1-t;   // an ogee: swells out, then sweeps up to a point
+    return [u*u*u*1.05+3*u*u*t*1.05+3*u*t*t*.2,u*u*u*.15+3*u*u*t*.95+3*u*t*t*.85+t*t*t*1.5];})])],
+  ['Quatrefoil',1.35,1.35,()=>ring(160,a=>{const b=a-Math.round(a/(Math.PI/2))*Math.PI/2,r=.62*Math.cos(b)+Math.sqrt(.53-.3844*Math.sin(b)**2);return [r*Math.cos(a),r*Math.sin(a)];})],
+  ['Hexagon',1.25,1.4,()=>ring(6,a=>[1.4*Math.sin(a),1.4*Math.cos(a)])],
+  ['Diamond',1.15,1.5,()=>[[0,1.5],[1.15,0],[0,-1.5],[-1.15,0]]],
+  ['Star',1.5,1.4,()=>star(1.55,.8).map(([x,y])=>[x,y-.15])],
+  ['Heart',1.35,1.25,()=>ring(120,a=>heart(a).map((v,i)=>v*.081+i*.2))],
+  ['Teardrop',1.1,1.5,()=>ring(120,a=>[1.4*Math.sin(a)*Math.sin(a/2),1.5*Math.cos(a)])],
+  ['Moon',1.35,1.4,()=>{const t0=.782,t1=1.27;    // outer arc one way, inner arc back
+    return [...sweep(90,t=>{const a=t0+t*(2*Math.PI-2*t0);return [1.35*Math.cos(a)+.2,1.35*Math.sin(a)];}),
+      ...sweep(70,t=>{const a=2*Math.PI-t1-t*(2*Math.PI-2*t1);return [Math.cos(a)+.85,Math.sin(a)*.996];}).slice(1,-1)];}]
+];
+const SN=384,SSTEP=5.2/SN,grids={};
+function shapeGrid(k){
+  if(grids[k]) return grids[k];
+  const p=OUT[k][3](),g=new Float32Array(SN*SN),n=p.length;
+  for(let j=0,o=0;j<SN;j++)for(let i=0;i<SN;i++,o++){
+    const x=(i+.5)*SSTEP-2.6,y=(j+.5)*SSTEP-2.6; let best=1e9,inside=false;
+    for(let a=n-1,b=0;b<n;a=b++){
+      const ax=p[a][0],ay=p[a][1],dx=p[b][0]-ax,dy=p[b][1]-ay;
+      let t=((x-ax)*dx+(y-ay)*dy)/(dx*dx+dy*dy||1e-12); t=t<0?0:t>1?1:t;
+      const ex=x-ax-t*dx,ey=y-ay-t*dy,d=ex*ex+ey*ey; if(d<best) best=d;
+      if((ay>y)!==(ay+dy>y)&&x<ax+dx*(y-ay)/dy) inside=!inside;
+    }
+    g[o]=(inside?1:-1)*Math.sqrt(best);
+  }
+  return grids[k]=g;
+}
+function shapeDist(x,y,k=doc.shape){
+  const g=shapeGrid(k),cl=v=>Math.max(0,Math.min(SN-1.001,(v+2.6)/SSTEP-.5)),u=cl(x),v=cl(y),i=u|0,j=v|0,a=u-i,b=v-j,o=j*SN+i;
+  return (g[o]*(1-a)+g[o+1]*a)*(1-b)+(g[o+SN]*(1-a)+g[o+SN+1]*a)*b;
+}
+function nearestOn(p,line){
+  let best=[Infinity,0,0];
+  for(let i=1;i<line.length;i++){
+    const a=line[i-1],b=line[i],dx=b[0]-a[0],dy=b[1]-a[1],L=dx*dx+dy*dy;
+    const t=L?Math.max(0,Math.min(1,((p[0]-a[0])*dx+(p[1]-a[1])*dy)/L)):0;
+    const x=a[0]+t*dx,y=a[1]+t*dy,d=Math.hypot(p[0]-x,p[1]-y);
+    if(d<best[0]) best=[d,x,y];
+  }
+  return best;
+}
+// Pull a point onto a nearby line end, line, or the frame, so pieces close up
+function snap(p,extra){
+  let best=.07,out=null;
+  const ends=doc.lines.flatMap(l=>[l.p[0],l.p[l.p.length-1]]);
+  if(extra) ends.push(extra);
+  for(const e of ends){const d=Math.hypot(e[0]-p[0],e[1]-p[1]);if(d<best){best=d;out=[e[0],e[1]];}}
+  if(out) return out;
+  for(const l of doc.lines){const n=nearestOn(p,l.p);if(n[0]<best){best=n[0];out=[n[1],n[2]];}}
+  const d=shapeDist(p[0],p[1]);
+  if(d>0&&d<Math.min(best,.07)){
+    const e=.001,gx=(shapeDist(p[0]+e,p[1])-d)/e,gy=(shapeDist(p[0],p[1]+e)-d)/e;
+    return [p[0]-gx*(d+.005),p[1]-gy*(d+.005)];
+  }
+  return out||p;
+}
+function copies(points){
+  if(repeat===1) return [points];
+  if(repeat==='m') return [points,points.map(([x,y])=>[-x,y])];
+  return Array.from({length:repeat},(_,i)=>{const a=i*2*Math.PI/repeat,c=Math.cos(a),s=Math.sin(a);
+    return points.map(([x,y])=>[x*c-y*s,x*s+y*c]);});
+}
+const circle=(x,y,r,n=72)=>Array.from({length:n+1},(_,i)=>{const a=i%n/n*2*Math.PI;return [x+r*Math.cos(a),y+r*Math.sin(a)];});
+function simplify(p,eps){
+  if(p.length<3) return p;
+  const a=p[0],b=p[p.length-1];let far=0,at=0;
+  for(let i=1;i<p.length-1;i++){const d=nearestOn(p[i],[a,b])[0];if(d>far){far=d;at=i;}}
+  return far<eps?[a,b]:[...simplify(p.slice(0,at+1),eps).slice(0,-1),...simplify(p.slice(at),eps)];
+}
+function smooth(p){                               // Catmull-Rom through the simplified points
+  p=simplify(p,.012); if(p.length<3) return p;
+  const out=[p[0]];
+  for(let i=0;i<p.length-1;i++){
+    const a=p[i-1]||p[i],b=p[i],c=p[i+1],d=p[i+2]||c;
+    for(let k=1;k<=8;k++){const t=k/8,t2=t*t,t3=t2*t;
+      out.push([0,1].map(j=>.5*(2*b[j]+(c[j]-a[j])*t+(2*a[j]-5*b[j]+4*c[j]-d[j])*t2+(3*b[j]-a[j]-3*c[j]+d[j])*t3)));}
+  }
+  return out;
+}
+
+// Closed shapes for the Shape tool, pointing up, about one unit in radius
+const STAMPS={
+  Circle:()=>circle(0,0,1), Triangle:()=>ring(3,a=>[Math.sin(a),Math.cos(a)]), Square:()=>ring(4,a=>[1.2*Math.sin(a+Math.PI/4),1.2*Math.cos(a+Math.PI/4)]),
+  Diamond:()=>[[0,1],[.62,0],[0,-1],[-.62,0]], Hexagon:()=>ring(6,a=>[Math.sin(a),Math.cos(a)]), Star:()=>star(1,.45),
+  Heart:()=>ring(60,a=>heart(a).map((v,i)=>v/15+i*.15)),
+  Petal:()=>mirrorX(sweep(24,t=>[.3*Math.sin(Math.PI*t)**.85+(t%1?1e-5:0),t]))    // grows from its base, for flowers
+};
+function stampAt(c,to,even){
+  const r=Math.hypot(to[0]-c[0],to[1]-c[1]); let a=Math.atan2(to[0]-c[0],to[1]-c[1]);
+  if(even) a=Math.round(a/(Math.PI/12))*Math.PI/12;
+  const p=STAMPS[stamp]().map(([x,y])=>[c[0]+r*(x*Math.cos(a)+y*Math.sin(a)),c[1]+r*(y*Math.cos(a)-x*Math.sin(a))]);
+  const l=p[p.length-1]; if(Math.hypot(l[0]-p[0][0],l[1]-p[0][1])>1e-6) p.push(p[0]);
+  return p;
+}
+
+/* ---------- Cutting: turn lines into pieces ---------- */
+let cut=null;  // {W,H,dist,id,n,pole:[[x,y]],mid:[[x,y]],fill:[[colour,finish]]}
+function cutGlass(){
+  const [,hw,hh]=OUT[doc.shape];
+  const W=2*Math.round(hw*PPU)+2*PAD,H=2*Math.round(hh*PPU)+2*PAD,N=W*H,dist=new Float32Array(N),id=new Uint16Array(N);
+  const X=i=>(i+.5-W/2)/PPU,Y=j=>(j+.5-H/2)/PPU;
+  for(let j=0,k=0;j<H;j++)for(let i=0;i<W;i++,k++)
+    dist[k]=Math.max(-1,Math.min(MAXD,shapeDist(X(i),Y(j))*PPU));
+  for(const l of doc.lines)for(let s=1;s<l.p.length;s++){
+    const ax=l.p[s-1][0]*PPU+W/2-.5,ay=l.p[s-1][1]*PPU+H/2-.5,bx=l.p[s][0]*PPU+W/2-.5,by=l.p[s][1]*PPU+H/2-.5;
+    const dx=bx-ax,dy=by-ay,L=dx*dx+dy*dy||1e-9;
+    const i0=Math.max(0,Math.floor(Math.min(ax,bx)-MAXD)),i1=Math.min(W-1,Math.ceil(Math.max(ax,bx)+MAXD));
+    const j0=Math.max(0,Math.floor(Math.min(ay,by)-MAXD)),j1=Math.min(H-1,Math.ceil(Math.max(ay,by)+MAXD));
+    for(let j=j0;j<=j1;j++)for(let i=i0;i<=i1;i++){
+      let t=((i-ax)*dx+(j-ay)*dy)/L; t=t<0?0:t>1?1:t;
+      const ex=i-ax-t*dx,ey=j-ay-t*dy,d2=ex*ex+ey*ey,k=j*W+i;
+      if(dist[k]>0&&d2<dist[k]*dist[k]) dist[k]=Math.sqrt(d2);
+    }
+  }
+  // flood each piece, then grow the labels under the lead
+  const q=new Int32Array(N); let n=0; const mid=[null],pole=[null];
+  for(let k0=0;k0<N;k0++){
+    if(id[k0]||dist[k0]<=LEADGAP||n>4000) continue;
+    let a=0,b=1,sx=0,sy=0; q[0]=k0; id[k0]=++n;
+    while(a<b){const k=q[a++];sx+=k%W;sy+=k/W|0;
+      for(const m of [k-1,k+1,k-W,k+W]) if(!id[m]&&dist[m]>LEADGAP){id[m]=n;q[b++]=m;}}
+    if(b<50){for(let i=0;i<b;i++){id[q[i]]=0;dist[q[i]]=Math.min(dist[q[i]],LEADGAP);} n--; continue;}
+    const cx=sx/b,cy=sy/b; let top=0,near=Infinity,at=k0;
+    for(let i=0;i<b;i++) top=Math.max(top,dist[q[i]]);
+    for(let i=0;i<b;i++) if(dist[q[i]]>top-.05){const d=Math.hypot(q[i]%W-cx,(q[i]/W|0)-cy);if(d<near){near=d;at=q[i];}}
+    mid.push([X(cx),Y(cy)]); pole.push([X(at%W),Y(at/W|0)]);
+  }
+  let a=0,b=0; for(let k=0;k<N;k++) if(id[k]) q[b++]=k;
+  while(a<b){const k=q[a++],i=k%W;
+    if(i>0&&!id[k-1]){id[k-1]=id[k];q[b++]=k-1;} if(i<W-1&&!id[k+1]){id[k+1]=id[k];q[b++]=k+1;}
+    if(k>=W&&!id[k-W]){id[k-W]=id[k];q[b++]=k-W;} if(k<N-W&&!id[k+W]){id[k+W]=id[k];q[b++]=k+W;}}
+  return {W,H,dist,id,n,mid,pole,fill:Array.from({length:n+1},()=>['#e8f0ec',0])};
+}
+function pieceAt(c,x,y){
+  const i=Math.floor(x*PPU+c.W/2),j=Math.floor(y*PPU+c.H/2);
+  return i<0||j<0||i>=c.W||j>=c.H?0:c.id[j*c.W+i];
+}
+// Rebuild from doc.fills (loading, undo) or, with inherit, from whatever glass was there before
+function rebuild(inherit){
+  const old=cut; cut=cutGlass();
+  if(inherit&&old){
+    const votes=Array.from({length:cut.n+1},()=>new Map()),ox=(old.W-cut.W)/2,oy=(old.H-cut.H)/2;
+    for(let j=0;j<cut.H;j+=3)for(let i=0;i<cut.W;i+=3){
+      const k=j*cut.W+i,x=i+ox,y=j+oy; if(cut.dist[k]<=LEADGAP||x<0||y<0||x>=old.W||y>=old.H) continue;
+      const ok=y*old.W+x; if(old.dist[ok]<=0) continue;
+      const v=votes[cut.id[k]],o=old.id[ok]; v.set(o,(v.get(o)||0)+1);
+    }
+    votes.forEach((v,r)=>{let top=0;for(const [o,c] of v) if(c>top&&o){top=c;cut.fill[r]=old.fill[o];}});
+  }else for(const [x,y,c,f] of doc.fills){const r=pieceAt(cut,x,y);if(r) cut.fill[r]=[c,f];}
+  hover=0; sendCut(); sendGlass();
+}
+function keepFills(){doc.fills=[];for(let r=1;r<=cut.n;r++) doc.fills.push([+cut.pole[r][0].toFixed(4),+cut.pole[r][1].toFixed(4),...cut.fill[r]]);}
+
+/* ---------- Starter windows ---------- */
+const pick=(...names)=>names.map(n=>GLASS.find(g=>g[0]===n)[1]);
+const span=(a,b,f,n=48)=>Array.from({length:n+1},(_,i)=>f(a+(b-a)*i/n));
+const STARTERS={
+  Rose(){
+    const L=[circle(0,0,.28),circle(0,0,.9)];
+    for(let k=0;k<8;k++){
+      const a=k*Math.PI/4,at=(r,s)=>[r*Math.cos(a)-s*Math.sin(a),r*Math.sin(a)+s*Math.cos(a)];
+      for(const m of [1,-1]) L.push(span(0,1,t=>at(.28+.62*t,m*.205*Math.sin(Math.PI*t)**.85),24));
+      const b=a+Math.PI/8; L.push([[.9*Math.cos(b),.9*Math.sin(b)],[1.3*Math.cos(b),1.3*Math.sin(b)]]);
+      L.push(circle(...at(1.075,0),.12,36),[at(.9,0),at(.955,0)],[at(1.195,0),at(1.3,0)]);
+    }
+    const [am,ru,co,az,te,st,vi]=pick('Amber','Ruby','Cobalt','Azure','Teal','Straw','Violet');
+    return {shape:2,L,color:(x,y)=>{
+      const r=Math.hypot(x,y),e=((Math.atan2(y,x)/(Math.PI/4))%1+1)%1,on=Math.min(e,1-e),k=Math.round(Math.atan2(y,x)/(Math.PI/4))&1;
+      if(r<.2) return [am,1];
+      if(r<.88) return on<.2?[k?vi:ru,2]:[az,0];
+      return on<.05?[st,1]:[(Math.floor(Math.atan2(y,x)/(Math.PI/4))&1)?co:te,0];}};
+  },
+  Hills(){
+    const f1=x=>-.2+.17*Math.sin(2*x+.6),f2=x=>-.62+.15*Math.sin(2.4*x-1.2),f3=x=>-1.08+.12*Math.sin(3*x+1);
+    const sx=.22,sy=.42,L=[circle(sx,sy,.27),circle(sx,sy,.42)];
+    for(const f of [f1,f2,f3]) L.push(span(-1.05,1.05,x=>[x,f(x)]));
+    for(let k=0;k<14;k++){
+      const a=(k+.35)*Math.PI/7,c=Math.cos(a),s=Math.sin(a); let r=.42;
+      while(r<3&&shapeDist(sx+r*c,sy+r*s,0)>0&&sy+r*s>f1(sx+r*c)) r+=.005;
+      L.push([[sx+.42*c,sy+.42*s],[sx+r*c,sy+r*s]]);
+    }
+    for(const x of [-.45,.35]) L.push([[x,f1(x)],[x+.12,f2(x+.12)]]);
+    for(const x of [-.1,.62]) L.push([[x,f2(x)],[x-.15,f3(x-.15)]]);
+    for(const x of [-.4,.3]) L.push([[x,f3(x)],[x+.1,-1.55]]);
+    const g1=pick('Spring','Moss','Spring'),g2=pick('Emerald','Pine','Emerald'),g3=pick('Teal','Azure','Cobalt');
+    const [am,st,ta,ro,sk,az,vi]=pick('Amber','Straw','Tangerine','Rose','Sky','Azure','Violet'),sky=[ro,ta,sk,az,vi,sk,ta];
+    return {shape:0,L,color:(x,y)=>{
+      const r=Math.hypot(x-sx,y-sy); if(r<.1) return r<.01?[am,1]:[st,1];
+      const col=(g,x)=>g[x<-.35?0:x<.4?1:2];
+      if(y<f3(x)) return [col(g3,x),1]; if(y<f2(x)) return [col(g2,x),2]; if(y<f1(x)) return [col(g1,x),2];
+      return [sky[Math.floor((Math.atan2(y-sy,x-sx)+2*Math.PI)/(Math.PI/7)-.35)%7],2];}};
+  },
+  Diamonds(){
+    const L=[[[-.8,-1.3],[.8,-1.3],[.8,1.3],[-.8,1.3],[-.8,-1.3]]];
+    for(let k=-8;k<=8;k++)for(const m of [1,-1]){       // clip each diagonal to the inner panel
+      const y=x=>1.3*(m*x/.4+k*2)/4+0; let a=-.8,b=.8;
+      const sl=m*1.3/1.6,c=k*.65; const e=[(-1.3-c)/sl,(1.3-c)/sl].sort((p,q)=>p-q);
+      a=Math.max(a,e[0]);b=Math.min(b,e[1]); if(b-a>.01) L.push([[a,sl*a+c],[b,sl*b+c]]);
+    }
+    for(const s of [1,-1]){for(const t of [1,-1]) L.push([[s*.8,t*1.3],[s*1.05,t*1.55]]);
+      for(const y of [-.65,0,.65]) L.push([[s*.8,y],[s*1.05,y]]); L.push([[0,s*1.3],[0,s*1.55]]);}
+    const mix=pick('Champagne','Amber','Sea mist','Clear','Straw','Rose'),[ru,co]=pick('Ruby','Cobalt');
+    return {shape:1,L,color:(x,y)=>Math.abs(x)>.8||Math.abs(y)>1.3?[(Math.round(Math.abs(y)*3)&1)?ru:co,0]
+      :[mix[Math.abs(Math.round(x*5)*5+Math.round(y*6)*3)%6],Math.abs(Math.round(x*5+y*3))%2?1:3]};
+  },
+  Blank(){return {shape:doc.shape,L:[],color:()=>[GLASS[17][1],0]};}
+};
+function start(name){
+  const s=STARTERS[name](); let g=Date.now();
+  doc={shape:s.shape,lines:s.L.map(p=>({g:g++,p})),fills:[]}; cut=cutGlass();
+  // the sun's halo ring shares its centre with the sun, so tell pieces apart by an actual inside point
+  for(let r=1;r<=cut.n;r++){
+    const [x,y]=name==='Hills'&&Math.hypot(cut.mid[r][0]-.22,cut.mid[r][1]-.42)<.05
+      ?(Math.hypot(cut.pole[r][0]-.22,cut.pole[r][1]-.42)>.2?[.27,.42]:[.22,.42]):cut.mid[r];
+    cut.fill[r]=s.color(x,y);
+  }
+  keepFills(); hover=0; sendCut(); sendGlass();
+}
+
+/* ---------- WebGL ---------- */
+const cv=$('gl'),gl=cv.getContext('webgl2',{antialias:false}),U={},T={};
+let live=!!gl;
+function setupGL(){
+  const p=gl.createProgram();
+  const add=(type,src)=>{const s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);
+    if(!gl.getShaderParameter(s,gl.COMPILE_STATUS)) throw Error(gl.getShaderInfoLog(s)); gl.attachShader(p,s);};
+  add(gl.VERTEX_SHADER,'#version 300 es\nvoid main(){vec2 p=vec2(gl_VertexID==1?3:-1,gl_VertexID==2?3:-1);gl_Position=vec4(p,0,1);}');
+  add(gl.FRAGMENT_SHADER,$('fs').textContent.trim());
+  gl.linkProgram(p); if(!gl.getProgramParameter(p,gl.LINK_STATUS)) throw Error(gl.getProgramInfoLog(p));
+  gl.useProgram(p); gl.bindVertexArray(gl.createVertexArray());
+  for(const u of ['uRes','uTex','uSlope','uView','uSun','uSky','uHaze','uClose','uHover']) U[u]=gl.getUniformLocation(p,u);
+  ['tDist','tLight','tPal','tId','tShape'].forEach((n,i)=>{
+    T[n]=gl.createTexture(); gl.activeTexture(gl.TEXTURE0+i); gl.bindTexture(gl.TEXTURE_2D,T[n]);
+    gl.uniform1i(gl.getUniformLocation(p,n),i);
+    const f=i<2||i===4?gl.LINEAR:gl.NEAREST;
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,i===1?gl.LINEAR_MIPMAP_LINEAR:f);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,f);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+  });
+  gl.pixelStorei(gl.UNPACK_ALIGNMENT,1);
+}
+function sendCut(){
+  if(live){
+    gl.activeTexture(gl.TEXTURE4); gl.texImage2D(gl.TEXTURE_2D,0,gl.R16F,SN,SN,0,gl.RED,gl.FLOAT,shapeGrid(doc.shape));
+    const {W,H}=cut,d=cut.dist.map(v=>v/PPU);
+    gl.activeTexture(gl.TEXTURE0); gl.texImage2D(gl.TEXTURE_2D,0,gl.R16F,W,H,0,gl.RED,gl.FLOAT,d);
+    gl.activeTexture(gl.TEXTURE3); gl.texImage2D(gl.TEXTURE_2D,0,gl.R16UI,W,H,0,gl.RED_INTEGER,gl.UNSIGNED_SHORT,cut.id);
+  }
+}
+const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+function sendGlass(){
+  if(live){
+    const {W,H,dist,id}=cut,pal=new Uint8Array(4096*4),lt=new Uint8Array(W*H*4),dim=[1,1,.95,.72];
+    for(let r=1;r<=cut.n;r++){const [c,f]=cut.fill[r];pal.set([...rgb(c),f],r*4);}
+    for(let k=0;k<id.length;k++){
+      const a=dist[k]-4.8; if(a<=0) continue;         // what gets past the lead
+      const r=id[k]*4,m=Math.min(1,a)*dim[pal[r+3]];
+      lt[k*4]=pal[r]*m;lt[k*4+1]=pal[r+1]*m;lt[k*4+2]=pal[r+2]*m;lt[k*4+3]=255;
+    }
+    gl.activeTexture(gl.TEXTURE2); gl.texImage2D(gl.TEXTURE_2D,0,gl.SRGB8_ALPHA8,4096,1,0,gl.RGBA,gl.UNSIGNED_BYTE,pal);
+    gl.activeTexture(gl.TEXTURE1); gl.texImage2D(gl.TEXTURE_2D,0,gl.SRGB8_ALPHA8,W,H,0,gl.RGBA,gl.UNSIGNED_BYTE,lt);
+    gl.generateMipmap(gl.TEXTURE_2D);
+  }
+  redraw();
+}
+
+/* ---------- Drawing the room (only when something changes) ---------- */
+const stage=$('stage'),ov=$('over'),cx=ov.getContext('2d');
+let queued=false,last=0,slow=false;
+function redraw(){if(!queued){queued=true;requestAnimationFrame(frame);}}
+function view(){
+  const w=stage.clientWidth,h=stage.clientHeight,e=zoom*zoom*(3-2*zoom),[,hw,hh]=OUT[doc.shape];
+  const far=Math.max(6.9/h,3.4/w),near=Math.max((2*hh+.6)/h,(2*hw+.6)/w);
+  const s=far*Math.pow(near/far,e);
+  return {w,h,x:EMBED&&w>760?-(+B.side||0)*w*s:0,y:1.3+(2.5-1.3)*e,s};
+}
+const mixN=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*t);
+function paintRoom(){
+  const v=view(),f=(hour-6)/12,up=Math.sin(Math.PI*f),el=(9+40*up)*Math.PI/180;
+  const warm=Math.min(1,up*1.35),bright=.25+.75*Math.min(1,up*2.2);
+  const sun=mixN([1.25,.5,.2],[1.18,1.08,.92],warm).map(c=>c*bright*1.25),sky=mixN([.42,.34,.42],[.72,.86,1],warm).map(c=>c*(.35+.65*warm));
+  gl.viewport(0,0,cv.width,cv.height);
+  gl.uniform2f(U.uRes,cv.width,cv.height); gl.uniform2f(U.uTex,cut.W/PPU,cut.H/PPU);
+  gl.uniform2f(U.uSlope,0.85*(1-2*f)+1e-4,Math.tan(el)); gl.uniform3f(U.uView,v.x,v.y,v.s*v.w/cv.width);
+  gl.uniform3fv(U.uSun,sun); gl.uniform3fv(U.uSky,sky); gl.uniform1f(U.uHaze,haze*1.6); gl.uniform1f(U.uClose,zoom);
+  gl.uniform1i(U.uHover,hover||-1);
+  gl.drawArrays(gl.TRIANGLES,0,3);
+}
+function frame(now){
+  queued=false; const dt=Math.min(.05,(now-last)/1000||0); last=now;
+  const goal=close?1:0;
+  if(zoom!==goal){zoom=still?goal:goal>zoom?Math.min(goal,zoom+dt*1.6):Math.max(goal,zoom-dt*1.6);redraw();}
+  if(slow){hour=12-3.2*Math.cos(now/9000);redraw();}
+  if(playing){hour+=dt*.35;if(hour>18)hour=6;$('hour').value=hour;showClock();redraw();}
+  const r=Math.min(devicePixelRatio||1,1.5),w=Math.round(stage.clientWidth*r),h=Math.round(stage.clientHeight*r);
+  if(cv.width!==w||cv.height!==h){cv.width=ov.width=w;cv.height=ov.height=h;}
+  if(live&&w&&h) paintRoom();
+  sketch(r);
+}
+// Overlay: the line being drawn and lines about to be erased
+function sketch(r){
+  const v=view(),at=([x,y])=>[(x-v.x)/v.s+v.w/2,v.h/2-(y-v.y)/v.s];
+  cx.setTransform(r,0,0,r,0,0); cx.clearRect(0,0,v.w,v.h); cx.lineCap=cx.lineJoin='round';
+  const trace=(p,c,w)=>{cx.beginPath();p.forEach((q,i)=>cx[i?'lineTo':'moveTo'](...at(q)));cx.strokeStyle=c;cx.lineWidth=w;cx.stroke();};
+  for(const l of hotLines){trace(l.p,'#fff',7);trace(l.p,'#c01818',4);}
+  if(draft&&draft.p.length>1) for(const p of copies(draft.p)){trace(p,'#fff',7);trace(p,'#20262a',4);}
+}
+
+/* ---------- Editing ---------- */
+let sayT;
+function say(t){$('say').textContent=t;$('say').classList.add('on');clearTimeout(sayT);sayT=setTimeout(()=>$('say').classList.remove('on'),3800);}
+const snapshot=()=>JSON.stringify(doc);
+function changed(before){
+  keepFills(); if(before&&before!==snapshot()){undo.push(before);if(undo.length>80)undo.shift();redo=[];}
+  try{localStorage.setItem('stained-glass',snapshot());}catch{}
+  sync();
+}
+function travel(from,to){
+  if(!from.length) return;
+  to.push(snapshot()); doc=JSON.parse(from.pop()); rebuild(false); changed(); }
+function addLine(points){
+  const before=snapshot(),n=cut.n,g=Date.now(),made=[];
+  for(const p of copies(points)){
+    if(made.some(m=>p.every(q=>nearestOn(q,m)[0]<.01))) continue;   // a copy that lands on itself
+    made.push(p); doc.lines.push({g,p:p.map(q=>q.map(c=>+c.toFixed(4)))});
+  }
+  rebuild(true); changed(before);
+  if(cut.n<=n) say('That line has a loose end, so it didn’t cut a new piece. Run it to another line or the frame.');
+}
+function paintAt(p){
+  let hit=false;
+  for(const [q] of copies([p])){
+    const r=shapeDist(...q)>0?pieceAt(cut,...q):0;
+    if(r&&(cut.fill[r][0]!==glass||cut.fill[r][1]!==finish)){cut.fill[r]=[glass,finish];hit=true;}
+  }
+  if(hit) sendGlass();
+}
+function linesNear(p){
+  let best=.07,l=null; for(const k of doc.lines){const d=nearestOn(p,k.p)[0];if(d<best){best=d;l=k;}}
+  return !l?[]:repeat===1?[l]:doc.lines.filter(k=>k.g===l.g);
+}
+function world(e){const b=stage.getBoundingClientRect(),v=view();return [v.x+(e.clientX-b.left-v.w/2)*v.s,v.y-(e.clientY-b.top-v.h/2)*v.s-2.5];}
+let act=null;
+stage.addEventListener('pointerdown',e=>{
+  if(e.button||act) return; const p=world(e); stage.setPointerCapture(e.pointerId);
+  if(shapeDist(...p)<-.14){act={id:e.pointerId,sun:e.clientX,h:hour};return;}
+  act={id:e.pointerId,before:snapshot()};
+  if(tool==='paint') paintAt(p);
+  else if(tool==='erase'){
+    const gone=linesNear(p); hotLines=[];
+    if(gone.length){doc.lines=doc.lines.filter(l=>!gone.includes(l));rebuild(true);changed(act.before);}
+    act=null;
+  }else draft={from:tool==='stamp'?p:snap(p),p:[]};
+});
+stage.addEventListener('pointermove',e=>{
+  const p=world(e);
+  if(act&&act.id!==e.pointerId) return;
+  if(act&&'sun' in act){hour=Math.max(6,Math.min(18,act.h+(e.clientX-act.sun)/stage.clientWidth*12));$('hour').value=hour;showClock();redraw();return;}
+  if(draft){
+    const a=draft.from;
+    if(tool==='line'){
+      let b=p; if(e.shiftKey){const r=Math.hypot(b[0]-a[0],b[1]-a[1]),t=Math.round(Math.atan2(b[1]-a[1],b[0]-a[0])/(Math.PI/12))*Math.PI/12;b=[a[0]+r*Math.cos(t),a[1]+r*Math.sin(t)];}
+      else b=snap(b);
+      draft.p=[a,b];
+    }else if(tool==='stamp') draft.p=stampAt(a,p,e.shiftKey);
+    else{ if(!draft.p.length) draft.p=[a]; const l=draft.p[draft.p.length-1]; if(Math.hypot(p[0]-l[0],p[1]-l[1])>.012) draft.p.push(p); }
+    redraw(); return;
+  }
+  if(act&&tool==='paint'){paintAt(p);return;}
+  const inWin=shapeDist(...p)>=-.14; stage.style.cursor=!inWin?'ew-resize':tool==='paint'||tool==='erase'?'pointer':'crosshair';
+  const h=tool==='paint'&&shapeDist(...p)>0&&e.pointerType!=='touch'?pieceAt(cut,...p):0,hl=tool==='erase'&&inWin?linesNear(p):[];
+  if(h!==hover||hl.length!==hotLines.length||hl[0]!==hotLines[0]){hover=h;hotLines=hl;redraw();}
+});
+function finishAct(e,cancel){
+  if(!act||act.id!==e.pointerId) return; const a=act,d=draft; act=draft=null;
+  if(d&&!cancel&&d.p.length>1){
+    let p=d.p; const xs=p.map(q=>q[0]),ys=p.map(q=>q[1]);
+    if(Math.hypot(Math.max(...xs)-Math.min(...xs),Math.max(...ys)-Math.min(...ys))>.05){
+      if(tool==='curve'){p=p.slice();p[p.length-1]=snap(p[p.length-1],p.length>12?p[0]:null);
+        // a closed loop has no chord to simplify against, so halve it first
+        const h=p.length>>1; p=p.length>12&&Math.hypot(p[0][0]-p[p.length-1][0],p[0][1]-p[p.length-1][1])<.05
+          ?[...smooth(p.slice(0,h+1)),...smooth(p.slice(h)).slice(1)]:smooth(p);}
+      addLine(p);
+    }
+  }else if(tool==='paint'&&a.before) changed(a.before);
+  redraw();
+}
+stage.addEventListener('pointerup',e=>finishAct(e));
+stage.addEventListener('pointercancel',e=>finishAct(e,true));
+stage.addEventListener('pointerleave',()=>{if(!act&&(hover||hotLines.length)){hover=0;hotLines=[];redraw();}});
+
+/* ---------- Controls ---------- */
+function group(id,items,get,set){
+  for(const [v,label,icon,tip] of items){
+    const b=document.createElement('button'); b.type='button';
+    b.innerHTML=(icon?`<svg viewBox="0 0 24 24" aria-hidden="true">${icon}</svg>`:'')+label; if(tip) b.title=tip; if(!label) b.setAttribute('aria-label',tip);
+    if(get) b._on=()=>get()===v; b.onclick=()=>{set(v,tip);sync();redraw();}; $(id).append(b);
+  }
+}
+group('tools',TOOLS,()=>tool,(v,tip)=>{tool=v;hover=0;hotLines=[];if(v!=='paint')close=true;say(tip);});
+group('finish',FINISH,()=>finish,v=>{finish=v;tool='paint';});
+group('repeat',REPEAT,()=>repeat,v=>{repeat=v;if(v!==1)say('Lines and paint now repeat around the centre of the window');});
+const outline=p=>{const xs=p.map(q=>q[0]),ys=p.map(q=>q[1]),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys),k=19/Math.max(x1-x0,y1-y0);
+  return '<path d="M'+p.map(([x,y])=>(12+(x-(x0+x1)/2)*k).toFixed(1)+' '+(12-(y-(y0+y1)/2)*k).toFixed(1)).join('L')+'z"/>';};
+group('stamps',Object.keys(STAMPS).map(k=>[k,'',outline(STAMPS[k]()),k]),()=>stamp,v=>{stamp=v;tool='stamp';close=true;hover=0;hotLines=[];});
+group('shape',OUT.map((o,i)=>[i,'',outline(o[3]()),o[0]]),()=>doc.shape,v=>{if(v===doc.shape)return;const b=snapshot();doc.shape=v;rebuild(true);changed(b);});
+group('starter',Object.keys(STARTERS).map(k=>[k,k]),null,k=>{const b=snapshot();start(k);changed(b);if(k==='Blank'){close=true;tool='line';say('Drag from edge to edge to make your first cut');}});
+for(const [n,c] of GLASS){
+  const b=document.createElement('button'); b.type='button'; b.style.setProperty('--c',c); b.title=n; b.setAttribute('aria-label',n);
+  b._on=()=>glass===c; b.onclick=()=>{glass=c;tool='paint';hotLines=[];sync();redraw();}; $('glass').append(b);
+}
+$('custom').oninput=e=>{glass=e.target.value;tool='paint';hotLines=[];sync();redraw();};
+$('custom').onclick=()=>{glass=$('custom').value;tool='paint';sync();};
+function sync(){
+  document.querySelectorAll('#box button,#ex button').forEach(b=>b._on&&b.setAttribute('aria-pressed',b._on()));
+  const g=GLASS.find(g=>g[1]===glass); $('gname').textContent=g?g[0]:'Your mix';
+  $('view').textContent=close?'Step back':'Move closer'; $('stampbox').hidden=tool!=='stamp'; $('wname').textContent=OUT[doc.shape][0]; $('undo').disabled=!undo.length; $('redo').disabled=!redo.length;
+}
+function showClock(){const m=Math.round(hour*60/5)*5,h=m/60|0;$('clock').textContent=`${(h+11)%12+1}:${String(m%60).padStart(2,'0')} ${h<12?'am':'pm'}`;$('hour').setAttribute('aria-valuetext',$('clock').textContent);}
+$('hour').value=hour; $('haze').value=haze;
+$('hour').oninput=e=>{hour=+e.target.value;showClock();redraw();};
+$('haze').oninput=e=>{haze=+e.target.value;redraw();};
+$('play').onclick=()=>{playing=!playing;$('play').textContent=playing?'Stop sun':'Move sun';$('play').setAttribute('aria-pressed',playing);redraw();};
+$('view').onclick=()=>{close=!close;sync();redraw();};
+$('undo').onclick=()=>travel(undo,redo); $('redo').onclick=()=>travel(redo,undo);
+$('save').onclick=()=>{
+  if(!live) return; hover=0; paintRoom();
+  cv.toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='stained-glass.png';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);say('Image saved to your downloads');});
+};
+/* ---------- Export as a banner ---------- */
+// A design travels in a link as deflated JSON. It sits after the #, so it is never sent to the server.
+async function squeeze(bytes,stream){return new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(stream)).arrayBuffer());}
+async function pack(d){
+  const small={shape:d.shape,lines:d.lines.map(l=>({p:l.p.map(q=>q.map(v=>+v.toFixed(3)))})),fills:d.fills.map(f=>[+f[0].toFixed(3),+f[1].toFixed(3),f[2],f[3]])};
+  const z=await squeeze(new TextEncoder().encode(JSON.stringify(small)),new CompressionStream('deflate-raw'));
+  let t='';for(const c of z) t+=String.fromCharCode(c);
+  return btoa(t).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+}
+async function unpack(t){
+  if(t.length>90000) return null;
+  const z=Uint8Array.from(atob(t.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
+  return clean(JSON.parse(new TextDecoder().decode(await squeeze(z,new DecompressionStream('deflate-raw')))));
+}
+const HOST='https://attentionisallyouneed.in/lab-files/stained-glass.html';
+let side=.22,sunMode='mouse',turn=0;
+const settings=()=>({hour:+hour.toFixed(2),haze:+haze.toFixed(2),side,sun:sunMode});
+function bannerFile(){
+  const data=JSON.stringify({...settings(),doc}).replace(/</g,'\\u003c');
+  return SOURCE.replace('<body>',()=>'<body>\n<script>window.BANNER='+data+'<\/script>');
+}
+const frameTag=src=>`<iframe src="${src}" title="Stained glass window with sunlight falling through it" style="display:block;width:100%;height:560px;border:0" loading="lazy"></iframe>`;
+async function showBanner(){
+  const mine=++turn,box=$('shot'),f=box.firstElementChild; f.style.transform=`scale(${box.clientWidth/1280})`; f.srcdoc=bannerFile();
+  const packed=await pack(doc); if(mine!==turn) return;
+  $('code').value=frameTag(`${HOST}?embed&amp;${new URLSearchParams(settings()).toString().replace(/&/g,'&amp;')}#d=${packed}`);
+}
+group('side',[[-.22,'Left'],[0,'Middle'],[.22,'Right']],()=>side,v=>{side=v;showBanner();});
+group('sunmode',[['mouse','Follows mouse'],['slow','Drifts'],['still','Stays still']],()=>sunMode,v=>{sunMode=v;showBanner();});
+$('banner').onclick=()=>{$('ex').showModal();showBanner();};
+$('shut').onclick=()=>$('ex').close();
+$('ex').onclose=()=>{turn++;$('shot').firstElementChild.removeAttribute('srcdoc');};
+$('copy').onclick=async()=>{
+  try{await navigator.clipboard.writeText($('code').value);}catch{$('code').select();document.execCommand('copy');}
+  $('exsay').textContent='Copied. Paste it into your page, and change 560px if you want it taller or shorter.';
+};
+$('file').onclick=()=>{
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([bannerFile()],{type:'text/html'}));a.download='stained-glass-banner.html';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+  $('code').value=frameTag('stained-glass-banner.html');
+  $('exsay').textContent='Downloaded. Put the file on your site next to your page. The code above now points to it.';
+};
+addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&draft){act=draft=null;redraw();return;}
+  if(act||!(e.ctrlKey||e.metaKey)) return; const k=e.key.toLowerCase();
+  if(k==='z'||k==='y'){e.preventDefault();k==='y'||e.shiftKey?travel(redo,undo):travel(undo,redo);}
+});
+new ResizeObserver(redraw).observe(stage);
+
+/* ---------- Begin ---------- */
+if(live) try{setupGL();}catch(err){live=false;console.error(err);}
+if(!live) $('nogl').hidden=false;
+else{
+  cv.addEventListener('webglcontextlost',e=>{e.preventDefault();live=false;});
+  cv.addEventListener('webglcontextrestored',()=>{live=true;setupGL();sendCut();sendGlass();});
+}
+let saved=null; if(!EMBED) try{saved=JSON.parse(localStorage.getItem('stained-glass'));}catch{}
+saved=clean(window.BANNER?B.doc:saved);
+if(saved){doc=saved;rebuild(false);}else start(Object.hasOwn(STARTERS,B.start||'')?B.start:'Rose');
+if(EMBED){
+  const set=h=>{hour=Math.max(6,Math.min(18,h));redraw();};
+  if(+B.hour) set(+B.hour);
+  if(B.haze!==undefined&&+B.haze>=0) haze=Math.min(1,+B.haze);
+  addEventListener('message',e=>{if(Number.isFinite(e.data?.hour)){slow=false;set(e.data.hour);}});
+  if(!still&&B.sun==='slow'){slow=true;redraw();}
+  if(!still&&B.sun==='mouse') addEventListener('pointermove',e=>set(9+(1-e.clientX/innerWidth)*6));
+  if(location.hash.startsWith('#d=')) unpack(location.hash.slice(3)).then(d=>{if(d){doc=d;rebuild(false);}}).catch(()=>{});
+}
+showClock(); sync();
+say('Pick a glass and click a piece. Drag the wall or floor to move the sun.');
+</script>
+</body>
+</html>
