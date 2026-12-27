@@ -46,10 +46,10 @@ def test_visits_counted_with_unique_visitors(c):
     s = summary(c)
     assert s["totals"]["views"] == 3
     assert s["totals"]["visitors"] == 2
-    assert s["totals"]["views_today"] == 3
-    assert s["pages"][0] == {"key": "/projects", "views": 2, "visitors": 2}
+    assert (s["pages"][0]["key"], s["pages"][0]["views"], s["pages"][0]["visitors"]) == ("/projects", 2, 2)
     assert {d["key"] for d in s["devices"]} == {"desktop", "mobile"}
-    assert len(s["per_day"]) == 1 and s["per_day"][0]["views"] == 3
+    assert len(s["per_day"]) == 30 and s["per_day"][-1]["views"] == 3 and sum(s["per_hour"]) == 3
+    assert summary(c, days=1)["totals"]["views"] == 3
 
 
 def test_query_string_and_own_referrer_are_dropped(c):
@@ -57,7 +57,7 @@ def test_query_string_and_own_referrer_are_dropped(c):
     visit(c, "/epoch", referrer="http://testserver/projects")
     s = summary(c)
     assert {p["key"] for p in s["pages"]} == {"/blog/x", "/epoch"}
-    assert s["referrers"] == [{"key": "linkedin.com", "views": 1, "visitors": 1}]
+    assert s["sources"] == [{"key": "linkedin.com", "views": 1, "visitors": 1}]
 
 
 def test_no_raw_ip_is_stored(c):
@@ -142,4 +142,86 @@ def test_mark_message_read(c):
 
 
 def test_only_portfolio_tables_exist(c):
-    assert set(api.Base.metadata.tables) == {"portfolio_visits", "portfolio_messages"}
+    assert set(api.Base.metadata.tables) == {"portfolio_visits", "portfolio_events", "portfolio_messages"}
+
+
+VIEW = "a" * 32
+
+
+def test_reading_time_only_goes_up(c):
+    visit(c, "/", session="s1")
+    visit(c, "/blog/x", view=VIEW, session="s1")
+    for seconds, scroll in ((40, 80), (12, 30)):
+        assert c.post("/api/leave", json={"view": VIEW, "seconds": seconds, "scroll": scroll}).status_code == 204
+    s = summary(c)
+    page = next(p for p in s["pages"] if p["key"] == "/blog/x")
+    assert (page["seconds"], page["scroll"], s["totals"]["seconds"]) == (40, 80, 40)
+    assert s["now"] == {"people": 1, "pages": ["/blog/x"]} and s["visits"][0]["live"]
+
+
+def test_leave_for_unknown_view_is_harmless(c):
+    assert c.post("/api/leave", json={"view": "b" * 32, "seconds": 5, "scroll": 5}).status_code == 204
+    assert c.post("/api/leave", json={"view": "b" * 32, "seconds": 99999, "scroll": 5}).status_code == 422
+
+
+def test_country_comes_from_time_zone_and_source_from_link(c):
+    visit(c, "/", tz="Asia/Calcutta", source="LinkedIn", session="s1")
+    visit(c, "/", tz="Not/AZone", source="someone@example.com", session="s2", ip="2.2.2.2")
+    s = summary(c)
+    assert s["countries"] == [{"key": "IN", "views": 1, "visitors": 1}]
+    assert {x["key"] for x in s["sources"]} == {"linkedin", "Direct or unknown"}
+
+
+def test_visits_follow_a_tab_and_split_after_a_pause(c):
+    for p in ("/", "/lab/", "/lab"):
+        visit(c, p, session="s1")
+    s = summary(c)
+    assert s["totals"]["visits"] == 1 and s["totals"]["one_page"] == 0
+    assert [p["path"] for p in s["visits"][0]["pages"]] == ["/", "/lab", "/lab"]
+    assert {p["key"]: p["entries"] for p in s["pages"]} == {"/": 1, "/lab": 0}
+    with api.SessionLocal() as db:
+        v = db.query(api.Visit).order_by(api.Visit.id).first()
+        v.created_at = v.seen_at = api.now() - api.timedelta(minutes=45)
+        db.commit()
+        rows = db.query(api.Visit).order_by(api.Visit.created_at).all()
+        assert len(api.split_visits(rows)) == 2
+
+
+def test_events(c):
+    visit(c, "/", session="s1")
+    head = {"User-Agent": UA, "X-Forwarded-For": "1.1.1.1"}
+    ev = {"name": "outbound", "label": "github.com/x?token=secret", "path": "/", "session": "s1"}
+    assert c.post("/api/event", json=ev, headers=head).status_code == 204
+    assert c.post("/api/event", json={**ev, "name": "nope"}, headers=head).status_code == 422
+    c.post("/api/event", json=ev, headers={"User-Agent": "Googlebot"})
+    s = summary(c)
+    assert s["clicks"] == [{"name": "outbound", "label": "github.com/x", "views": 1}]
+    assert s["visits"][0]["events"] == [{"name": "outbound", "label": "github.com/x"}]
+
+
+def test_no_comparison_until_a_full_earlier_period_exists(c):
+    visit(c, "/")
+    assert summary(c, days=1)["previous"] is None
+    with api.SessionLocal() as db:
+        db.add(api.Visit(path="/", visitor="v", device="desktop", created_at=api.now() - api.timedelta(days=3)))
+        db.commit()
+    assert summary(c, days=1)["previous"]["views"] == 0
+
+
+def test_export(c):
+    visit(c, "/", source="-sum", tz="Asia/Kolkata")
+    assert c.get("/api/admin/export.csv").status_code == 401
+    lines = c.get("/api/admin/export.csv", headers=KEY).text.splitlines()
+    assert lines[0].startswith("time_india,page") and ",'-sum," in lines[1] and ",IN," in lines[1]
+
+
+def test_old_table_gains_new_columns_and_keeps_its_rows(c):
+    api.Base.metadata.drop_all(api.engine)
+    with api.engine.begin() as x:
+        x.execute(api.text("CREATE TABLE portfolio_visits (id INTEGER PRIMARY KEY, created_at DATETIME NOT NULL, path VARCHAR(255) NOT NULL, referrer VARCHAR(255), "
+                           "visitor VARCHAR(32) NOT NULL, session VARCHAR(40), device VARCHAR(12) NOT NULL, browser VARCHAR(20), country VARCHAR(2))"))
+        x.execute(api.text("INSERT INTO portfolio_visits (created_at, path, visitor, device) VALUES (:t, '/old', 'v', 'desktop')"), {"t": api.now()})
+    api.init_db()
+    api.init_db()
+    visit(c, "/new", view=VIEW)
+    assert {p["key"] for p in summary(c)["pages"]} == {"/old", "/new"}

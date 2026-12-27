@@ -20,6 +20,14 @@ npm run dev        # http://localhost:5173
 - **Résumé PDF**: replace `public/Resume_Ravi_Raj_Ladha.pdf`
 - **Styles**: `src/styles.css` · **Animations**: `src/components/Motion.tsx`
 
+## Visitor stats
+
+The private page `/admin` shows visits, reading time, sources, countries, clicks and messages. `src/lib/track.ts` sends the data, `server/app.py` stores and reports it. No cookies and no raw IP addresses.
+
+- To name where a link was shared, add `?utm_source=whatsapp` (or any short name) to it.
+- A lab piece can report an action with `parent.postMessage({ lab: 'tour started' }, location.origin)`.
+- Tests: `cd server && .venv/Scripts/python -m pytest`
+
 ## Deploy
 
 ```bash

@@ -1,20 +1,5 @@
 // Talks to the small API in server/ (same origin, under /api).
 
-const sessionId = () => {
-  try {
-    let id = sessionStorage.getItem('sid')
-    if (!id) { id = crypto.randomUUID().replace(/-/g, ''); sessionStorage.setItem('sid', id) }
-    return id
-  } catch { return undefined }
-}
-
-/** Records one page view. Never throws: analytics must not break the page. */
-export function trackVisit(path: string) {
-  if (path.startsWith('/admin')) return
-  const body = JSON.stringify({ path, referrer: document.referrer || null, session: sessionId() })
-  fetch('/api/visit', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body, keepalive: true }).catch(() => {})
-}
-
 export type ContactForm = { name: string; email: string; topic: string; message: string; website: string }
 
 export async function sendMessage(form: ContactForm): Promise<{ ok: true } | { ok: false; error: string }> {
@@ -33,17 +18,37 @@ export async function sendMessage(form: ContactForm): Promise<{ ok: true } | { o
 }
 
 export type Row = { key: string; views: number; visitors: number }
+export type PageRow = Row & { seconds: number | null; scroll: number | null; entries: number }
 export type Msg = { id: number; at: string; name: string; email: string; topic: string; message: string; page: string | null; status: string }
+export type Headline = { views: number; visitors: number; visits: number; seconds: number | null; one_page: number | null }
+export type VisitRow = {
+  at: string; country: string | null; device: string; os: string | null; browser: string | null; from: string; seconds: number | null; live: boolean
+  pages: { path: string; seconds: number | null }[]; events: { name: string; label: string }[]
+}
 export type Summary = {
-  days: number
-  totals: { views: number; visitors: number; views_today: number; visitors_today: number; views_all_time: number; messages: number; messages_new: number }
-  per_day: { day: string; views: number; visitors: number }[]
-  pages: Row[]; referrers: Row[]; devices: Row[]; browsers: Row[]; messages: Msg[]
+  days: number; since: string | null; truncated: boolean
+  now: { people: number; pages: string[] }
+  totals: Headline & { views_all_time: number; messages: number; messages_new: number }
+  previous: Headline | null
+  per_day: { day: string; views: number; visitors: number }[]; per_hour: number[]
+  pages: PageRow[]; sources: Row[]; countries: Row[]; devices: Row[]; browsers: Row[]; systems: Row[]
+  clicks: { name: string; label: string; views: number }[]; visits: VisitRow[]; messages: Msg[]
 }
 
+/** null means the key was refused; a network or server fault throws. */
 export async function getSummary(key: string, days: number): Promise<Summary | null> {
   const r = await fetch(`/api/admin/summary?days=${days}`, { headers: { 'X-Admin-Key': key } })
-  return r.ok ? r.json() : null
+  if (r.status === 401) return null
+  if (!r.ok) throw new Error(`Server answered ${r.status}`)
+  return r.json()
+}
+
+export async function downloadCsv(key: string, days: number) {
+  const r = await fetch(`/api/admin/export.csv?days=${days}`, { headers: { 'X-Admin-Key': key } })
+  if (!r.ok) throw new Error(`Server answered ${r.status}`)
+  const url = URL.createObjectURL(await r.blob())
+  Object.assign(document.createElement('a'), { href: url, download: `website-visits-${days}-days.csv` }).click()
+  setTimeout(() => URL.revokeObjectURL(url), 1000)
 }
 
 export async function setMessageStatus(key: string, id: number, status: string) {

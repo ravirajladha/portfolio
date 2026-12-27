@@ -16,6 +16,7 @@ import './design.css'
 import './cinema.css'
 import './papers.css'
 import './lab.css'
+import './admin.css'
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

@@ -1280,8 +1280,10 @@ globalThis.CONSTELLATION_DATA={"And":{"name":"Andromeda","en":"Andromeda","rank"
     cap.querySelectorAll('[data-i]').forEach(b => b.onclick = () => go(+b.dataset.i));
   }
 
+  /** Lets the page around the Lab frame count tours. Says nothing when the app runs on its own. */
+  const tell = what => { if (window !== window.parent && location.protocol !== 'file:') window.parent.postMessage({ lab: what }, location.origin); };
   function go(i) {
-    quiet();
+    quiet(); if (!S.tour) tell('tour started');
     const auto = S.tour ? S.tour.auto : !calm, stop = S.plan.stops[i];
     S.tour = { i, auto, spent: 0, need: 1e9 }; S.mode = 'tour'; S.sel = null;
     // Do not turn the clock back a few minutes for stops that are up now anyway.
@@ -1300,7 +1302,7 @@ globalThis.CONSTELLATION_DATA={"And":{"name":"Andromeda","en":"Andromeda","rank"
     on('[data-a=end]', endTour); on('[data-a=prev]', () => go(i - 1)); on('[data-a=next]', next); on('[data-a=auto]', () => setAuto(!S.tour.auto));
   }
   function refreshCaption() { if (S.mode === 'object') objectCard(S.sel, false); }
-  function next() { if (S.tour.i + 1 < S.plan.stops.length) go(S.tour.i + 1); else endTour(); }
+  function next() { if (S.tour.i + 1 < S.plan.stops.length) go(S.tour.i + 1); else { tell('tour finished'); endTour(); } }
   function endTour() { quiet(); S.tour = null; S.follow = null; S.fly = null; intro(); if (!S.plan.stops.length) return; sky.cam.fov = Math.max(sky.cam.fov, 60); }
   function setAuto(v) { if (!S.tour) return; S.tour.auto = v; const b = cap.querySelector('[data-a=auto]'); if (b) b.textContent = v ? 'Pause' : 'Play'; if (!v) quiet(); else if (S.arrived) startNarration(); }
 

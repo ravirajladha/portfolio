@@ -155,29 +155,3 @@ main:has(> .band:last-child) + footer { margin-top: 0; }
 @media (max-width: 640px) { .cf-row { grid-template-columns: 1fr; } .cf { padding: 20px; } }
 
 /* ---------- Private stats page ---------- */
-.ad h1 { margin-bottom: 18px; }
-.ad-login { max-width: 420px; margin-top: 24px; }
-.ad-tools { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 22px; }
-.ad-tiles { margin-bottom: 18px; }
-.ad-card { padding: 22px; margin-bottom: 18px; border-radius: 18px; border: 1px solid var(--rule); background: var(--card); }
-.ad-card h3 { margin: 0 0 14px; font-size: 1.05rem; }
-.ad-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
-.ad-grid .ad-card { margin: 0; }
-.ad-grid { margin-bottom: 18px; }
-.ad-bar { position: relative; display: flex; justify-content: space-between; gap: 12px; padding: 7px 10px; margin-bottom: 5px; border-radius: 8px; overflow: hidden; font: .8rem var(--mono); }
-.ad-bar i { position: absolute; inset: 0 auto 0 0; background: rgba(var(--heat), .2); border-radius: 8px; }
-.ad-bar span { position: relative; }
-.ad-key { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.ad-val { flex: none; font-weight: 700; }
-.ad-val small { font-weight: 400; color: var(--muted); }
-.ad-days { display: flex; align-items: flex-end; gap: 4px; height: 150px; }
-.ad-days div { flex: 1; min-width: 0; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 4px; }
-.ad-days i { width: 100%; max-width: 26px; min-height: 3px; border-radius: 5px 5px 0 0; background: linear-gradient(var(--pink), var(--accent)); }
-.ad-days small { font: .6rem var(--mono); color: var(--muted); }
-.ad-msg { padding: 16px 0; border-top: 1px solid var(--rule); }
-.ad-msg header { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 8px; }
-.ad-msg p { margin: 0 0 12px; white-space: pre-wrap; overflow-wrap: anywhere; }
-.ad-msg.new { border-left: 3px solid var(--accent); padding-left: 14px; }
-.ad-msg .ad-tools { margin: 0; }
-.ad-msg .button { padding: 5px 12px; font-size: .7rem; }
-@media (max-width: 700px) { .ad-grid { grid-template-columns: 1fr; } }
