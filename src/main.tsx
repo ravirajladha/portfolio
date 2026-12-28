@@ -8,6 +8,7 @@ import Projects from './pages/Projects'
 import Post from './pages/Post'
 import NotFound from './pages/NotFound'
 import Epoch from './pages/Epoch'
+import FormsDone from './pages/FormsDone'
 import Admin from './pages/Admin'
 import { LearnHome, TrackPage, LessonPage } from './pages/Learn'
 import { LabHome, LabPiece } from './pages/Lab'
@@ -17,6 +18,7 @@ import './cinema.css'
 import './papers.css'
 import './lab.css'
 import './admin.css'
+import './formsdone.css'
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
@@ -33,6 +35,7 @@ createRoot(document.getElementById('root')!).render(
           <Route path="lab" element={<LabHome />} />
           <Route path="lab/:slug" element={<LabPiece />} />
           <Route path="epoch" element={<Epoch />} />
+          <Route path="formsdone" element={<FormsDone />} />
           <Route path="admin" element={<Admin />} />
           <Route path="*" element={<NotFound />} />
         </Route>

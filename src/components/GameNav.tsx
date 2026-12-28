@@ -18,6 +18,7 @@ const pages = [
   { id: '/blog', label: 'Blog', icon: '✍️', to: '/blog' },
   { id: '/learn', label: 'Learn', icon: '📚', to: '/learn' },
   { id: '/epoch', label: 'Epoch', icon: '📱', to: '/epoch' },
+  { id: '/formsdone', label: 'FormsDone', icon: '📺', to: '/formsdone' },
 ]
 
 export default function GameNav() {
@@ -55,7 +56,7 @@ export default function GameNav() {
     return () => io.disconnect()
   }, [home])
 
-  const current = home ? active : pathname.startsWith('/blog') ? '/blog' : pathname.startsWith('/learn') ? '/learn' : pathname.startsWith('/lab') ? '/lab' : pathname
+  const current = home ? active : pathname.startsWith('/blog') ? '/blog' : pathname.startsWith('/learn') ? '/learn' : pathname.startsWith('/lab') ? '/lab' : pathname.replace(/\/$/, '')
   const level = visited.size
 
   return (

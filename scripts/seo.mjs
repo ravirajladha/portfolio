@@ -33,6 +33,13 @@ function page(path, { title, description, image, body, data }) {
   writeFileSync(`dist${path}index.html`, html)
 }
 
+page('/formsdone/', {
+  title: 'FormsDone: you send the job link, we fill the form',
+  description: 'A prototype service for developers who are changing jobs. We fill the long company application forms and send proof. No LinkedIn, Naukri or Gmail password needed.',
+  image: '/formsdone.jpg',
+  body: '<main class="article"><h1>FormsDone: you send the job link, we fill the form</h1><p>Company career sites ask for the same details every time. FormsDone is a prototype and is not taking orders yet.</p></main>',
+})
+
 const pieces = readdirSync('src/content/lab').filter(f => f.endsWith('.json'))
   .map(f => ({ slug: f.slice(0, -5), ...JSON.parse(readFileSync('src/content/lab/' + f, 'utf8')) }))
 
@@ -58,7 +65,7 @@ for (const p of pieces) {
 const posts = readdirSync('src/content/blog').filter(f => f.endsWith('.md')).map(f => ({
   path: `/blog/${f.slice(0, -3)}`, date: readFileSync('src/content/blog/' + f, 'utf8').match(/^date:\s*(\d{4}-\d\d-\d\d)/m)?.[1],
 }))
-const urls = [...['/', '/projects', '/blog', '/learn', '/epoch', '/lab/'].map(path => ({ path })), ...pieces.map(p => ({ path: `/lab/${p.slug}/`, date: p.date })), ...posts]
+const urls = [...['/', '/projects', '/blog', '/learn', '/epoch', '/formsdone/', '/lab/'].map(path => ({ path })), ...pieces.map(p => ({ path: `/lab/${p.slug}/`, date: p.date })), ...posts]
 writeFileSync('dist/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urls.map(u => `  <url><loc>${SITE}${u.path}</loc>${u.date ? `<lastmod>${u.date}</lastmod>` : ''}</url>`).join('\n')}

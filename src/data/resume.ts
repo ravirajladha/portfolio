@@ -241,6 +241,7 @@ export const sdeJourney: JourneyChapter[] = [
     text: 'Taking ML from notebooks to production, and shipping my own apps.',
     builds: [
       { name: 'Epoch', what: 'Android app: learn AI/ML one epoch a day', live: '/epoch' },
+      { name: 'FormsDone (prototype)', what: 'A service that completes long company job application forms', live: '/formsdone' },
       { name: 'WhatsApp AI screening agent', what: 'Tool-use agent that screens candidates over WhatsApp', code: gh('whatsapp-ai-screening-agent') },
       { name: 'AI document extractor', what: 'PDFs to validated JSON with checks and cited Q&A', code: gh('ai-document-extractor') },
       { name: 'RAG support bot', what: 'Cited answers from your docs + lead capture', code: gh('claude-rag-support-bot') },

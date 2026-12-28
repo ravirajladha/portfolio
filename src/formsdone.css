@@ -1,0 +1,39 @@
+/* FormsDone prototype page (/formsdone): a television showing an application form being filled */
+.fd-tv-wrap { margin: 34px 0 44px; }
+.fd-tv { display: grid; grid-template-columns: 1fr 74px; gap: 16px; max-width: 660px; padding: 20px; border-radius: 26px;
+  background: linear-gradient(160deg, #8a5a3b, #5d3822); box-shadow: 0 24px 50px -22px rgba(0, 0, 0, .6), inset 0 2px 0 rgba(255, 255, 255, .18); position: relative; }
+.fd-tv::before, .fd-tv::after { content: ""; position: absolute; bottom: -16px; width: 14px; height: 18px; background: #3f2516; border-radius: 0 0 4px 4px; }
+.fd-tv::before { left: 60px; } .fd-tv::after { right: 60px; }
+.fd-screen { position: relative; overflow: hidden; background: #f7f9f4; color: #18211f; border: 8px solid #1c1a19; border-radius: 26px / 22px; padding: 18px 20px 22px; }
+.fd-screen::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(rgba(20, 40, 60, .045) 0 1px, transparent 1px 4px); }
+.fd-form-head { display: flex; justify-content: space-between; gap: 10px; margin: 0 0 10px; padding-bottom: 6px; border-bottom: 2px solid #18211f; font-weight: 700; font-size: .95rem; color: #18211f; }
+.fd-field { margin-top: 8px; }
+.fd-field span { display: block; font-size: .78rem; color: #52605c; line-height: 1.4; }
+.fd-field b { display: block; min-height: 32px; padding: 3px 9px; border: 1px solid #a9b8b3; font-weight: 500; font-size: .98rem; line-height: 1.5; color: #1f3fae; }
+.fd-field i { display: inline-block; font-style: normal; }
+.fd-stamp { position: absolute; right: 16px; bottom: 22px; transform: rotate(-11deg); padding: 3px 13px; border: 4px double #6a2f8f; border-radius: 6px; background: rgba(247, 249, 244, .88); color: #6a2f8f; font-weight: 800; font-size: 1.3rem; }
+.fd-panel { display: flex; flex-direction: column; align-items: center; gap: 16px; padding-top: 14px; }
+.fd-knob { width: 44px; height: 44px; border-radius: 50%; background: linear-gradient(90deg, transparent 46%, #2a1a10 46% 54%, transparent 54%), #d9c7a3; box-shadow: 0 2px 5px rgba(0, 0, 0, .45); }
+.fd-knob + .fd-knob { transform: rotate(55deg); }
+.fd-speaker { flex: 1; width: 52px; min-height: 60px; border-radius: 6px; background: repeating-linear-gradient(#2a1a10 0 4px, transparent 4px 10px); }
+@media (prefers-reduced-motion: no-preference) {
+  .fd-field i { animation: fd-type .5s steps(18) both; }
+  .fd-stamp { animation: fd-thump .28s cubic-bezier(.2, 1.6, .5, 1) 4s both; }
+}
+@keyframes fd-type { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+@keyframes fd-thump { from { opacity: 0; transform: rotate(-4deg) scale(1.9); } }
+.fd-who { margin: 0; }
+.fd-who div { display: grid; grid-template-columns: 2fr 3fr; gap: 6px 20px; padding: 12px 0; border-bottom: 1px solid var(--rule); }
+.fd-who dt { font-weight: 700; } .fd-who dd { margin: 0; }
+.epoch-page .card .fd-price { font-size: 2.1rem; font-weight: 800; line-height: 1.1; margin: 6px 0 0; color: var(--ink); }
+@media (max-width: 560px) {
+  .fd-tv { grid-template-columns: 1fr; padding: 14px; }
+  .fd-panel { flex-direction: row; padding-top: 0; gap: 12px; }
+  .fd-knob { width: 30px; height: 30px; } .fd-speaker { height: 24px; min-height: 0; }
+  .fd-who div { grid-template-columns: 1fr; }
+}
+.fd-note { margin-top: 18px; }
+
+/* The top menu has eleven items now: tighter padding, and the XP bar gives way earlier */
+@media (min-width: 761px) { .hud-item { padding: 8px 7px; } }
+@media (max-width: 1290px) { .hud-xp { display: none; } }
