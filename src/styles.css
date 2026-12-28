@@ -450,8 +450,6 @@ footer { margin-top: 96px; }
 .achievement b { color: var(--accent); margin-right: 4px; }
 .progress { display: none; }
 @media (max-width: 760px) {
-  .hud-label { display: none; }
-  .hud-item { padding: 8px 10px; font-size: 1rem; }
   .hud-xp { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { .hud-avatar { animation: none; } }

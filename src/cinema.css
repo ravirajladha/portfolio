@@ -129,3 +129,24 @@ body::after {
 /* Highlighter: a thin underline in the accent colour that sweeps in, instead of a coloured block */
 .big-line mark { background: linear-gradient(rgba(var(--heat), .9), rgba(var(--heat), .9)) no-repeat left bottom / 0% 2px; padding: 0; border-radius: 0; }
 .plane { background: linear-gradient(135deg, rgba(var(--heat), .14), transparent), var(--card); box-shadow: 0 8px 24px -12px rgba(0, 0, 0, .6); }
+
+/* ---------------------------------------------------------------- menu on phones and tablets */
+.hud-quick, .hud-menu, .hud-panel { display: none; }
+@media (max-width: 1240px) {
+  .hud-nav { display: none; }
+  .hud-quick, .hud-menu { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 14px; border-radius: 999px; color: var(--ink); font: 600 .92rem var(--serif); text-decoration: none; white-space: nowrap; }
+  .hud-quick { margin-left: auto; }
+  .hud-quick.on { background: var(--ink); color: var(--paper); }
+  .hud-menu { border: 1px solid var(--rule); background: transparent; cursor: pointer; }
+  .hud-menu i { position: relative; width: 15px; height: 9px; border-block: 2px solid currentColor; transition: height .2s; }
+  .hud-menu[aria-expanded="true"] i { height: 0; border-bottom: 0; }
+  .hud-panel:not([hidden]) { position: absolute; top: calc(100% + 8px); right: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 4px 12px; width: min(460px, 100%); max-height: calc(100dvh - 90px); overflow-y: auto; padding: 18px 14px 14px; border: 1px solid var(--rule); border-radius: 22px; background: var(--card); box-shadow: 0 30px 60px -20px rgba(0, 0, 0, .55); }
+  .hud-panel p { margin: 0 0 6px 10px; color: var(--muted); font-size: .86rem; }
+  .hud-panel a { display: flex; align-items: center; gap: 11px; min-height: 46px; padding: 0 10px; border-radius: 12px; color: var(--ink); font: 600 1rem var(--serif); text-decoration: none; }
+  .hud-panel a:hover { background: rgba(var(--heat), .1); }
+  .hud-panel a.on { background: var(--ink); color: var(--paper); }
+  .hud-panel a span { width: 1.3em; text-align: center; }
+  .hud :is(a, button):focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+}
+@media (max-width: 460px) { .hud-lvl { display: none; } .hud { gap: 6px; } .hud-quick, .hud-menu { padding: 0 12px; } }
+@media (max-width: 350px) { .hud-panel:not([hidden]) { grid-template-columns: auto auto; gap: 4px; padding: 14px 8px 10px; } .hud-panel a { gap: 7px; padding: 0 7px; font-size: .9rem; } .hud-quick, .hud-menu { padding: 0 9px; font-size: .86rem; } }
