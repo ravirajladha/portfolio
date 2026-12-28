@@ -61,7 +61,7 @@ function legacy(html) {
         at = hit[0]; sec[at] ??= []
         // "**Try it:** Do this" keeps "Do this"; "**Interview angle — Q:** How ..." keeps "Q: How ..."
         const rest = l.replace(/^\*\*/, '').replace(hit[1], '').replace(/^\s*[:.—–-]*\s*(?=Q:)/, '').replace(/^\s*[:.]*\s*\*\*\s*[:.]*\s*/, '').replace(/^\s*[:.—–]\s*/, '').replace(/^Q:\*\*/, 'Q:').trim()
-        if (rest) sec[at].push(rest)
+        if (rest && !/^\([^)]*\)$/.test(rest)) sec[at].push(rest) // drops "(what happened)" after a heading
       } else sec[at].push(l)
     }
     const diagram = svgOf(all), head = strip(sec.head.join(' · ')), links = [...el.querySelectorAll('a[href^="http"]')]
