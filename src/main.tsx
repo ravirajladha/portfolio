@@ -8,6 +8,7 @@ import Projects from './pages/Projects'
 import Post from './pages/Post'
 import NotFound from './pages/NotFound'
 import Epoch from './pages/Epoch'
+import FormsDone from './pages/FormsDone'
 import Admin from './pages/Admin'
 import { LearnHome, TrackPage, LessonPage } from './pages/Learn'
 import { LabHome, LabPiece } from './pages/Lab'
@@ -19,6 +20,7 @@ import './cinema.css'
 import './papers.css'
 import './lab.css'
 import './admin.css'
+import './formsdone.css'
 
 // Daily pages arrive as finished HTML; load their data first so React's first render matches what is on screen.
 preload(location.pathname).catch(() => {}).finally(() => createRoot(document.getElementById('root')!).render(
@@ -38,6 +40,7 @@ preload(location.pathname).catch(() => {}).finally(() => createRoot(document.get
           <Route path="daily" element={<DailyHome />} />
           <Route path="daily/:date" element={<DailyDigest />} />
           <Route path="epoch" element={<Epoch />} />
+          <Route path="formsdone" element={<FormsDone />} />
           <Route path="admin" element={<Admin />} />
           <Route path="*" element={<NotFound />} />
         </Route>
