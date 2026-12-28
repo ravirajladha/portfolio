@@ -42,7 +42,7 @@ MAX_ROWS = 100_000             # newest page views one report will read
 LOCAL = timedelta(hours=5, minutes=30)   # reports use Indian time; the database stores UTC
 NEW_VISIT_AFTER = timedelta(minutes=30)  # a pause this long starts a new visit
 LIVE_FOR = timedelta(minutes=2)          # open pages report in every 30 seconds
-EVENTS = {"outbound", "download", "contact", "lab"}
+EVENTS = {"outbound", "download", "contact", "lab", "story"}  # story: stayed on one digest story
 # Browser time zone -> country code, from the public tz database. Avoids looking up IP addresses.
 TZ_COUNTRY: dict[str, str] = json.loads((Path(__file__).with_name("tz_country.json")).read_text(encoding="utf-8"))
 
@@ -364,6 +364,24 @@ def headline(rows: list, visits: list[list]) -> dict:
     }
 
 
+def section_of(path: str) -> str:
+    """/daily/2026-12-28 -> /daily. The home page is its own section."""
+    return "/" + path.strip("/").split("/")[0]
+
+
+def was_read(r) -> bool:
+    """A page counts as read after 30 seconds on screen and half the page seen."""
+    return (r.seconds or 0) >= 30 and (r.scroll or 0) >= 50
+
+
+def page_stats(rows: list) -> dict:
+    timed = [r for r in rows if r.seconds is not None]
+    return {
+        "views": len(rows), "visitors": len({r.visitor for r in rows}), "seconds": average(r.seconds for r in rows), "scroll": average(r.scroll for r in rows),
+        "total_seconds": sum(r.seconds for r in timed), "read": round(100 * sum(map(was_read, timed)) / len(timed)) if timed else None,
+    }
+
+
 @app.get("/api/admin/summary", dependencies=[Depends(admin)])
 def summary(days: int = 30, s: Session = Depends(db)) -> dict:
     days, since = period(days)
@@ -385,8 +403,12 @@ def summary(days: int = 30, s: Session = Depends(db)) -> dict:
     by_page, entries = defaultdict(list), Counter(clean_path(v[0].path) for v in visits)
     for r in rows:
         by_page[clean_path(r.path)].append(r)
-    pages = [{"key": p, "views": len(rs), "visitors": len({r.visitor for r in rs}), "seconds": average(r.seconds for r in rs),
-              "scroll": average(r.scroll for r in rs), "entries": entries[p]} for p, rs in by_page.items()]
+    earlier = Counter(clean_path(r.path) for r in older) if first and first <= before else None
+    pages = [{"key": p, **page_stats(rs), "entries": entries[p], "before": earlier[p] if earlier is not None else None} for p, rs in by_page.items()]
+    by_section = defaultdict(list)
+    for p, rs in by_page.items():
+        by_section[section_of(p)] += rs
+    sections = [{"key": k, **page_stats(rs), "pages": sum(section_of(p) == k for p in by_page)} for k, rs in by_section.items()]
 
     by_day, by_hour = defaultdict(list), [0] * 24
     for r in rows:
@@ -394,7 +416,7 @@ def summary(days: int = 30, s: Session = Depends(db)) -> dict:
         by_day[t.date()].append(r)
         by_hour[t.hour] += 1
     day0 = (since + LOCAL).date()
-    per_day = [{"day": str(d), "views": len(by_day[d]), "visitors": len({r.visitor for r in by_day[d]})} for d in (day0 + timedelta(days=i) for i in range(days))]
+    per_day = [{"day": str(d), "views": len(by_day[d]), "visitors": len({r.visitor for r in by_day[d]}), "seconds": sum(r.seconds or 0 for r in by_day[d])} for d in (day0 + timedelta(days=i) for i in range(days))]
 
     clicks = defaultdict(list)
     for e in events:
@@ -425,15 +447,59 @@ def summary(days: int = 30, s: Session = Depends(db)) -> dict:
         # Only compare with the period before when tracking was running for all of it.
         "previous": headline(older, split_visits(older)) if first and first <= before else None,
         "per_day": per_day, "per_hour": by_hour,
-        "pages": sorted(pages, key=lambda p: -p["views"])[:50],
+        "pages": sorted(pages, key=lambda p: -p["views"])[:500], "sections": sorted(sections, key=lambda p: -p["views"]),
         "sources": top((origin(v), v[0].visitor) for v in visits),
         "countries": top((v[0].country, v[0].visitor) for v in visits if v[0].country),
         "devices": top((v[0].device, v[0].visitor) for v in visits), "browsers": top((v[0].browser or "Other", v[0].visitor) for v in visits),
         "systems": top((v[0].os, v[0].visitor) for v in visits if v[0].os),
-        "clicks": [{"name": k[0], "label": k[1], "views": c} for k, c in Counter((e.name, e.label) for e in events).most_common(20)],
+        "clicks": [{"name": k[0], "label": k[1], "views": c} for k, c in Counter((e.name, e.label) for e in events if e.name != "story").most_common(20)],
+        "stories": top(((e.label, e.visitor) for e in events if e.name == "story"), 20),
         "visits": [journey(v) for v in visits[::-1][:40]],
         "messages": [{"id": m.id, "at": m.created_at.isoformat() + "Z", "name": m.name, "email": m.email, "topic": m.topic,
                       "message": m.message, "page": m.page, "status": m.status} for m in msgs],
+    }
+
+
+@app.get("/api/admin/page", dependencies=[Depends(admin)])
+def page_detail(path: str, days: int = 30, s: Session = Depends(db)) -> dict:
+    """Everything about one page, or about a whole section when the path ends in /* (for example /daily/*)."""
+    days, since = period(days)
+    whole, target = path.endswith("/*"), clean_path(path.removesuffix("*"))
+    mine = (lambda p: section_of(p) == target) if whole else (lambda p: p == target)
+    rows = s.execute(select(*COLUMNS).where(Visit.created_at >= since).order_by(Visit.created_at.desc(), Visit.id.desc()).limit(MAX_ROWS)).all()[::-1]
+    visits, hits = split_visits(rows), [r for r in rows if mine(clean_path(r.path))]
+    came, went, sources = Counter(), Counter(), Counter()
+    for v in visits:
+        paths = [clean_path(r.path) for r in v]
+        if any(map(mine, paths)):
+            sources[origin(v)] += 1
+        for i, p in enumerate(paths):
+            if not mine(p):
+                continue
+            if i == 0:
+                came["(arrived here)"] += 1
+            elif not mine(paths[i - 1]):
+                came[paths[i - 1]] += 1
+            if i == len(paths) - 1:
+                went["(left the site)"] += 1
+            elif not mine(paths[i + 1]):
+                went[paths[i + 1]] += 1
+    rank = lambda c, n=8: [{"key": k, "views": x} for k, x in c.most_common(n)]
+    spread = lambda values, edges: [sum(a <= v < b for v in values) for a, b in zip(edges, edges[1:])]
+    by_day = Counter((r.created_at + LOCAL).date() for r in hits)
+    time_by_day = Counter()
+    for r in hits:
+        time_by_day[(r.created_at + LOCAL).date()] += r.seconds or 0
+    day0 = (since + LOCAL).date()
+    done = s.execute(select(Event.name, Event.label, Event.path).where(Event.created_at >= since)).all()
+    return {
+        "path": path, "days": days, **page_stats(hits),
+        "per_day": [{"day": str(d), "views": by_day[d], "seconds": time_by_day[d]} for d in (day0 + timedelta(days=i) for i in range(days))],
+        "time_spread": spread([r.seconds for r in hits if r.seconds is not None], [0, 10, 30, 60, 180, 600, 10**9]),
+        "scroll_spread": spread([r.scroll for r in hits if r.scroll is not None], [0, 25, 50, 75, 90, 101]),
+        "came_from": rank(came), "went_to": rank(went), "sources": rank(sources),
+        "countries": rank(Counter(r.country for r in hits if r.country)), "devices": rank(Counter(r.device for r in hits)),
+        "events": [{"name": k[0], "label": k[1], "views": n} for k, n in Counter((e.name, e.label) for e in done if mine(clean_path(e.path))).most_common(12)],
     }
 
 

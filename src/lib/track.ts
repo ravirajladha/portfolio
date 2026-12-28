@@ -60,6 +60,9 @@ const event = (name: string, label: string) => {
   if (page && label) post('/api/event', { name, label, path: page.path, session: sessionId() })
 }
 
+/** Called when someone has stayed on one digest story long enough to have read some of it. */
+export const storyRead = (title: string) => { if (!isSkipped()) event('story', title.slice(0, 150)) }
+
 /** Page-wide listeners. Call once; returns the clean-up. */
 export function startTracking() {
   const visibility = () => { if (document.hidden) report(); else if (page && page.since === null) page.since = performance.now() }

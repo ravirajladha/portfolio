@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { Link, useParams, useSearchParams } from 'react-router'
 import { cache, loadDays, loadDigest, type Day } from '../lib/digest'
 import { formatDate } from '../lib/posts'
+import { storyRead } from '../lib/track'
 import { TAGS, longDate, renderDigest, type Digest } from '../digest/render'
 import NotFound from './NotFound'
 import '../digest/digest.css'
@@ -142,6 +143,21 @@ export function DailyDigest() {
     links.forEach((_, id) => { const el = document.getElementById(id); if (el) io.observe(el) })
     return () => io.disconnect()
   }, [html])
+
+  // For the private stats page: count a story once, after 12 seconds on it with the tab open.
+  useEffect(() => {
+    if (!html || !digest) return
+    const spent = new Map<string, number>()
+    let now = ''
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) now = e.target.id; else if (now === e.target.id) now = '' }), { rootMargin: '-45% 0px -45% 0px' })
+    document.querySelectorAll('.dg-story').forEach(el => io.observe(el))
+    const beat = setInterval(() => {
+      if (!now || document.hidden) return
+      spent.set(now, (spent.get(now) ?? 0) + 2)
+      if (spent.get(now) === 12) storyRead(digest.items.find(it => it.id === now)?.title ?? now)
+    }, 2000)
+    return () => { io.disconnect(); clearInterval(beat) }
+  }, [html, digest])
 
   if (digest === null) return <NotFound />
   if (!digest || digest.date !== date) return <main className="daily" aria-busy="true" />

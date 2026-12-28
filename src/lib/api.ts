@@ -18,7 +18,14 @@ export async function sendMessage(form: ContactForm): Promise<{ ok: true } | { o
 }
 
 export type Row = { key: string; views: number; visitors: number }
-export type PageRow = Row & { seconds: number | null; scroll: number | null; entries: number }
+export type Reading = Row & { seconds: number | null; scroll: number | null; total_seconds: number; read: number | null }
+export type PageRow = Reading & { entries: number; before: number | null }
+export type SectionRow = Reading & { pages: number }
+type Count = { key: string; views: number }
+export type PageDetail = Omit<Reading, 'key'> & {
+  path: string; days: number; per_day: { day: string; views: number; seconds: number }[]; time_spread: number[]; scroll_spread: number[]
+  came_from: Count[]; went_to: Count[]; sources: Count[]; countries: Count[]; devices: Count[]; events: { name: string; label: string; views: number }[]
+}
 export type Msg = { id: number; at: string; name: string; email: string; topic: string; message: string; page: string | null; status: string }
 export type Headline = { views: number; visitors: number; visits: number; seconds: number | null; one_page: number | null }
 export type VisitRow = {
@@ -30,8 +37,8 @@ export type Summary = {
   now: { people: number; pages: string[] }
   totals: Headline & { views_all_time: number; messages: number; messages_new: number }
   previous: Headline | null
-  per_day: { day: string; views: number; visitors: number }[]; per_hour: number[]
-  pages: PageRow[]; sources: Row[]; countries: Row[]; devices: Row[]; browsers: Row[]; systems: Row[]
+  per_day: { day: string; views: number; visitors: number; seconds: number }[]; per_hour: number[]
+  pages: PageRow[]; sections: SectionRow[]; stories: Row[]; sources: Row[]; countries: Row[]; devices: Row[]; browsers: Row[]; systems: Row[]
   clicks: { name: string; label: string; views: number }[]; visits: VisitRow[]; messages: Msg[]
 }
 
@@ -39,6 +46,13 @@ export type Summary = {
 export async function getSummary(key: string, days: number): Promise<Summary | null> {
   const r = await fetch(`/api/admin/summary?days=${days}`, { headers: { 'X-Admin-Key': key } })
   if (r.status === 401) return null
+  if (!r.ok) throw new Error(`Server answered ${r.status}`)
+  return r.json()
+}
+
+/** One page, or a whole section when the path ends in /* */
+export async function getPage(key: string, path: string, days: number): Promise<PageDetail> {
+  const r = await fetch(`/api/admin/page?days=${days}&path=${encodeURIComponent(path)}`, { headers: { 'X-Admin-Key': key } })
   if (!r.ok) throw new Error(`Server answered ${r.status}`)
   return r.json()
 }

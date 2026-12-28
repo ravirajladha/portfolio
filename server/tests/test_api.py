@@ -225,3 +225,41 @@ def test_old_table_gains_new_columns_and_keeps_its_rows(c):
     api.init_db()
     visit(c, "/new", view=VIEW)
     assert {p["key"] for p in summary(c)["pages"]} == {"/old", "/new"}
+
+
+def read(c, path, seconds, scroll, ip="1.1.1.1", session="tab1", **extra):
+    view = f"v{abs(hash((path, ip, session, seconds))):x}".ljust(20, "0")[:40]
+    visit(c, path, ip=ip, session=session, view=view, **extra)
+    c.post("/api/leave", json={"view": view, "seconds": seconds, "scroll": scroll})
+
+
+def test_sections_and_read_share(c):
+    read(c, "/daily/2026-12-28/", 120, 90)
+    read(c, "/daily/2026-12-27", 5, 10)
+    read(c, "/blog/x", 60, 80, ip="2.2.2.2", session="tab2")
+    s = summary(c)
+    daily = next(x for x in s["sections"] if x["key"] == "/daily")
+    assert (daily["views"], daily["pages"], daily["visitors"], daily["total_seconds"], daily["read"]) == (2, 2, 1, 125, 50)
+    page = next(x for x in s["pages"] if x["key"] == "/daily/2026-12-28")
+    assert (page["read"], page["total_seconds"], page["before"]) == (100, 120, None)
+    assert s["per_day"][-1]["seconds"] == 185
+
+
+def test_page_detail(c):
+    read(c, "/", 8, 30, referrer="https://google.com/")
+    read(c, "/daily/2026-12-28", 200, 95)
+    read(c, "/blog/x", 40, 60)
+    c.post("/api/event", json={"name": "story", "label": "Netflix graph", "path": "/daily/2026-12-28"}, headers={"User-Agent": UA})
+    get = lambda p: c.get("/api/admin/page", params={"path": p}, headers=KEY).json()
+    d = get("/daily/2026-12-28")
+    assert (d["views"], d["read"], d["came_from"], d["went_to"]) == (1, 100, [{"key": "/", "views": 1}], [{"key": "/blog/x", "views": 1}])
+    assert d["sources"] == [{"key": "google.com", "views": 1}] and d["time_spread"] == [0, 0, 0, 0, 1, 0] and d["scroll_spread"] == [0, 0, 0, 0, 1]
+    assert d["events"] == [{"name": "story", "label": "Netflix graph", "views": 1}] and d["per_day"][-1] == {"day": d["per_day"][-1]["day"], "views": 1, "seconds": 200}
+    assert get("/daily/*")["views"] == 1 and get("/nothing")["views"] == 0
+    assert get("/blog/x")["went_to"] == [{"key": "(left the site)", "views": 1}]
+    s = summary(c)
+    assert s["stories"] == [{"key": "Netflix graph", "views": 1, "visitors": 1}] and s["clicks"] == []
+
+
+def test_page_detail_requires_key(c):
+    assert c.get("/api/admin/page", params={"path": "/"}).status_code == 401

@@ -23,7 +23,7 @@ npm run dev        # http://localhost:5173
 
 ## Visitor stats
 
-The private page `/admin` shows visits, reading time, sources, countries, clicks and messages. `src/lib/track.ts` sends the data, `server/app.py` stores and reports it. No cookies and no raw IP addresses.
+The private page `/admin` shows visits, reading time, sources, countries, clicks and messages. Select a section or a page there for its trend, how long people stayed, how far they scrolled, and where they came from and went next. A digest story counts as read after 12 seconds on it. `src/lib/track.ts` sends the data, `server/app.py` stores and reports it. No cookies and no raw IP addresses.
 
 - To name where a link was shared, add `?utm_source=whatsapp` (or any short name) to it.
 - A lab piece can report an action with `parent.postMessage({ lab: 'tour started' }, location.origin)`.
