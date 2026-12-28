@@ -30,7 +30,7 @@ const host = url => { try { return new URL(url).host.replace(/^www\./, '') } cat
 const safeUrl = url => /^https?:\/\//i.test(url ?? '') ? esc(url) : '#'
 
 // A tall narrow diagram next to a wide one would look twice as big, so the width follows the drawing's own size.
-const figure = d => d?.svg ? `<figure class="dg-fig"><div class="dg-draw" style="--w:${Math.round(d.width || 700)}px;--r:${((d.width || 700) / (d.height || 400)).toFixed(3)}" tabindex="0" role="group" aria-label="Diagram${d.caption ? ': ' + esc(d.caption) : ''}">${d.svg}</div>${d.caption ? `<figcaption>${inline(d.caption)}</figcaption>` : ''}</figure>` : ''
+const figure = d => d?.svg ? `<figure class="dg-fig"><div class="dg-draw${(d.width || 700) > 2 * (d.height || 400) ? ' dg-wide' : ''}" style="--w:${Math.round(d.width || 700)}px" tabindex="0" role="group" aria-label="Diagram${d.caption ? ': ' + esc(d.caption) : ''}">${d.svg}</div>${d.caption ? `<figcaption>${inline(d.caption)}</figcaption>` : ''}</figure>` : ''
 
 const story = (it, n, open) => `
 <article class="dg-story" id="${esc(it.id)}">

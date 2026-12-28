@@ -4,6 +4,9 @@ import { ContactShadows, Float, RoundedBox, Text } from '@react-three/drei'
 import * as THREE from 'three'
 
 /** Shared, render-free channel: the Typed line writes the last key here, keys read it every frame. */
+// The light under the keys uses the banner's accent colour, so it matches the light and the dark theme.
+const glow = () => getComputedStyle(document.documentElement).getPropertyValue('--cine-accent').trim() || '#7cc7ff'
+
 export type KeyStore = { key: string; t: number }
 
 const rows = ['QWERTYUIOP', 'ASDFGHJKL', 'ZXCVBNM']
@@ -23,7 +26,7 @@ function Key({ label, x, z, w = 0.54, store }: { label: string; x: number; z: nu
   return (
     <group ref={group} position={[x, 0, z]}>
       <RoundedBox args={[w, 0.22, 0.54]} radius={0.07} smoothness={3} castShadow>
-        <meshStandardMaterial ref={mat} color="#1d1d20" emissive="#d9b77e" emissiveIntensity={0.05} roughness={0.45} />
+        <meshStandardMaterial ref={mat} color="#1d1d20" emissive={glow()} emissiveIntensity={0.05} roughness={0.45} />
       </RoundedBox>
       <Text position={[0, 0.115, 0]} rotation={[-Math.PI / 2, 0, 0]} fontSize={0.2} color="#e9e4da" anchorX="center" anchorY="middle">
         {label === ' ' ? '' : label}
@@ -61,7 +64,7 @@ export default function KeyboardHero({ store }: { store: KeyStore }) {
       <Canvas camera={{ position: [0, 3.4, 5.2], fov: 44 }} dpr={[1, 2]} shadows>
         <ambientLight intensity={0.7} />
         <directionalLight position={[3, 6, 4]} intensity={1.6} castShadow />
-        <pointLight position={[-3, 2, -2]} intensity={4} color="#d9b77e" />
+        <pointLight position={[-3, 2, -2]} intensity={4} color={glow()} />
         <Float speed={2} rotationIntensity={0.15} floatIntensity={0.35}>
           <Board store={store} />
         </Float>

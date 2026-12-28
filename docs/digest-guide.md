@@ -31,3 +31,4 @@ bash scripts/deploy.sh
 - A story that an earlier day covered gets an "Also covered on" link, and search shows only its first appearance.
 - Tags: `HLD LLD AI-ENG SDE WEB DATA OPS SEC`, named in `render.js`.
 - After changing `render.js` or `digest.css`, rebuild the scheduled task's prompt so its files match the site.
+- Colours come from the site theme in `src/cinema.css` (`--c-*`). Dark mode is blue-black with an ice-blue accent; do not hard-code colours in `digest.css`.

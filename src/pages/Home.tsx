@@ -3,6 +3,7 @@ import { ai, experience, now, profile, results, sectors, stack, training } from 
 import { posts, formatDate } from '../lib/posts'
 import { pieces } from '../lib/lab'
 import { LabCards } from './Lab'
+import { HomeDaily } from './Daily'
 import { Reveal } from '../components/Motion'
 import { ExperienceSwitcher, Highlight, MagneticContact, NeuralNet, ScrollTimeline, StackExplode, StatTiles, Ticker, TiltCard } from '../components/Cinematic'
 import AttentionFigure from '../components/AttentionFigure'
@@ -66,9 +67,15 @@ export default function Home() {
         <ScrollTimeline items={training} />
       </Section>
 
+      {/* Daily digest: the reason many readers come back */}
+      <Section id="daily" tone="sky" band="light">
+        <Head n={7} eyebrow="New every day" title="Daily digest" look="line" sub="The day's most useful engineering reads in about 15 minutes, with a diagram, an interview question and something to try for each." />
+        <HomeDaily />
+      </Section>
+
       {/* Writing */}
-      <Section id="writing" tone="coral" band="light">
-        <Head n={7} eyebrow="One practical post a month" title="Writing" look="chip" />
+      <Section id="writing" tone="coral" band="dark">
+        <Head n={8} eyebrow="One practical post a month" title="Writing" look="chip" />
         <div className="post-cards">
           {posts.map((p, i) => (
             <Reveal key={p.slug} delay={i * 0.06}>
@@ -85,19 +92,19 @@ export default function Home() {
       </Section>
 
       {/* Lab: the newest creative pieces */}
-      <Section id="lab" tone="amber" band="dark">
-        <Head n={8} eyebrow="Made for fun" title="The lab" look="line" sub="Small interactive pieces that run in your browser. Play with them, then see how they work." />
+      <Section id="lab" tone="amber" band="light">
+        <Head n={9} eyebrow="Made for fun" title="The lab" look="line" sub="Small interactive pieces that run in your browser. Play with them, then see how they work." />
         <LabCards items={pieces.slice(0, 2)} />
         <Reveal><p className="more"><Link className="button primary" to="/lab">Open the lab →</Link></p></Reveal>
       </Section>
 
       {/* E9 Now + E10 Contact */}
       <Section id="now" tone="rose" band="dark" className="band-join-next">
-        <Head n={9} eyebrow="This month" title="Now" look="num" />
+        <Head n={10} eyebrow="This month" title="Now" look="num" />
         <Ticker items={now} />
       </Section>
       <Section id="contact" tone="rose" band="dark" className="band-last">
-        <Head n={10} eyebrow="Say hello" title="Let's work together" look="line"
+        <Head n={11} eyebrow="Say hello" title="Let's work together" look="line"
           sub="Looking for a mentor, a developer for your web, app or AI project, a study partner for AI/ML, or hiring? Tell me a little and I will get back to you." />
         <Reveal><ContactForm /></Reveal>
         <p className="cf-or">or reach me directly</p>

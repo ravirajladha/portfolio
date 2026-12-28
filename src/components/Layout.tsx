@@ -29,7 +29,7 @@ export default function Layout() {
       <Outlet />
       <footer>
         <span>
-          © {new Date().getFullYear()} {profile.name} · <a href={profile.resume} target="_blank" rel="noopener">Résumé</a> ·{' '}
+          © {new Date().getFullYear()} {profile.name} · <Link to="/daily/">Daily digest</Link> · <a href={profile.resume} target="_blank" rel="noopener">Résumé</a> ·{' '}
           <a href={profile.github} target="_blank" rel="noopener">GitHub</a> · <a href={profile.linkedin} target="_blank" rel="noopener">LinkedIn</a>
         </span>
         <span className="mono small"><sup>*</sup>Equal contribution: me, coffee.</span>

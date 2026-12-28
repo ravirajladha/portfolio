@@ -15,6 +15,37 @@ function useDays() {
   return days
 }
 
+export function LatestDigest({ day }: { day: Day }) {
+  return (
+    <Link className="daily-latest" to={`/daily/${day.date}/`}>
+      <div>
+        <p className="daily-when">{longDate(day.date)}</p>
+        <h2>{day.title}</h2>
+        <p>{day.summary}</p>
+        <span className="button">Read the latest digest, {day.minutes} min</span>
+      </div>
+      <ol>{day.stories.map(s => <li key={s.id}>{s.title}</li>)}</ol>
+    </Link>
+  )
+}
+
+/** The block on the home page. */
+export function HomeDaily() {
+  const days = useDays()
+  if (!days?.length) return null
+  return (
+    <div className="home-daily">
+      <LatestDigest day={days[0]} />
+      <ol className="daily-days">
+        {days.slice(1, 4).map(d => (
+          <li key={d.date}><time dateTime={d.date}>{formatDate(d.date)}</time><h3><Link to={`/daily/${d.date}/`}>{d.title}</Link></h3></li>
+        ))}
+      </ol>
+      <p className="more"><Link className="button primary" to="/daily/">All daily digests →</Link></p>
+    </div>
+  )
+}
+
 export function DailyHome() {
   useEffect(() => { document.title = 'Daily engineering digest | Ravi Raj Ladha' }, [])
   const days = useDays()
@@ -40,17 +71,7 @@ export function DailyHome() {
         <p>The day's most useful engineering reads, explained in plain words. Every story comes with a diagram, an interview question and something to try.</p>
       </header>
 
-      {latest && (
-        <Link className="daily-latest" to={`/daily/${latest.date}/`}>
-          <div>
-            <p className="daily-when">{longDate(latest.date)}</p>
-            <h2>{latest.title}</h2>
-            <p>{latest.summary}</p>
-            <span className="button">Read the latest digest, {latest.minutes} min</span>
-          </div>
-          <ol>{latest.stories.map(s => <li key={s.id}>{s.title}</li>)}</ol>
-        </Link>
-      )}
+      {latest && <LatestDigest day={latest} />}
 
       <div className="daily-find">
         <input type="search" value={q} onChange={e => set('q', e.target.value)} placeholder="Search all stories" aria-label="Search all stories" />

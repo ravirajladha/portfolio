@@ -60,6 +60,7 @@ export default function CinemaHero() {
           <motion.p className="cine-tagline" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1, ease, delay: 2.2 }}>{profile.tagline}</motion.p>
           <motion.div className="actions cine-actions" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1, ease, delay: 2.4 }}>
             <a className="button primary" href="#contact">Get in touch</a>
+            <Link className="button" to="/daily/">Daily digest</Link>
             <a className="button" href={profile.resume} target="_blank" rel="noopener">Résumé</a>
             <Link className="button" to="/projects">Projects</Link>
             <Link className="button" to="/learn">Learn</Link>

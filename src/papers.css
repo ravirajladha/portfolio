@@ -9,9 +9,9 @@
   --pv-stage: #fbfaf7;
 }
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) { --pv-a: #d9b77e; --pv-b: #8db5d8; --pv-c: #93c4a0; --pv-d: #dc9aa8; --pv-stage: #101012; }
+  :root:not([data-theme="light"]) { --pv-a: #7cc7ff; --pv-b: #b9a7f5; --pv-c: #93c4a0; --pv-d: #dc9aa8; --pv-stage: #0e141d; }
 }
-:root[data-theme="dark"] { --pv-a: #d9b77e; --pv-b: #8db5d8; --pv-c: #93c4a0; --pv-d: #dc9aa8; --pv-stage: #101012; }
+:root[data-theme="dark"] { --pv-a: #7cc7ff; --pv-b: #b9a7f5; --pv-c: #93c4a0; --pv-d: #dc9aa8; --pv-stage: #0e141d; }
 
 .pv svg text, .pf svg text { font-family: var(--serif); }
 .pv svg .pv-mono, .pf svg .pv-mono { font-family: var(--mono); }

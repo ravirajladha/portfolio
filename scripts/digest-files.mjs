@@ -22,8 +22,8 @@ ${css}</style></head><body><header class="top"><p class="d">Engineering digest, 
 <div class="dg">${renderDigest(d, { open: true }).replaceAll('href="/daily/', 'href="https://attentionisallyouneed.in/daily/')}</div><p class="end">Put together with AI from the linked sources. Numbers are as each source reports them.</p></body></html>`
 
 const card = d => `<!doctype html><html><head><meta charset="utf-8">${fonts}<style>:root{${vars}}*{box-sizing:border-box}
-body{margin:0;width:1200px;height:630px;padding:64px 72px;background:#161512;color:#f3efe7;font-family:var(--serif);display:flex;flex-direction:column;justify-content:space-between}
-p{margin:0;font-size:27px;color:#e0b866;font-weight:600} h1{margin:0;font:700 74px/1.04 var(--display);letter-spacing:-.035em;text-wrap:balance} .f{display:flex;justify-content:space-between;color:#bdb6a9;font-weight:500}</style></head>
+body{margin:0;width:1200px;height:630px;padding:64px 72px;background:radial-gradient(90% 130% at 100% 0%,#17324a 0%,#111d2b 48%,#0a0e14 100%);color:#e9eff7;font-family:var(--serif);display:flex;flex-direction:column;justify-content:space-between}
+p{margin:0;font-size:27px;color:#7cc7ff;font-weight:600} h1{margin:0;font:700 74px/1.04 var(--display);letter-spacing:-.035em;text-wrap:balance} .f{display:flex;justify-content:space-between;color:#a9b8ca;font-weight:500}</style></head>
 <body><p>${longDate(d.date)}</p><h1>${esc(d.title)}</h1><p class="f"><span>Daily engineering digest</span><span>attentionisallyouneed.in</span></p></body></html>`
 
 const days = readdirSync(DIR).filter(f => /^\d{4}-\d\d-\d\d\.json$/.test(f)).sort()

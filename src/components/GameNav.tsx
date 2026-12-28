@@ -12,9 +12,9 @@ const levels = [
   { id: 'architecture', label: 'Stack', icon: '🛠️', to: '/#architecture' },
   { id: 'contact', label: 'Contact', icon: '📮', to: '/#contact' },
 ]
+const daily = { id: '/daily', label: 'Daily digest', icon: '🗞️', to: '/daily/' }
 const pages = [
   { id: '/projects', label: 'Projects', icon: '🧩', to: '/projects' },
-  { id: '/daily', label: 'Daily', icon: '🗞️', to: '/daily/' },
   { id: '/lab', label: 'Lab', icon: '🧪', to: '/lab' },
   { id: '/blog', label: 'Blog', icon: '✍️', to: '/blog' },
   { id: '/learn', label: 'Learn', icon: '📚', to: '/learn' },
@@ -68,7 +68,7 @@ export default function GameNav() {
           <span className="hud-lvl">LVL {level}</span>
         </Link>
         <nav className="hud-nav" aria-label="Main">
-          {[...levels.slice(1), ...pages].map(item => {
+          {[daily, ...levels.slice(1), ...pages].map(item => {
             const on = current === item.id
             return (
               <Link key={item.id} to={item.to} className={'hud-item' + (on ? ' on' : '')} aria-current={on ? 'page' : undefined}>
