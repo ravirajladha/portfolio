@@ -21,6 +21,15 @@ export default function Blog() {
       <Reveal><p>Practical posts on backend engineering and applied AI. Each one solves a real problem I've faced and includes code you can run. One new post a month.</p></Reveal>
 
       <Reveal>
+        <Link className="lld-series learn-promo" to="/daily/">
+          <p className="mono small lld-kicker">Daily</p>
+          <h2>Daily engineering digest</h2>
+          <p className="muted">The day's most useful engineering reads, each explained with a diagram, an interview question and something to try.</p>
+          <span className="post-more">Read the latest digest →</span>
+        </Link>
+      </Reveal>
+
+      <Reveal>
         <Link className="lld-series learn-promo" to="/learn">
           <p className="mono small lld-kicker">Learn</p>
           <h2>Study tracks: low-level and high-level design</h2>

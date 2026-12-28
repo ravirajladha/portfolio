@@ -11,3 +11,5 @@ WORKLOG.md
 public/videos/
 standalone-dist/
 exports/
+src/content/digest/index.json
+public/daily-files/

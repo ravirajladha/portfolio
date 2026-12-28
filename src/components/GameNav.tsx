@@ -14,6 +14,7 @@ const levels = [
 ]
 const pages = [
   { id: '/projects', label: 'Projects', icon: '🧩', to: '/projects' },
+  { id: '/daily', label: 'Daily', icon: '🗞️', to: '/daily/' },
   { id: '/lab', label: 'Lab', icon: '🧪', to: '/lab' },
   { id: '/blog', label: 'Blog', icon: '✍️', to: '/blog' },
   { id: '/learn', label: 'Learn', icon: '📚', to: '/learn' },
@@ -55,7 +56,7 @@ export default function GameNav() {
     return () => io.disconnect()
   }, [home])
 
-  const current = home ? active : pathname.startsWith('/blog') ? '/blog' : pathname.startsWith('/learn') ? '/learn' : pathname.startsWith('/lab') ? '/lab' : pathname
+  const current = home ? active : pathname.startsWith('/blog') ? '/blog' : pathname.startsWith('/learn') ? '/learn' : pathname.startsWith('/lab') ? '/lab' : pathname.startsWith('/daily') ? '/daily' : pathname
   const level = visited.size
 
   return (

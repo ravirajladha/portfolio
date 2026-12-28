@@ -1,0 +1,116 @@
+/* One day's digest. Used by the website, the PDF and the scheduled task's own HTML file, so everything is
+   scoped to .dg and every colour comes from the variables --paper --card --ink --muted --rule --accent. */
+.dg { --hld: #1d6fd1; --lld: #8a4bd6; --ai: #0b8a63; --sde: #c25a12; --tint: color-mix(in srgb, var(--ink) 5%, var(--paper));
+  display: grid; grid-template-columns: 216px minmax(0, 720px); gap: 0 88px; justify-content: start; font-size: 1.0625rem; line-height: 1.68; }
+:root[data-theme="dark"] .dg { --hld: #7ab8ff; --lld: #c9a2ff; --ai: #55d6a6; --sde: #ffae70; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .dg { --hld: #7ab8ff; --lld: #c9a2ff; --ai: #55d6a6; --sde: #ffae70; } }
+
+.dg-toc { position: sticky; top: 92px; align-self: start; max-height: calc(100vh - 120px); overflow-y: auto; scrollbar-width: thin; font-size: .875rem; line-height: 1.4; }
+.dg-toc ol { list-style: none; counter-reset: n; margin: 0; padding: 0; }
+.dg-toc li { counter-increment: n; display: grid; grid-template-columns: 1.6em 1fr; padding: 7px 0; }
+.dg-toc li::before { content: counter(n); color: var(--muted); font-variant-numeric: tabular-nums; }
+.dg-toc li.dg-extra::before { content: ""; }
+.dg-toc a { color: var(--muted); text-decoration: none; }
+.dg-toc a:hover, .dg-toc a:focus-visible, .dg-toc a[aria-current] { color: var(--ink); text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; }
+
+.dg-body { min-width: 0; }
+.dg-story, .dg-concept, .dg-cards { scroll-margin-top: 84px; }
+.dg-story { padding-bottom: 72px; margin-bottom: 72px; border-bottom: 1px solid var(--rule); }
+.dg h2 { font-family: var(--display); font-size: clamp(1.6rem, 3.6vw, 2.15rem); line-height: 1.14; letter-spacing: -.022em; font-weight: 700; margin: 0 0 10px; text-wrap: balance; }
+.dg h3 { font-family: var(--display); font-size: 1.16rem; line-height: 1.3; font-weight: 700; margin: 30px 0 6px; }
+.dg p { margin: 0 0 14px; }
+.dg-body ul, .dg-body ol { margin: 0 0 14px; padding-left: 1.25em; }
+.dg-body li { margin: 0 0 8px; }
+.dg-body li::marker { color: var(--accent); }
+.dg code { font: .88em/1.4 var(--mono); padding: .1em .34em; border-radius: 4px; background: var(--tint); overflow-wrap: anywhere; }
+.dg .dg-kicker { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; margin: 0 0 10px; font-size: .9rem; font-weight: 600; color: var(--accent); }
+.dg-n { min-width: 1.1em; font: 700 1.5rem/1 var(--display); color: var(--ink); }
+.dg-tag[data-tag="HLD"] { color: var(--hld); } .dg-tag[data-tag="LLD"] { color: var(--lld); } .dg-tag[data-tag="AI-ENG"] { color: var(--ai); } .dg-tag[data-tag="SDE"] { color: var(--sde); }
+.dg .dg-src { display: flex; flex-wrap: wrap; gap: 2px 18px; margin: 0; color: var(--muted); font-size: .92rem; }
+.dg .dg-tldr { margin: 22px 0 0; font-size: 1.24rem; line-height: 1.5; font-weight: 500; text-wrap: pretty; }
+
+/* Diagrams keep their own proportions. On a phone a wide one scrolls sideways instead of shrinking to dust. */
+.dg-fig { margin: 26px 0 30px; }
+.dg-draw { padding: 22px; border-radius: 12px; background: var(--tint); overflow-x: auto; scrollbar-width: thin; }
+.dg-svg { display: block; width: 100%; max-width: calc(var(--w) * 1.1); min-width: calc(var(--w) * .58); height: auto; max-height: 640px; margin: 0 auto; font-family: Arial, Helvetica, sans-serif; color: var(--ink); overflow: visible; }
+.dg-fig figcaption { margin: 10px 0 0; font-size: .92rem; line-height: 1.45; color: var(--muted); }
+@media (min-width: 1240px) { .dg-story .dg-fig:has(.dg-draw[style*="--r:2"], .dg-draw[style*="--r:3"], .dg-draw[style*="--r:4"], .dg-draw[style*="--r:5"], .dg-draw[style*="--r:6"], .dg-draw[style*="--r:7"]) { margin-right: -96px; } }
+
+.dg-use { display: grid; gap: 12px; margin-top: 30px; }
+.dg-ask, .dg-try { border-radius: 12px; padding: 18px 20px; background: var(--card); border: 1px solid var(--rule); }
+.dg-use :is(p, ul, ol):last-child, .dg-cards details > :last-child { margin-bottom: 0; }
+.dg-try h3 { margin-top: 0; }
+.dg summary { cursor: pointer; font-weight: 600; line-height: 1.45; list-style: none; position: relative; padding-right: 34px; }
+.dg summary::-webkit-details-marker { display: none; }
+.dg summary::after { content: ""; position: absolute; right: 4px; top: .35em; width: 9px; height: 9px; border: solid var(--accent); border-width: 0 2px 2px 0; transform: rotate(45deg); transition: transform .2s; }
+.dg details[open] > summary::after { transform: translateY(5px) rotate(225deg); }
+.dg details[open] > summary { margin-bottom: 10px; }
+.dg-ask summary span { display: block; font: 700 1.16rem/1.3 var(--display); margin-bottom: 4px; }
+.dg summary:focus-visible, .dg-draw:focus-visible, .dg a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 4px; }
+.dg .dg-read { display: flex; flex-wrap: wrap; gap: 6px 24px; margin: 22px 0 0; font-weight: 600; }
+.dg .dg-before { font-weight: 400; color: var(--muted); }
+.dg-concept { padding: 34px 36px 30px; margin: 0 -36px 72px; border-radius: 16px; background: var(--card); border: 1px solid var(--rule); }
+.dg-cards details { padding: 16px 0; border-top: 1px solid var(--rule); }
+.dg-cards details:last-child { border-bottom: 1px solid var(--rule); }
+
+@media (max-width: 1080px) {
+  .dg { grid-template-columns: minmax(0, 720px); }
+  .dg { justify-content: center; }
+  .dg-toc { position: static; max-height: none; margin-bottom: 52px; padding: 16px 20px; border-radius: 12px; background: var(--tint); font-size: .95rem; }
+  .dg-concept { margin-inline: 0; padding: 26px 22px; }
+}
+@media (max-width: 560px) { .dg-draw { padding: 14px; } .dg-story { padding-bottom: 52px; margin-bottom: 52px; } .dg-ask, .dg-try { padding: 16px; } }
+
+/* ---------- colours for diagrams drawn by Mermaid 11 (the first weeks) ---------- */
+.dg-draw { --node: color-mix(in srgb, var(--accent) 9%, var(--card)); --edge: color-mix(in srgb, var(--ink) 62%, var(--paper)); --line: color-mix(in srgb, var(--accent) 62%, var(--card)); }
+.dg-m11 { font-size: 16px; fill: var(--ink); line-height: 1.5; }
+.dg-m11 p { margin: 0; font: inherit; line-height: 1.5; }
+.dg-m11 foreignObject { overflow: visible; }
+.dg-m11 foreignObject div { font-family: Arial, Helvetica, sans-serif; color: var(--ink); text-align: center; }
+.dg-m11 .node :is(rect, circle, ellipse, polygon, path), .dg-m11 .actor:is(rect, circle, path), .dg-m11 .actor-man :is(line, circle) { fill: var(--node); stroke: var(--line); stroke-width: 1.4px; }
+.dg-m11 .node .label rect, .dg-m11 .label > rect { fill: none; stroke: none; }
+.dg-m11 .cluster rect { fill: color-mix(in srgb, var(--ink) 4%, transparent); stroke: var(--rule); }
+.dg-m11 :is(.edgePaths path, .flowchart-link, .relation, .transition, .messageLine0, .messageLine1, .loopLine) { fill: none; stroke: var(--edge); stroke-width: 1.5px; }
+.dg-m11 :is(.edge-pattern-dashed, .edge-pattern-dotted, .messageLine1, .dashed-line) { stroke-dasharray: 4 4; }
+.dg-m11 marker :is(path, circle, polygon) { fill: var(--edge); stroke: var(--edge); }
+.dg-m11 marker:is(.aggregation, .extension) :is(path) { fill: var(--paper); }
+.dg-m11 .edgeLabel :is(p, span.edgeLabel, .labelBkg), .dg-m11 .edgeLabel.labelBkg { background: var(--tint); }
+.dg-m11 .edgeLabel rect { fill: var(--tint); opacity: .9; }
+.dg-m11 text { fill: var(--ink); stroke: none; }
+.dg-m11 .actor-line { stroke: var(--rule); stroke-width: 1.2px; }
+.dg-m11 :is(.note, .labelBox) { fill: color-mix(in srgb, var(--sde) 16%, var(--card)); stroke: color-mix(in srgb, var(--sde) 50%, var(--card)); }
+.dg-m11 :is([class^="activation"], .activation0, .activation1) { fill: var(--card); stroke: var(--line); }
+.dg-m11 .divider :is(path, line) { stroke: var(--line); }
+.dg-m11 :is(.state-start, .start-state, .node circle.state-start) { fill: var(--ink); stroke: var(--ink); }
+.dg-m11 .sequenceNumber { fill: var(--paper); }
+
+/* ---------- Mermaid 13 reads its colours from these ---------- */
+.dg-m13 { --mermaid-fontFamily: Arial, Helvetica, sans-serif; --mermaid-mainBkg: var(--node); --mermaid-nodeBorder: var(--line); --mermaid-primaryBorderColor: var(--line); --mermaid-nodeTextColor: var(--ink); --mermaid-textColor: var(--ink);
+  --mermaid-lineColor: var(--edge); --mermaid-arrowheadColor: var(--edge); --mermaid-strokeWidth: 1.5px; --mermaid-dropShadow: none; --mermaid-background: var(--paper);
+  --mermaid-edgeLabelBackground: var(--card); --mermaid-flowchartEdgeLabelBackground: var(--card); --mermaid-flowchartEdgeLabelColor: var(--ink); --mermaid-clusterBkg: transparent; --mermaid-clusterBorder: var(--rule); --mermaid-titleColor: var(--ink); --mermaid-classText: var(--ink);
+  --mermaid-actorBkg: var(--node); --mermaid-actorBorder: var(--line); --mermaid-actorTextColor: var(--ink); --mermaid-actorLineColor: var(--rule); --mermaid-signalColor: var(--edge); --mermaid-signalTextColor: var(--ink); --mermaid-labelBoxBkgColor: var(--card); --mermaid-labelTextColor: var(--ink); --mermaid-loopTextColor: var(--ink); --mermaid-noteBkgColor: var(--card); --mermaid-noteTextColor: var(--ink); --mermaid-noteBorderColor: var(--rule); --mermaid-activationBkgColor: var(--card); --mermaid-activationBorderColor: var(--line); }
+
+/* It paints boxes in fixed pastels, which hides the text in dark mode. One calm colour instead. */
+.dg-m13 [fill^="#"] { fill: var(--node); }
+.dg-m13 [stroke^="#"] { stroke: var(--line); }
+
+/* ---------- paper ---------- */
+@media print {
+  .dg { display: block; font-size: 10.4pt; line-height: 1.5; }
+  .dg-toc { position: static; max-height: none; overflow: visible; padding: 0 0 10pt; margin: 0 0 18pt; background: none; border-bottom: 1px solid var(--rule); border-radius: 0; font-size: 10pt; columns: 2; column-gap: 24pt; }
+  .dg-toc li { padding: 2.5pt 0; break-inside: avoid; } .dg-toc a { color: var(--ink); }
+  .dg h2 { font-size: 17pt; } .dg h3, .dg-ask summary span { font-size: 11.4pt; } .dg h3 { margin: 12pt 0 3pt; }
+  .dg p, .dg-body ul { margin-bottom: 6pt; } .dg-body li { margin-bottom: 3pt; } .dg-n { font-size: 15pt; }
+  .dg .dg-tldr { font-size: 12pt; line-height: 1.42; margin-top: 9pt; }
+  .dg-story { padding-bottom: 16pt; margin-bottom: 18pt; }
+  .dg-story header, .dg-kicker, .dg h2, .dg h3, .dg summary { break-after: avoid; } .dg-story header { break-inside: avoid; }
+  .dg-story > header + .dg-tldr, .dg-fig, .dg-ask, .dg-try, .dg-cards details, .dg li { break-inside: avoid; }
+  .dg p { orphans: 3; widows: 3; }
+  .dg-fig { margin: 10pt 0 !important; } .dg-draw { padding: 10pt; overflow: visible; background: #f6f4f0; }
+  .dg-svg { min-width: 0; max-width: min(100%, var(--w)); max-height: 96mm; }
+  .dg .dg-try h3 { margin-top: 0; }
+  .dg-use { gap: 7pt; margin-top: 10pt; } .dg-ask, .dg-try { padding: 9pt 11pt; }
+  .dg summary { padding-right: 0; } .dg summary::after { display: none; }
+  .dg .dg-read { margin-top: 8pt; }
+  .dg-concept { margin: 0 0 18pt; padding: 14pt 16pt; } .dg-cards details { padding: 6pt 0; }
+}

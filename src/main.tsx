@@ -11,6 +11,8 @@ import Epoch from './pages/Epoch'
 import Admin from './pages/Admin'
 import { LearnHome, TrackPage, LessonPage } from './pages/Learn'
 import { LabHome, LabPiece } from './pages/Lab'
+import { DailyDigest, DailyHome } from './pages/Daily'
+import { preload } from './lib/digest'
 import './styles.css'
 import './design.css'
 import './cinema.css'
@@ -18,7 +20,8 @@ import './papers.css'
 import './lab.css'
 import './admin.css'
 
-createRoot(document.getElementById('root')!).render(
+// Daily pages arrive as finished HTML; load their data first so React's first render matches what is on screen.
+preload(location.pathname).catch(() => {}).finally(() => createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <BrowserRouter>
       <Routes>
@@ -32,6 +35,8 @@ createRoot(document.getElementById('root')!).render(
           <Route path="learn/:track/:category/:lesson" element={<LessonPage />} />
           <Route path="lab" element={<LabHome />} />
           <Route path="lab/:slug" element={<LabPiece />} />
+          <Route path="daily" element={<DailyHome />} />
+          <Route path="daily/:date" element={<DailyDigest />} />
           <Route path="epoch" element={<Epoch />} />
           <Route path="admin" element={<Admin />} />
           <Route path="*" element={<NotFound />} />
@@ -39,4 +44,4 @@ createRoot(document.getElementById('root')!).render(
       </Routes>
     </BrowserRouter>
   </StrictMode>,
-)
+))

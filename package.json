@@ -4,10 +4,15 @@
   "version": "2.0.0",
   "type": "module",
   "scripts": {
+    "predev": "node scripts/digest-index.mjs",
     "dev": "vite",
+    "prebuild": "node scripts/digest-index.mjs",
     "build": "tsc -b && vite build && node scripts/seo.mjs",
     "preview": "vite preview",
-    "check:lab": "node scripts/check-lab.mjs"
+    "check:lab": "node scripts/check-lab.mjs",
+    "check:digest": "node scripts/digest-check.mjs",
+    "digest:import": "node scripts/digest-import.mjs",
+    "digest:files": "node scripts/digest-files.mjs"
   },
   "dependencies": {
     "@react-three/drei": "^10.7.9",
@@ -25,6 +30,7 @@
     "@types/react-dom": "^19.3.0",
     "@types/three": "^0.187.0",
     "@vitejs/plugin-react": "^6.1.2",
+    "mermaid": "^13.0.0",
     "playwright": "^1.66.0",
     "typescript": "^7.0.2",
     "vite": "^8.3.5"

@@ -16,7 +16,7 @@ main.lab { width: min(1180px, calc(100% - 40px)); max-width: none; margin-inline
 .lab-grid + div .more { margin-top: 44px; }
 .lab-hero .button { background: #f7f2f5; border-color: #f7f2f5; color: #1b1418; }
 /* One more nav item needs a slightly wider bar */
-.hud { width: min(1220px, calc(100% - 24px)); }
+.hud { width: min(1300px, calc(100% - 24px)); }
 .lab-piece header p { margin: 0; color: var(--muted); max-width: 60ch; }
 .lab-piece h1 { margin: 8px 0 6px; font-size: clamp(2rem, 5vw, 3.2rem); line-height: 1.05; letter-spacing: -.035em; }
 .lab-frame { display: block; width: 100%; height: min(86svh, 860px); margin: 26px 0 36px; border: 0; border-radius: 10px; background: #14181a; }
@@ -32,4 +32,4 @@ main.lab { width: min(1180px, calc(100% - 40px)); max-width: none; margin-inline
   .lab-notes { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) { .lab-card img { transition: none; } .lab-card:hover img { transform: none; } }
-@media (max-width: 1180px) { .hud-xp { display: none; } }
+@media (max-width: 1420px) { .hud-xp { display: none; } }
