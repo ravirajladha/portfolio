@@ -4,7 +4,7 @@
 # public/daily-files are not in git and may be missing on the machine you deploy from.
 set -euo pipefail
 cd "$(dirname "$0")/.."
-HOST=attentionisallyouneed LIVE=/var/www/resume TMP="/tmp/portfolio-dist-$(date +%s)"
+HOST=attentionisallyouneed LIVE=/var/www/resume REMOTE="/tmp/portfolio-dist-$(date +%s)"
 
 npm run --silent check:digest
 npm run --silent digest:files
@@ -12,13 +12,13 @@ npm run build > /tmp/portfolio-build.log 2>&1 || { tail -30 /tmp/portfolio-build
 grep '^seo:' /tmp/portfolio-build.log
 if grep -q 'no PDF or share image' /tmp/portfolio-build.log; then echo "Some digests have no PDF. Stopping."; exit 1; fi
 
-tar -C dist -czf - . | ssh "$HOST" "mkdir -p $TMP && tar -xzf - -C $TMP"
-changes=$(ssh "$HOST" "sudo rsync -rcn --delete --itemize-changes $TMP/ $LIVE/")
+tar -C dist -czf - . | ssh "$HOST" "mkdir -p $REMOTE && tar -xzf - -C $REMOTE"
+changes=$(ssh "$HOST" "sudo rsync -rcn --delete --itemize-changes $REMOTE/ $LIVE/")
 gone=$(echo "$changes" | grep '^\*deleting' | grep -v ' assets/' || true)
 echo "$changes" | grep -v ' assets/' | grep -E '^(<|>|\*)' | head -40 || true
-if [ -n "$gone" ]; then echo; echo "STOP: this would delete the files marked *deleting above. Copy them into public/ first."; ssh "$HOST" "rm -rf $TMP"; exit 1; fi
-if [ "${1:-}" = "--dry-run" ]; then ssh "$HOST" "rm -rf $TMP"; echo "Dry run only, nothing published."; exit 0; fi
+if [ -n "$gone" ]; then echo; echo "STOP: this would delete the files marked *deleting above. Copy them into public/ first."; ssh "$HOST" "rm -rf $REMOTE"; exit 1; fi
+if [ "${1:-}" = "--dry-run" ]; then ssh "$HOST" "rm -rf $REMOTE"; echo "Dry run only, nothing published."; exit 0; fi
 
 ssh "$HOST" "set -e; mkdir -p ~/portfolio-backups; sudo tar -C $LIVE --exclude=./videos --exclude=./daily-files -czf ~/portfolio-backups/site-\$(date +%Y%m%d-%H%M%S).tgz .
-  sudo rsync -a --delete $TMP/ $LIVE/; sudo chown -R www-data:www-data $LIVE; rm -rf $TMP; ls -1t ~/portfolio-backups/site-*.tgz | tail -n +15 | xargs -r rm -f"
+  sudo rsync -a --delete $REMOTE/ $LIVE/; sudo chown -R www-data:www-data $LIVE; rm -rf $REMOTE; ls -1t ~/portfolio-backups/site-*.tgz | tail -n +15 | xargs -r rm -f"
 echo "Published https://attentionisallyouneed.in"

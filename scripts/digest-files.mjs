@@ -1,7 +1,7 @@
 // Makes the PDF and the 1200 x 630 share image for each digest in public/daily-files/ (not kept in git).
 //   npm run digest:files               only what is missing or older than its source
 //   npm run digest:files -- --force    everything
-import { existsSync, mkdirSync, readFileSync, readdirSync, statSync } from 'node:fs'
+import { existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs'
 import { chromium } from 'playwright'
 import { longDate, renderDigest } from '../src/digest/render.js'
 
@@ -30,16 +30,19 @@ const days = readdirSync(DIR).filter(f => /^\d{4}-\d\d-\d\d\.json$/.test(f)).sor
 const todo = days.filter(f => !fresh(`${OUT}/${f.replace('json', 'pdf')}`, `${DIR}/${f}`) || !fresh(`${OUT}/${f.replace('json', 'jpg')}`, `${DIR}/${f}`))
 if (!todo.length) { console.log('digest files: up to date'); process.exit(0) }
 const total = todo.length, browser = await chromium.launch()
-await Promise.all([1, 2, 3].map(async () => { // three at a time keeps memory low
-  const pdf = await browser.newPage(), img = await browser.newPage({ viewport: { width: 1200, height: 630 } })
-  for (let f; (f = todo.shift());) {
-    const d = JSON.parse(readFileSync(`${DIR}/${f}`, 'utf8'))
-    await pdf.setContent(paper(d), { waitUntil: 'load' }); await pdf.evaluate(() => document.fonts.ready)
-    await pdf.pdf({ path: `${OUT}/${d.date}.pdf`, format: 'A4', printBackground: true, tagged: true, outline: true, displayHeaderFooter: true, margin: { top: '15mm', bottom: '17mm', left: '16mm', right: '16mm' }, headerTemplate: '<span></span>',
+async function make(f) {
+  const d = JSON.parse(readFileSync(`${DIR}/${f}`, 'utf8')), page = await browser.newPage({ viewport: { width: 1200, height: 630 } })
+  try {
+    await page.setContent(card(d), { waitUntil: 'load' }); await page.evaluate(() => document.fonts.ready)
+    const jpg = await page.screenshot({ type: 'jpeg', quality: 86 })
+    await page.setContent(paper(d), { waitUntil: 'load' }); await page.evaluate(() => document.fonts.ready)
+    const pdf = await page.pdf({ format: 'A4', printBackground: true, tagged: true, outline: true, displayHeaderFooter: true, margin: { top: '15mm', bottom: '17mm', left: '16mm', right: '16mm' }, headerTemplate: '<span></span>',
       footerTemplate: `<div style="width:100%;padding:0 16mm;font:8px Arial;color:#67635c;display:flex;justify-content:space-between"><span>attentionisallyouneed.in/daily/${d.date}</span><span><span class="pageNumber"></span> / <span class="totalPages"></span></span></div>` })
-    await img.setContent(card(d), { waitUntil: 'load' }); await img.evaluate(() => document.fonts.ready)
-    await img.screenshot({ path: `${OUT}/${d.date}.jpg`, type: 'jpeg', quality: 86 })
-  }
+    writeFileSync(`${OUT}/${d.date}.jpg`, jpg); writeFileSync(`${OUT}/${d.date}.pdf`, pdf) // only complete files are written
+  } finally { await page.close() }
+}
+await Promise.all([1, 2, 3].map(async () => { // three at a time keeps memory low
+  for (let f; (f = todo.shift());) await make(f).catch(e => { console.warn(`${f}: ${e.message.split('\n')[0]}, trying again`); return make(f) })
 }))
 await browser.close()
 console.log(`digest files: made ${total} PDFs and share images`)
