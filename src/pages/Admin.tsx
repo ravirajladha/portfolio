@@ -92,6 +92,35 @@ function Bars({ title, note, rows, empty, name = k => k }: { title: string; note
   )
 }
 
+const PARTS = [['overview', 'Overview'], ['sections', 'Sections'], ['pages', 'Pages'], ['audience', 'Audience'], ['visits', 'Visits'], ['messages', 'Messages']] as const
+
+/** Stays under the site menu, jumps to a part of the page and marks the part on screen. */
+function AdminNav({ unread }: { unread: number }) {
+  const [at, setAt] = useState('overview')
+  const bar = useRef<HTMLElement>(null)
+  useEffect(() => {
+    const look = () => {
+      const line = (bar.current?.getBoundingClientRect().bottom ?? 120) + 40
+      const end = scrollY + innerHeight >= document.documentElement.scrollHeight - 4
+      const passed = PARTS.filter(([id]) => (document.getElementById(id)?.getBoundingClientRect().top ?? Infinity) <= line)
+      setAt(end ? 'messages' : passed.at(-1)?.[0] ?? 'overview')
+    }
+    look()
+    addEventListener('scroll', look, { passive: true }); addEventListener('resize', look)
+    return () => { removeEventListener('scroll', look); removeEventListener('resize', look) }
+  }, [])
+  useEffect(() => {
+    const el = bar.current?.querySelector<HTMLElement>('[aria-current]')
+    if (el && bar.current) bar.current.scrollTo({ left: el.offsetLeft - 40 }) // keep the marked item in view on a phone
+  }, [at])
+  const go = (id: string) => document.getElementById(id)?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })
+  return (
+    <nav ref={bar} className="ad-nav" aria-label="Stats">
+      {PARTS.map(([id, label]) => <button key={id} aria-current={at === id ? 'true' : undefined} onClick={() => go(id)}>{label}{id === 'messages' && unread > 0 && <b aria-label={`${unread} new`}>{unread}</b>}</button>)}
+    </nav>
+  )
+}
+
 export default function Admin() {
   const [key, setKey] = useState(firstKey)
   const [input, setInput] = useState('')
@@ -177,15 +206,17 @@ export default function Admin() {
       </div>
       <p role="status" className="small">{note || error}</p>
 
-      <dl className="ad-tiles">{tiles.map(([label, n, sub]) => <div key={label}><dt>{label}</dt><dd>{n}</dd><dd>{sub}</dd></div>)}</dl>
+      <AdminNav unread={t.messages_new} />
+
+      <dl id="overview" className="ad-tiles">{tiles.map(([label, n, sub]) => <div key={label}><dt>{label}</dt><dd>{n}</dd><dd>{sub}</dd></div>)}</dl>
 
       <Days data={data} />
 
-      <Sections rows={data.sections} open={setOpen} />
-      <Pages rows={data.pages} name={name} open={setOpen} />
+      <div id="sections"><Sections rows={data.sections} open={setOpen} /></div>
+      <div id="pages"><Pages rows={data.pages} name={name} open={setOpen} /></div>
       {open && <PageWindow adminKey={key} path={open} days={days} name={name} country={country} close={() => setOpen('')} chart={rows => <DayChart rows={rows} metric="views" />} />}
 
-      <div className="ad-grid">
+      <div id="audience" className="ad-grid">
         <Bars title="Digest stories people read" note="Stayed at least 12 seconds on the story. Recorded since the evening of 28 December 2026." rows={data.stories} empty="Nothing recorded yet." />
         <Bars title="Where they came from" rows={data.sources} empty="No visits in this period." />
         <Bars title="Countries" note="Worked out from the visitor’s time zone, recorded since 28 December 2026." rows={data.countries} name={country} empty="Nothing recorded yet." />
@@ -204,7 +235,7 @@ export default function Admin() {
         <Bars title="Browsers" rows={data.browsers} empty="Nothing yet." />
       </div>
 
-      <section className="ad-card">
+      <section id="visits" className="ad-card">
         <h2>Latest visits</h2>
         <p className="note">Each entry is one visit, page by page. Nobody is identified by name or address.</p>
         {data.visits.map((v, i) => (
@@ -217,7 +248,7 @@ export default function Admin() {
         {data.visits.length === 0 && <p className="small">No visits in this period.</p>}
       </section>
 
-      <section className="ad-card">
+      <section id="messages" className="ad-card">
         <h2>Messages ({t.messages})</h2>
         {data.messages.length === 0 && <p className="small">No messages yet.</p>}
         {data.messages.map(m => (

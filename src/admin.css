@@ -61,6 +61,12 @@ main.ad { width: min(1180px, calc(100% - 40px)); max-width: none; margin-inline:
 .ad-msg .ad-tools { margin: 0; }
 .ad-skip { display: flex; gap: 10px; align-items: center; cursor: pointer; }
 .ad-skip input { width: 18px; height: 18px; accent-color: var(--accent); }
+.ad-nav { position: sticky; top: 70px; z-index: 5; display: flex; gap: 4px; margin: 0 0 26px; padding: 5px; overflow-x: auto; scrollbar-width: none; border: 1px solid var(--rule); border-radius: 12px; background: var(--card); }
+.ad-nav button { flex: none; display: flex; align-items: center; gap: 7px; min-height: 40px; padding: 0 16px; border: 0; border-radius: 8px; background: none; color: var(--muted); font: 600 .94rem var(--serif); cursor: pointer; }
+.ad-nav button:hover { color: var(--ink); background: rgba(var(--heat), .08); }
+.ad-nav button[aria-current] { background: var(--ink); color: var(--paper); }
+.ad-nav b { min-width: 20px; padding: 1px 6px; border-radius: 10px; background: var(--accent); color: var(--accent-ink); font-size: .78rem; text-align: center; }
+.ad :is(#overview, #sections, #pages, #audience, #visits, #messages) { scroll-margin-top: 66px; }
 .ad-title { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 20px; margin-bottom: 4px; }
 .ad-title > div { display: flex; flex-wrap: wrap; gap: 6px; }
 .ad-title .button { padding: 6px 12px; }
