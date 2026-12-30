@@ -143,7 +143,7 @@ export const now = [
   'Studying NLP & Deep RL at BITS',
   'Shipped ChurnOps: Prefect + FastAPI DataOps pipeline',
   'Built 3 LLM demos: WhatsApp screening agent, document extractor, RAG support bot',
-  'Epoch v0.4.0: open stages, Skip test, XP, badges and themes',
+  'Epoch, my AI/ML revision app: coming soon to Google Play',
   'Writing an LLD series as I learn',
   'Playing with local LLM agents',
 ]

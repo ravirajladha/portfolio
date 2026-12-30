@@ -465,6 +465,12 @@ footer { margin-top: 96px; }
 .epoch-cta { margin: 26px 0 10px; }
 .android-btn { gap: 10px; padding: 14px 26px; font-size: .95rem; font-weight: 600; }
 .android-btn svg { flex: none; }
+.epoch-soon { display: inline-flex; align-items: center; gap: 10px; margin: 6px 0 0; padding: 9px 18px; border-radius: 99px; background: var(--ink); color: var(--paper); font-weight: 700; }
+.epoch-soon span { width: 9px; height: 9px; border-radius: 50%; background: #34d399; }
+.epoch-shots { list-style: none; display: flex; gap: 18px; margin: 24px 0 0; padding: 6px 2px 18px; overflow-x: auto; scroll-snap-type: x proximity; }
+.epoch-shots li { flex: 0 0 min(210px, 62vw); margin: 0; scroll-snap-align: start; text-align: center; }
+.epoch-shots img { display: block; width: 100%; height: auto; border-radius: 22px; border: 1px solid var(--rule); box-shadow: 0 10px 26px rgba(0, 0, 0, .14); }
+.epoch-shots span { display: block; margin-top: 10px; font-size: .88rem; color: var(--muted); }
 .epoch-steps { padding-left: 1.2em; }
 .epoch-steps li { margin-bottom: 8px; }
 .journey-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
