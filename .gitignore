@@ -13,3 +13,4 @@ standalone-dist/
 exports/
 src/content/digest/index.json
 public/daily-files/
+public/dsa/

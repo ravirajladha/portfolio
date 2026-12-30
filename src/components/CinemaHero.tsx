@@ -64,6 +64,7 @@ export default function CinemaHero() {
             <a className="button" href={profile.resume} target="_blank" rel="noopener">Résumé</a>
             <Link className="button" to="/projects">Projects</Link>
             <Link className="button" to="/learn">Learn</Link>
+            <a className="button" href="/dsa/">Learn DSA</a>
           </motion.div>
         </div>
         <motion.div className="cine-prop" initial={{ opacity: 0, scale: 0.92 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 1.8, ease, delay: 1.5 }}>

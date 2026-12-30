@@ -149,7 +149,7 @@ page('/epoch/', { title: 'Epoch: learn AI/ML one epoch a day | Download for Andr
   description: 'A free Android app for learning AI and ML: thousands of questions, a short lesson for every topic, spaced repetition and offline practice.',
   body: '<main class="article"><h1>Epoch: learn AI/ML one epoch a day</h1></main>' })
 
-const urls = [...['/', '/daily/', '/blog/', '/learn/', '/projects/', '/epoch/', '/formsdone/', '/lab/'].map(path => ({ path })), ...pieces.map(p => ({ path: `/lab/${p.slug}/`, date: p.date })), ...days.map(d => ({ path: `/daily/${d.date}/`, date: d.date })), ...posts, ...tracks, ...tracks.flatMap(t => t.lessons)]
+const urls = [...['/', '/daily/', '/blog/', '/learn/', '/projects/', '/epoch/', '/formsdone/', '/lab/', '/dsa/'].map(path => ({ path })), ...pieces.map(p => ({ path: `/lab/${p.slug}/`, date: p.date })), ...days.map(d => ({ path: `/daily/${d.date}/`, date: d.date })), ...posts, ...tracks, ...tracks.flatMap(t => t.lessons)]
 writeFileSync('dist/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urls.map(u => `  <url><loc>${SITE}${u.path}</loc>${u.date ? `<lastmod>${u.date}</lastmod>` : ''}</url>`).join('\n')}

@@ -1,12 +1,13 @@
 #!/usr/bin/env bash
 # Checks, builds and publishes the site.   bash scripts/deploy.sh [--dry-run]
-# Refuses to delete anything on the server except old build files, because public/videos and
-# public/daily-files are not in git and may be missing on the machine you deploy from.
+# Refuses to delete anything on the server except old build files, because public/videos,
+# public/daily-files and public/dsa are not in git and may be missing on the machine you deploy from.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 HOST=attentionisallyouneed LIVE=/var/www/resume REMOTE="/tmp/portfolio-dist-$(date +%s)"
 
 npm run --silent check:digest
+node scripts/dsa-sync.mjs
 npm run --silent digest:files
 npm run build > /tmp/portfolio-build.log 2>&1 || { tail -30 /tmp/portfolio-build.log; exit 1; }
 grep '^seo:' /tmp/portfolio-build.log

@@ -13,7 +13,10 @@ const levels = [
   { id: 'contact', label: 'Contact', icon: '📮', to: '/#contact' },
 ]
 const daily = { id: '/daily', label: 'Daily digest', icon: '🗞️', to: '/daily/' }
+// The DSA book is a separate static app under /dsa/, so its link loads a new page.
+const dsa = { id: '/dsa', label: 'DSA', icon: '🧮', to: '/dsa/' }
 const pages = [
+  dsa,
   { id: '/projects', label: 'Projects', icon: '🧩', to: '/projects' },
   { id: '/lab', label: 'Lab', icon: '🧪', to: '/lab' },
   { id: '/blog', label: 'Blog', icon: '✍️', to: '/blog' },
@@ -72,7 +75,7 @@ export default function GameNav() {
     return () => { removeEventListener('keydown', key); removeEventListener('pointerdown', away) }
   }, [open])
   const link = (item: typeof daily) => (
-    <Link key={item.id} to={item.to} className={current === item.id ? 'on' : ''} aria-current={current === item.id ? 'page' : undefined} onClick={() => setOpen(false)}>
+    <Link key={item.id} to={item.to} reloadDocument={item.id === dsa.id} className={current === item.id ? 'on' : ''} aria-current={current === item.id ? 'page' : undefined} onClick={() => setOpen(false)}>
       <span aria-hidden="true">{item.icon}</span>{item.label}
     </Link>
   )
@@ -88,7 +91,7 @@ export default function GameNav() {
           {[daily, ...levels.slice(1), ...pages].map(item => {
             const on = current === item.id
             return (
-              <Link key={item.id} to={item.to} className={'hud-item' + (on ? ' on' : '')} aria-current={on ? 'page' : undefined}>
+              <Link key={item.id} to={item.to} reloadDocument={item.id === dsa.id} className={'hud-item' + (on ? ' on' : '')} aria-current={on ? 'page' : undefined}>
                 {on && <motion.span layoutId="hud-pill" className="hud-pill" transition={{ type: 'spring', stiffness: 420, damping: 32 }} />}
                 <span className="hud-icon" aria-hidden="true">{item.icon}</span>
                 <span className="hud-label">{item.label}</span>

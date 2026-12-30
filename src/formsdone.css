@@ -37,3 +37,4 @@
 /* The top menu has eleven items now: tighter padding, and the XP bar gives way earlier */
 @media (min-width: 761px) { .hud-item { padding: 8px 7px; } }
 @media (max-width: 1290px) { .hud-xp { display: none; } }
+@media (min-width: 761px) and (max-width: 1359px) { .hud-nav { gap: 0; } .hud-item { padding: 8px 5px; gap: 5px; } }
