@@ -1,0 +1,30 @@
+/* BITS MTech study videos. Phone first: the videos run the full width. */
+main.bits { max-width: 900px; padding-block: 24px 48px; }
+.bits-head { margin-bottom: 24px; }
+.bits-head h1 { margin-bottom: 8px; }
+.bits-head p { color: var(--muted); max-width: 62ch; }
+
+.bits-subjects { list-style: none; margin: 0; padding: 0; display: grid; gap: 28px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); }
+.bits-subjects li { display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
+.bits-subjects a { display: block; width: 100%; color: var(--ink); text-decoration: none; }
+.bits-mosaic { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; border-radius: 16px; overflow: hidden; border: 1px solid var(--rule); transition: transform .2s; }
+.bits-mosaic img { display: block; width: 100%; height: auto; }
+.bits-subjects a:hover .bits-mosaic, .bits-subjects a:focus-visible .bits-mosaic { transform: translateY(-3px); }
+.bits-subjects h2 { margin: 12px 0 2px; font-size: 1.35rem; }
+.bits-subjects a p { margin: 0; color: var(--muted); }
+
+.bits-jump { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.bits-jump a { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--rule); background: var(--card); color: var(--ink); font-weight: 700; text-decoration: none; }
+.bits-jump a:hover { border-color: var(--accent); }
+
+.bits-session { margin-bottom: 28px; border-radius: 18px; overflow: hidden; background: var(--sb); color: var(--si); border: 1px solid color-mix(in srgb, var(--sa) 55%, transparent); scroll-margin-top: 80px; }
+.bits-session video { display: block; width: 100%; aspect-ratio: 16 / 9; background: var(--sb); }
+.bits-session > div { padding: 14px 16px 18px; }
+.bits-session h2 { margin: 2px 0 4px; color: var(--si); font-size: 1.3rem; }
+.bits-num { margin: 0; color: var(--sa); font-weight: 700; font-size: .82rem; }
+.bits-topic { margin: 0 0 12px; opacity: .78; }
+.bits-actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; }
+.bits-session .button { min-height: 42px; background: transparent; color: var(--si); border-color: color-mix(in srgb, var(--si) 35%, transparent); }
+.bits-session .button.primary { background: var(--sa); border-color: var(--sa); color: var(--sb); }
+
+.bits-note { margin-top: 36px; font-size: .8rem; color: var(--muted); }

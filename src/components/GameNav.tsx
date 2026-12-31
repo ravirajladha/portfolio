@@ -16,6 +16,7 @@ const daily = { id: '/daily', label: 'Daily digest', icon: '🗞️', to: '/dail
 // The DSA book is a separate static app under /dsa/, so its link loads a new page.
 const dsa = { id: '/dsa', label: 'DSA', icon: '🧮', to: '/dsa/' }
 const pages = [
+  { id: '/bits', label: 'BITS MTech', icon: '🎓', to: '/bits' },
   dsa,
   { id: '/projects', label: 'Projects', icon: '🧩', to: '/projects' },
   { id: '/lab', label: 'Lab', icon: '🧪', to: '/lab' },
@@ -60,7 +61,7 @@ export default function GameNav() {
     return () => io.disconnect()
   }, [home])
 
-  const current = home ? active : pathname.startsWith('/blog') ? '/blog' : pathname.startsWith('/learn') ? '/learn' : pathname.startsWith('/lab') ? '/lab' : pathname.startsWith('/daily') ? '/daily' : pathname.replace(/\/$/, '')
+  const current = home ? active : pathname.startsWith('/blog') ? '/blog' : pathname.startsWith('/learn') ? '/learn' : pathname.startsWith('/lab') ? '/lab' : pathname.startsWith('/bits') ? '/bits' : pathname.startsWith('/daily') ? '/daily' : pathname.replace(/\/$/, '')
   const level = visited.size
 
   // Phones and tablets: a Menu button opens the full list with names.

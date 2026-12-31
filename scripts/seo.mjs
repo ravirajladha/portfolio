@@ -149,6 +149,20 @@ page('/epoch/', { title: 'Epoch: learn AI/ML one epoch a day | Download for Andr
   description: 'A free Android app for learning AI and ML: thousands of questions, a short lesson for every topic, spaced repetition and offline practice.',
   body: '<main class="article"><h1>Epoch: learn AI/ML one epoch a day</h1></main>' })
 
+// ---------- BITS MTech study videos (shared by link, kept out of search) ----------
+const bits = JSON.parse(readFileSync('src/content/bits.json', 'utf8'))
+const hidden = '<meta name="robots" content="noindex">'
+page('/bits/', {
+  title: 'BITS MTech study videos, one minute a session', image: '/bits-files/cover.jpg', extra: hidden,
+  description: bits.map(s => `${s.name}: ${s.sessions.length} videos`).join('. ') + '. Animated, with voice.',
+  body: `<main class="bits"><h1>BITS MTech, one minute a session</h1><ul>${bits.map(s => `<li><a href="/bits/${s.slug}/">${esc(s.name)}</a></li>`).join('')}</ul></main>`,
+})
+for (const s of bits) page(`/bits/${s.slug}/`, {
+  title: `${s.name}: ${s.sessions.length} one-minute study videos`, image: s.sessions[0].poster, extra: hidden,
+  description: s.sessions.map(x => x.topic).join(' · ').slice(0, 155),
+  body: `<main class="bits"><h1>${esc(s.name)}</h1><ol>${s.sessions.map(x => `<li><a href="${x.video}">${esc(x.title)}</a></li>`).join('')}</ol></main>`,
+})
+
 const urls = [...['/', '/daily/', '/blog/', '/learn/', '/projects/', '/epoch/', '/formsdone/', '/lab/', '/dsa/'].map(path => ({ path })), ...pieces.map(p => ({ path: `/lab/${p.slug}/`, date: p.date })), ...days.map(d => ({ path: `/daily/${d.date}/`, date: d.date })), ...posts, ...tracks, ...tracks.flatMap(t => t.lessons)]
 writeFileSync('dist/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
