@@ -67,7 +67,52 @@
         "page": "/bits-files/edge-ml/s05.html",
         "bg": "#04120b",
         "ink": "#e2ffee",
-        "accent": "#3dff8b"
+        "accent": "#3dff8b",
+        "lesson": {
+          "video": "/bits-files/edge-ml/s05-lesson.mp4",
+          "poster": "/bits-files/edge-ml/s05-lesson.jpg",
+          "page": "/bits-files/edge-ml/s05-lesson.html",
+          "seconds": 290,
+          "chapters": [
+            {
+              "title": "The big picture",
+              "at": 4
+            },
+            {
+              "title": "Data and where it lives",
+              "at": 22
+            },
+            {
+              "title": "Events and failures",
+              "at": 67
+            },
+            {
+              "title": "Windows",
+              "at": 86
+            },
+            {
+              "title": "Step and overlap",
+              "at": 127
+            },
+            {
+              "title": "Features and data saving",
+              "at": 160
+            },
+            {
+              "title": "Sensor fusion",
+              "at": 218
+            },
+            {
+              "title": "Drift",
+              "at": 250
+            },
+            {
+              "title": "Recap",
+              "at": 271
+            }
+          ]
+        },
+        "solve": "/bits-files/edge-ml/s05-solve.html"
       },
       {
         "n": 6,

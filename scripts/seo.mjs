@@ -153,7 +153,7 @@ page('/epoch/', { title: 'Epoch: learn AI/ML one epoch a day | Download for Andr
 const bits = JSON.parse(readFileSync('src/content/bits.json', 'utf8'))
 const hidden = '<meta name="robots" content="noindex">'
 page('/bits/', {
-  title: 'BITS MTech study videos, one minute a session', image: '/bits-files/cover.jpg', extra: hidden,
+  title: 'BITS MTech study videos, session by session', image: '/bits-files/cover.jpg', extra: hidden,
   description: bits.map(s => `${s.name}: ${s.sessions.length} videos`).join('. ') + '. Animated, with voice.',
   body: `<main class="bits"><h1>BITS MTech, one minute a session</h1><ul>${bits.map(s => `<li><a href="/bits/${s.slug}/">${esc(s.name)}</a></li>`).join('')}</ul></main>`,
 })

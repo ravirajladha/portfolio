@@ -27,4 +27,11 @@ main.bits { max-width: 900px; padding-block: 24px 48px; }
 .bits-session .button { min-height: 42px; background: transparent; color: var(--si); border-color: color-mix(in srgb, var(--si) 35%, transparent); }
 .bits-session .button.primary { background: var(--sa); border-color: var(--sa); color: var(--sb); }
 
+.bits-switch { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+.bits-switch button, .bits-chapters button { font: inherit; color: var(--si); background: transparent; border: 1px solid color-mix(in srgb, var(--si) 30%, transparent); cursor: pointer; }
+.bits-switch button { min-height: 40px; padding: 6px 14px; border-radius: 999px; font-size: .82rem; font-weight: 700; }
+.bits-switch button[aria-pressed="true"] { background: var(--sa); border-color: var(--sa); color: var(--sb); }
+.bits-chapters { list-style: none; margin: 0 0 14px; padding: 0; display: grid; gap: 6px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); }
+.bits-chapters button { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 42px; padding: 7px 12px; border-radius: 10px; text-align: left; font-size: .88rem; }
+.bits-chapters time { color: var(--sa); font-weight: 700; font-variant-numeric: tabular-nums; }
 .bits-note { margin-top: 36px; font-size: .8rem; color: var(--muted); }

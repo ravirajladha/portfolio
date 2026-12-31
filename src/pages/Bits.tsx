@@ -1,4 +1,4 @@
-import { useEffect, useState, type CSSProperties, type SyntheticEvent } from 'react'
+import { useEffect, useRef, useState, type CSSProperties, type SyntheticEvent } from 'react'
 import { Link, useParams } from 'react-router'
 import subjects from '../content/bits.json'
 import NotFound from './NotFound'
@@ -7,8 +7,16 @@ import NotFound from './NotFound'
 // The videos and interactive pages live in public/bits-files (not in git). bits.json is written by
 // study-films/tools/web.py in the ai-ml repo.
 type Subject = (typeof subjects)[number]
+type Film = { video: string; poster: string; page: string; seconds: number }
+// a session has a one-minute recap and, once built, a full lesson with chapters and a solve page
+type Session = Film & {
+  n: number; id: string; title: string; topic: string; bg: string; ink: string; accent: string
+  lesson?: Film & { chapters: { title: string; at: number }[] }
+  solve?: string
+}
 
-const minutes = (s: Subject) => Math.round(s.sessions.reduce((n, x) => n + x.seconds, 0) / 60)
+const sessionsOf = (s: Subject) => s.sessions as unknown as Session[]
+const minutes = (s: Subject) => Math.round(sessionsOf(s).reduce((n, x) => n + (x.lesson ?? x).seconds, 0) / 60)
 const clock = (seconds: number) => `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`
 
 function Share({ path, title, label }: { path: string; title: string; label: string }) {
@@ -34,8 +42,8 @@ export function BitsHome() {
   return (
     <main className="bits">
       <header className="bits-head">
-        <h1>BITS MTech, one minute a session</h1>
-        <p>Every session explained with animation and voice. Watch on your phone, or open the interactive version to move the sliders and try the quiz.</p>
+        <h1>BITS MTech, session by session</h1>
+        <p>Each session explained with animation and voice, chapter by chapter, with a one-minute recap. Then solve the numericals step by step on your phone.</p>
         <Share path="/bits/" title="BITS MTech study videos" label="Share this whole folder" />
       </header>
       <ul className="bits-subjects">
@@ -60,6 +68,55 @@ function pauseOthers(e: SyntheticEvent<HTMLVideoElement>) {
   document.querySelectorAll<HTMLVideoElement>('.bits video').forEach(v => { if (v !== e.currentTarget) v.pause() })
 }
 
+function SessionCard({ s, x }: { s: Subject; x: Session }) {
+  const video = useRef<HTMLVideoElement>(null)
+  const [full, setFull] = useState(Boolean(x.lesson))
+  const film: Film = full && x.lesson ? x.lesson : x
+
+  // jumping to a chapter has to wait for the video's length to be known
+  function jump(at: number) {
+    const v = video.current
+    if (!v) return
+    const go = () => { v.currentTime = at; void v.play() }
+    if (v.readyState) go()
+    else {
+      v.addEventListener('loadedmetadata', go, { once: true })
+      v.load()
+    }
+    v.scrollIntoView({ behavior: 'smooth', block: 'nearest' })
+  }
+
+  return (
+    <article id={x.id} className="bits-session" style={{ '--sa': x.accent, '--sb': x.bg, '--si': x.ink } as CSSProperties}>
+      <video key={film.video} ref={video} controls playsInline preload="none" poster={film.poster} src={film.video} onPlay={pauseOthers} aria-label={`Session ${x.n}: ${x.title}`} />
+      <div>
+        {x.lesson && (
+          <div className="bits-switch" role="group" aria-label="Which video">
+            <button type="button" aria-pressed={full} onClick={() => setFull(true)}>Full lesson · {clock(x.lesson.seconds)}</button>
+            <button type="button" aria-pressed={!full} onClick={() => setFull(false)}>Quick recap · {clock(x.seconds)}</button>
+          </div>
+        )}
+        <p className="bits-num">Session {x.n}{x.lesson ? '' : ` · ${clock(x.seconds)}`}</p>
+        <h2>{x.title}</h2>
+        <p className="bits-topic">{x.topic}</p>
+        {full && x.lesson && (
+          <ol className="bits-chapters">
+            {x.lesson.chapters.map(c => (
+              <li key={c.title}><button type="button" onClick={() => jump(c.at)}><time>{clock(c.at)}</time>{c.title}</button></li>
+            ))}
+          </ol>
+        )}
+        <p className="bits-actions">
+          {x.solve && <a className="button primary" href={x.solve}>Solve numericals</a>}
+          <a className={x.solve ? 'button' : 'button primary'} href={film.page}>Interactive version</a>
+          <a className="button" href={film.video} download={`${s.slug}-${x.id}${full && x.lesson ? '-lesson' : ''}.mp4`}>Download</a>
+          <Share path={`/bits/${s.slug}/#${x.id}`} title={`${s.name}, session ${x.n}: ${x.title}`} label="Share" />
+        </p>
+      </div>
+    </article>
+  )
+}
+
 export function BitsSubject() {
   const { subject } = useParams()
   const s = subjects.find(x => x.slug === subject)
@@ -76,21 +133,7 @@ export function BitsSubject() {
           {s.sessions.map(x => <a key={x.id} href={`#${x.id}`} title={x.topic}>{x.n}</a>)}
         </nav>
       </header>
-      {s.sessions.map(x => (
-        <article key={x.id} id={x.id} className="bits-session" style={{ '--sa': x.accent, '--sb': x.bg, '--si': x.ink } as CSSProperties}>
-          <video controls playsInline preload="none" poster={x.poster} src={x.video} onPlay={pauseOthers} aria-label={`Session ${x.n}: ${x.title}`} />
-          <div>
-            <p className="bits-num">Session {x.n} · {clock(x.seconds)}</p>
-            <h2>{x.title}</h2>
-            <p className="bits-topic">{x.topic}</p>
-            <p className="bits-actions">
-              <a className="button primary" href={x.page}>Interactive version</a>
-              <a className="button" href={x.video} download={`${s.slug}-${x.id}.mp4`}>Download</a>
-              <Share path={`/bits/${s.slug}/#${x.id}`} title={`${s.name}, session ${x.n}: ${x.title}`} label="Share" />
-            </p>
-          </div>
-        </article>
-      ))}
+      {sessionsOf(s).map(x => <SessionCard key={x.id} s={s} x={x} />)}
       {note}
     </main>
   )

@@ -13,7 +13,7 @@ npm run build > /tmp/portfolio-build.log 2>&1 || { tail -30 /tmp/portfolio-build
 grep '^seo:' /tmp/portfolio-build.log
 if grep -q 'no PDF or share image' /tmp/portfolio-build.log; then echo "Some digests have no PDF. Stopping."; exit 1; fi
 
-tar -C dist -czf - . | ssh "$HOST" "mkdir -p $REMOTE && tar -xzf - -C $REMOTE"
+tar -C dist --exclude=./bits-files -czf - . | ssh "$HOST" "mkdir -p $REMOTE && tar -xzf - -C $REMOTE"
 KEEP="--filter='protect bits-files/***'"
 changes=$(ssh "$HOST" "sudo rsync -rcn --delete $KEEP --itemize-changes $REMOTE/ $LIVE/")
 gone=$(echo "$changes" | grep '^\*deleting' | grep -v ' assets/' || true)
