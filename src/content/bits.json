@@ -1000,5 +1000,1137 @@
         "solve": "/bits-files/api-driven/s08-solve.html"
       }
     ]
+  },
+  {
+    "slug": "nlp-applications",
+    "name": "NLP Applications",
+    "code": "AIMLCZG519",
+    "sessions": [
+      {
+        "n": 1,
+        "id": "s1",
+        "title": "Take the cheapest line that arrives on time",
+        "topic": "Introduction and NLP Applications",
+        "seconds": 82,
+        "video": "/bits-files/nlp-applications/s01.mp4",
+        "poster": "/bits-files/nlp-applications/s01.jpg",
+        "page": "/bits-files/nlp-applications/s01.html",
+        "bg": "#0b1630",
+        "ink": "#f2f6ff",
+        "accent": "#ffc53d",
+        "lesson": {
+          "video": "/bits-files/nlp-applications/s01-lesson.mp4",
+          "poster": "/bits-files/nlp-applications/s01-lesson.jpg",
+          "page": "/bits-files/nlp-applications/s01-lesson.html",
+          "seconds": 935,
+          "chapters": [
+            {
+              "title": "The big picture",
+              "at": 4
+            },
+            {
+              "title": "Basics from zero",
+              "at": 36
+            },
+            {
+              "title": "The lines on the map",
+              "at": 164
+            },
+            {
+              "title": "Easy to hard",
+              "at": 241
+            },
+            {
+              "title": "Start simple, then hybrid",
+              "at": 299
+            },
+            {
+              "title": "Cost and latency",
+              "at": 356
+            },
+            {
+              "title": "An LLM, or classic NLP?",
+              "at": 428
+            },
+            {
+              "title": "Five kinds of assistant",
+              "at": 482
+            },
+            {
+              "title": "What goes wrong",
+              "at": 520
+            },
+            {
+              "title": "Guardrails and people",
+              "at": 583
+            },
+            {
+              "title": "Accuracy arithmetic",
+              "at": 623
+            },
+            {
+              "title": "In production",
+              "at": 795
+            },
+            {
+              "title": "Recap",
+              "at": 912
+            }
+          ]
+        },
+        "solve": "/bits-files/nlp-applications/s01-solve.html"
+      },
+      {
+        "n": 2,
+        "id": "s2",
+        "title": "The wrong letter in the tray",
+        "topic": "Spell Check and Grammar Check",
+        "seconds": 60,
+        "video": "/bits-files/nlp-applications/s02.mp4",
+        "poster": "/bits-files/nlp-applications/s02.jpg",
+        "page": "/bits-files/nlp-applications/s02.html",
+        "bg": "#f3e9d5",
+        "ink": "#221c18",
+        "accent": "#bf3518",
+        "lesson": {
+          "video": "/bits-files/nlp-applications/s02-lesson.mp4",
+          "poster": "/bits-files/nlp-applications/s02-lesson.jpg",
+          "page": "/bits-files/nlp-applications/s02-lesson.html",
+          "seconds": 905,
+          "chapters": [
+            {
+              "title": "The big picture",
+              "at": 4
+            },
+            {
+              "title": "Basics from zero",
+              "at": 38
+            },
+            {
+              "title": "Kinds of errors",
+              "at": 124
+            },
+            {
+              "title": "Edit distance by hand",
+              "at": 173
+            },
+            {
+              "title": "Tries and sounds",
+              "at": 274
+            },
+            {
+              "title": "The noisy channel",
+              "at": 326
+            },
+            {
+              "title": "Context decides",
+              "at": 428
+            },
+            {
+              "title": "Real-word errors",
+              "at": 503
+            },
+            {
+              "title": "Learned and hybrid checkers",
+              "at": 540
+            },
+            {
+              "title": "Grammar checking",
+              "at": 591
+            },
+            {
+              "title": "Scoring a checker",
+              "at": 632
+            },
+            {
+              "title": "In production: a search box",
+              "at": 759
+            },
+            {
+              "title": "Recap",
+              "at": 883
+            }
+          ]
+        },
+        "solve": "/bits-files/nlp-applications/s02-solve.html"
+      },
+      {
+        "n": 3,
+        "id": "s3",
+        "title": "Fetch the page, then answer",
+        "topic": "RAG Applications",
+        "seconds": 72,
+        "video": "/bits-files/nlp-applications/s03.mp4",
+        "poster": "/bits-files/nlp-applications/s03.jpg",
+        "page": "/bits-files/nlp-applications/s03.html",
+        "bg": "#1b110a",
+        "ink": "#fbf0d9",
+        "accent": "#ffb84d",
+        "lesson": {
+          "video": "/bits-files/nlp-applications/s03-lesson.mp4",
+          "poster": "/bits-files/nlp-applications/s03-lesson.jpg",
+          "page": "/bits-files/nlp-applications/s03-lesson.html",
+          "seconds": 871,
+          "chapters": [
+            {
+              "title": "The big picture",
+              "at": 4
+            },
+            {
+              "title": "Basics from zero",
+              "at": 41
+            },
+            {
+              "title": "Why RAG",
+              "at": 141
+            },
+            {
+              "title": "The naive RAG pipeline",
+              "at": 177
+            },
+            {
+              "title": "Chunking",
+              "at": 240
+            },
+            {
+              "title": "Finding the right chunks",
+              "at": 293
+            },
+            {
+              "title": "Graph RAG",
+              "at": 400
+            },
+            {
+              "title": "Agentic RAG",
+              "at": 458
+            },
+            {
+              "title": "Pictures, tables and cases",
+              "at": 518
+            },
+            {
+              "title": "Choosing a RAG",
+              "at": 558
+            },
+            {
+              "title": "RAGAS: marking the system",
+              "at": 605
+            },
+            {
+              "title": "In production",
+              "at": 725
+            },
+            {
+              "title": "Recap",
+              "at": 843
+            }
+          ]
+        },
+        "solve": "/bits-files/nlp-applications/s03-solve.html"
+      },
+      {
+        "n": 4,
+        "id": "s4",
+        "title": "Put the right suspect first",
+        "topic": "Question Answering",
+        "seconds": 70,
+        "video": "/bits-files/nlp-applications/s04.mp4",
+        "poster": "/bits-files/nlp-applications/s04.jpg",
+        "page": "/bits-files/nlp-applications/s04.html",
+        "bg": "#ecd7b0",
+        "ink": "#2a1d14",
+        "accent": "#a3182b",
+        "lesson": {
+          "video": "/bits-files/nlp-applications/s04-lesson.mp4",
+          "poster": "/bits-files/nlp-applications/s04-lesson.jpg",
+          "page": "/bits-files/nlp-applications/s04-lesson.html",
+          "seconds": 929,
+          "chapters": [
+            {
+              "title": "The big picture",
+              "at": 4
+            },
+            {
+              "title": "Basics from zero",
+              "at": 30
+            },
+            {
+              "title": "One question, or a conversation?",
+              "at": 141
+            },
+            {
+              "title": "From rules to IBM Watson",
+              "at": 190
+            },
+            {
+              "title": "From a highlighter to agents",
+              "at": 259
+            },
+            {
+              "title": "Precision and recall at k",
+              "at": 330
+            },
+            {
+              "title": "MRR and Hits@k",
+              "at": 402
+            },
+            {
+              "title": "Average precision and MAP",
+              "at": 479
+            },
+            {
+              "title": "nDCG: pages with grades",
+              "at": 540
+            },
+            {
+              "title": "Marking the final answer",
+              "at": 660
+            },
+            {
+              "title": "RAGAS in one minute",
+              "at": 747
+            },
+            {
+              "title": "In production",
+              "at": 780
+            },
+            {
+              "title": "Recap",
+              "at": 892
+            }
+          ]
+        },
+        "solve": "/bits-files/nlp-applications/s04-solve.html"
+      },
+      {
+        "n": 5,
+        "id": "s5",
+        "title": "Whose turn is it, and what does it want?",
+        "topic": "Conversational AI Systems",
+        "seconds": 58,
+        "video": "/bits-files/nlp-applications/s05.mp4",
+        "poster": "/bits-files/nlp-applications/s05.jpg",
+        "page": "/bits-files/nlp-applications/s05.html",
+        "bg": "#20122c",
+        "ink": "#faf3fc",
+        "accent": "#ff9478",
+        "lesson": {
+          "video": "/bits-files/nlp-applications/s05-lesson.mp4",
+          "poster": "/bits-files/nlp-applications/s05-lesson.jpg",
+          "page": "/bits-files/nlp-applications/s05-lesson.html",
+          "seconds": 859,
+          "chapters": [
+            {
+              "title": "The big picture",
+              "at": 4
+            },
+            {
+              "title": "Basics from zero",
+              "at": 35
+            },
+            {
+              "title": "Dialogue acts",
+              "at": 140
+            },
+            {
+              "title": "Words that point",
+              "at": 222
+            },
+            {
+              "title": "Why dialogue is hard",
+              "at": 303
+            },
+            {
+              "title": "Understand, decide, reply",
+              "at": 347
+            },
+            {
+              "title": "The five approaches",
+              "at": 419
+            },
+            {
+              "title": "The tiered hybrid",
+              "at": 517
+            },
+            {
+              "title": "Memory",
+              "at": 561
+            },
+            {
+              "title": "Scoring: tags and slot errors",
+              "at": 582
+            },
+            {
+              "title": "Guardrails and ethics",
+              "at": 696
+            },
+            {
+              "title": "In production",
+              "at": 738
+            },
+            {
+              "title": "Recap",
+              "at": 837
+            }
+          ]
+        },
+        "solve": "/bits-files/nlp-applications/s05-solve.html"
+      },
+      {
+        "n": 6,
+        "id": "s6",
+        "title": "Sunny words, stormy meaning",
+        "topic": "Sentiment Analysis",
+        "seconds": 64,
+        "video": "/bits-files/nlp-applications/s06.mp4",
+        "poster": "/bits-files/nlp-applications/s06.jpg",
+        "page": "/bits-files/nlp-applications/s06.html",
+        "bg": "#e6f1f9",
+        "ink": "#14304a",
+        "accent": "#1f5fa8",
+        "lesson": {
+          "video": "/bits-files/nlp-applications/s06-lesson.mp4",
+          "poster": "/bits-files/nlp-applications/s06-lesson.jpg",
+          "page": "/bits-files/nlp-applications/s06-lesson.html",
+          "seconds": 912,
+          "chapters": [
+            {
+              "title": "The big picture",
+              "at": 4
+            },
+            {
+              "title": "Basics from zero",
+              "at": 47
+            },
+            {
+              "title": "Types and levels",
+              "at": 126
+            },
+            {
+              "title": "Scoring with a word list",
+              "at": 167
+            },
+            {
+              "title": "VADER and building a word list",
+              "at": 254
+            },
+            {
+              "title": "Naive Bayes by hand",
+              "at": 319
+            },
+            {
+              "title": "BERT and LLMs",
+              "at": 464
+            },
+            {
+              "title": "Aspect-based sentiment",
+              "at": 546
+            },
+            {
+              "title": "Sarcasm",
+              "at": 640
+            },
+            {
+              "title": "Measuring it",
+              "at": 677
+            },
+            {
+              "title": "In production",
+              "at": 783
+            },
+            {
+              "title": "Recap",
+              "at": 888
+            }
+          ]
+        },
+        "solve": "/bits-files/nlp-applications/s06-solve.html"
+      },
+      {
+        "n": 7,
+        "id": "s7",
+        "title": "Five tools, four lines, full marks",
+        "topic": "Revision: Evaluation Formulas and Exam Practice",
+        "seconds": 58,
+        "video": "/bits-files/nlp-applications/s07.mp4",
+        "poster": "/bits-files/nlp-applications/s07.jpg",
+        "page": "/bits-files/nlp-applications/s07.html",
+        "bg": "#f5efda",
+        "ink": "#1a2242",
+        "accent": "#21409a",
+        "lesson": {
+          "video": "/bits-files/nlp-applications/s07-lesson.mp4",
+          "poster": "/bits-files/nlp-applications/s07-lesson.jpg",
+          "page": "/bits-files/nlp-applications/s07-lesson.html",
+          "seconds": 963,
+          "chapters": [
+            {
+              "title": "The big picture",
+              "at": 4
+            },
+            {
+              "title": "Basics from zero",
+              "at": 39
+            },
+            {
+              "title": "Spelling: multiply and pick",
+              "at": 148
+            },
+            {
+              "title": "Precision, recall and F",
+              "at": 203
+            },
+            {
+              "title": "Ranked lists",
+              "at": 316
+            },
+            {
+              "title": "RAG: chunks and answers",
+              "at": 443
+            },
+            {
+              "title": "Matching a gold answer",
+              "at": 535
+            },
+            {
+              "title": "Conversation",
+              "at": 562
+            },
+            {
+              "title": "Sentiment",
+              "at": 614
+            },
+            {
+              "title": "Which method, and why?",
+              "at": 717
+            },
+            {
+              "title": "Writing the full-mark answer",
+              "at": 759
+            },
+            {
+              "title": "In production",
+              "at": 826
+            },
+            {
+              "title": "Recap",
+              "at": 936
+            }
+          ]
+        },
+        "solve": "/bits-files/nlp-applications/s07-solve.html"
+      }
+    ]
+  },
+  {
+    "slug": "llm-engineering",
+    "name": "LLMs for Generative AI",
+    "code": "AIMLCZG536",
+    "sessions": [
+      {
+        "n": 1,
+        "id": "s1",
+        "title": "From thread to cloth: how a model reads and writes",
+        "topic": "Introduction to LLMs",
+        "seconds": 84,
+        "video": "/bits-files/llm-engineering/s01.mp4",
+        "poster": "/bits-files/llm-engineering/s01.jpg",
+        "page": "/bits-files/llm-engineering/s01.html",
+        "bg": "#17181c",
+        "ink": "#f6efe6",
+        "accent": "#ff86b8",
+        "lesson": {
+          "video": "/bits-files/llm-engineering/s01-lesson.mp4",
+          "poster": "/bits-files/llm-engineering/s01-lesson.jpg",
+          "page": "/bits-files/llm-engineering/s01-lesson.html",
+          "seconds": 949,
+          "chapters": [
+            {
+              "title": "The big picture",
+              "at": 4
+            },
+            {
+              "title": "Basics from zero",
+              "at": 33
+            },
+            {
+              "title": "What a language model does",
+              "at": 136
+            },
+            {
+              "title": "From text to tokens",
+              "at": 264
+            },
+            {
+              "title": "BPE by hand",
+              "at": 316
+            },
+            {
+              "title": "Tokenizers in practice",
+              "at": 408
+            },
+            {
+              "title": "Embeddings",
+              "at": 447
+            },
+            {
+              "title": "Position",
+              "at": 512
+            },
+            {
+              "title": "Exam sum: BOS and positions",
+              "at": 571
+            },
+            {
+              "title": "The language model head",
+              "at": 626
+            },
+            {
+              "title": "Context length",
+              "at": 714
+            },
+            {
+              "title": "Three Transformer families",
+              "at": 737
+            },
+            {
+              "title": "In production",
+              "at": 817
+            },
+            {
+              "title": "Recap",
+              "at": 925
+            }
+          ]
+        },
+        "solve": "/bits-files/llm-engineering/s01-solve.html"
+      },
+      {
+        "n": 2,
+        "id": "s2",
+        "title": "One sail of compute: a bigger ship, or more sea?",
+        "topic": "LLM Training: Pre-training, Data, Scaling Laws and Domain Adaptation",
+        "seconds": 79,
+        "video": "/bits-files/llm-engineering/s02.mp4",
+        "poster": "/bits-files/llm-engineering/s02.jpg",
+        "page": "/bits-files/llm-engineering/s02.html",
+        "bg": "#06222f",
+        "ink": "#f1fbf8",
+        "accent": "#ff8436",
+        "lesson": {
+          "video": "/bits-files/llm-engineering/s02-lesson.mp4",
+          "poster": "/bits-files/llm-engineering/s02-lesson.jpg",
+          "page": "/bits-files/llm-engineering/s02-lesson.html",
+          "seconds": 957,
+          "chapters": [
+            {
+              "title": "The big picture",
+              "at": 4
+            },
+            {
+              "title": "Basics from zero",
+              "at": 36
+            },
+            {
+              "title": "Learning without labels",
+              "at": 123
+            },
+            {
+              "title": "One training step",
+              "at": 176
+            },
+            {
+              "title": "Loss and perplexity",
+              "at": 213
+            },
+            {
+              "title": "Cleaning the data",
+              "at": 313
+            },
+            {
+              "title": "Packing, mixing, annealing",
+              "at": 350
+            },
+            {
+              "title": "Scaling laws",
+              "at": 408
+            },
+            {
+              "title": "Chinchilla and the budget sum",
+              "at": 493
+            },
+            {
+              "title": "Scaling laws today",
+              "at": 596
+            },
+            {
+              "title": "Domain models and forgetting",
+              "at": 642
+            },
+            {
+              "title": "Real recipes",
+              "at": 748
+            },
+            {
+              "title": "In production",
+              "at": 820
+            },
+            {
+              "title": "Recap",
+              "at": 930
+            }
+          ]
+        },
+        "solve": "/bits-files/llm-engineering/s02-solve.html"
+      },
+      {
+        "n": 3,
+        "id": "s3",
+        "title": "Do not re-cut the suit, sew on a patch",
+        "topic": "LLM Fine-tuning: SFT, Instruction Fine-tuning, PEFT, Adapters, LoRA and QLoRA",
+        "seconds": 83,
+        "video": "/bits-files/llm-engineering/s03.mp4",
+        "poster": "/bits-files/llm-engineering/s03.jpg",
+        "page": "/bits-files/llm-engineering/s03.html",
+        "bg": "#16233f",
+        "ink": "#f4f1e6",
+        "accent": "#f6cf4a",
+        "lesson": {
+          "video": "/bits-files/llm-engineering/s03-lesson.mp4",
+          "poster": "/bits-files/llm-engineering/s03-lesson.jpg",
+          "page": "/bits-files/llm-engineering/s03-lesson.html",
+          "seconds": 987,
+          "chapters": [
+            {
+              "title": "The big picture",
+              "at": 4
+            },
+            {
+              "title": "Basics from zero",
+              "at": 39
+            },
+            {
+              "title": "From base model to assistant",
+              "at": 165
+            },
+            {
+              "title": "Catastrophic forgetting",
+              "at": 250
+            },
+            {
+              "title": "Building instruction data",
+              "at": 292
+            },
+            {
+              "title": "Full fine-tuning against PEFT",
+              "at": 391
+            },
+            {
+              "title": "Adapters",
+              "at": 448
+            },
+            {
+              "title": "LoRA: the idea",
+              "at": 485
+            },
+            {
+              "title": "LoRA: the counting",
+              "at": 573
+            },
+            {
+              "title": "QLoRA",
+              "at": 676
+            },
+            {
+              "title": "Merging models",
+              "at": 803
+            },
+            {
+              "title": "In production",
+              "at": 822
+            },
+            {
+              "title": "Recap",
+              "at": 953
+            }
+          ]
+        },
+        "solve": "/bits-files/llm-engineering/s03-solve.html"
+      },
+      {
+        "n": 4,
+        "id": "s4",
+        "title": "Same watch, better movement",
+        "topic": "LLM Architecture Advancements",
+        "seconds": 71,
+        "video": "/bits-files/llm-engineering/s04.mp4",
+        "poster": "/bits-files/llm-engineering/s04.jpg",
+        "page": "/bits-files/llm-engineering/s04.html",
+        "bg": "#14291f",
+        "ink": "#f6eed9",
+        "accent": "#e9bd5b",
+        "lesson": {
+          "video": "/bits-files/llm-engineering/s04-lesson.mp4",
+          "poster": "/bits-files/llm-engineering/s04-lesson.jpg",
+          "page": "/bits-files/llm-engineering/s04-lesson.html",
+          "seconds": 979,
+          "chapters": [
+            {
+              "title": "The big picture",
+              "at": 4
+            },
+            {
+              "title": "Basics from zero",
+              "at": 38
+            },
+            {
+              "title": "Attention by hand",
+              "at": 139
+            },
+            {
+              "title": "Many heads, then a desk",
+              "at": 247
+            },
+            {
+              "title": "LayerNorm or RMSNorm",
+              "at": 305
+            },
+            {
+              "title": "Post-Norm or Pre-Norm",
+              "at": 362
+            },
+            {
+              "title": "RoPE: position as a turn",
+              "at": 424
+            },
+            {
+              "title": "SiLU and SwiGLU",
+              "at": 516
+            },
+            {
+              "title": "Mixture of Experts",
+              "at": 596
+            },
+            {
+              "title": "The MoE sums",
+              "at": 676
+            },
+            {
+              "title": "Keeping experts busy",
+              "at": 785
+            },
+            {
+              "title": "In production",
+              "at": 849
+            },
+            {
+              "title": "Recap",
+              "at": 957
+            }
+          ]
+        },
+        "solve": "/bits-files/llm-engineering/s04-solve.html"
+      },
+      {
+        "n": 5,
+        "id": "s5",
+        "title": "Who chooses the next note?",
+        "topic": "LLM Inference Fundamentals: the Generation Loop and Decoding",
+        "seconds": 73,
+        "video": "/bits-files/llm-engineering/s05.mp4",
+        "poster": "/bits-files/llm-engineering/s05.jpg",
+        "page": "/bits-files/llm-engineering/s05.html",
+        "bg": "#1d1940",
+        "ink": "#f8f1e0",
+        "accent": "#f2bb4e",
+        "lesson": {
+          "video": "/bits-files/llm-engineering/s05-lesson.mp4",
+          "poster": "/bits-files/llm-engineering/s05-lesson.jpg",
+          "page": "/bits-files/llm-engineering/s05-lesson.html",
+          "seconds": 972,
+          "chapters": [
+            {
+              "title": "The big picture",
+              "at": 4
+            },
+            {
+              "title": "Basics from zero",
+              "at": 33
+            },
+            {
+              "title": "The generation loop",
+              "at": 162
+            },
+            {
+              "title": "What the model reads",
+              "at": 232
+            },
+            {
+              "title": "When does it stop?",
+              "at": 270
+            },
+            {
+              "title": "Greedy decoding",
+              "at": 353
+            },
+            {
+              "title": "Random sampling",
+              "at": 401
+            },
+            {
+              "title": "Top-k sampling",
+              "at": 445
+            },
+            {
+              "title": "Top-p sampling",
+              "at": 507
+            },
+            {
+              "title": "Sharp or flat?",
+              "at": 603
+            },
+            {
+              "title": "Temperature",
+              "at": 672
+            },
+            {
+              "title": "The knobs together",
+              "at": 780
+            },
+            {
+              "title": "In production",
+              "at": 818
+            },
+            {
+              "title": "Recap",
+              "at": 948
+            }
+          ]
+        },
+        "solve": "/bits-files/llm-engineering/s05-solve.html"
+      },
+      {
+        "n": 6,
+        "id": "s6",
+        "title": "One dish at a time, and the whole pantry every time",
+        "topic": "LLM Optimization I: KV Cache, Speculative Decoding and PagedAttention",
+        "seconds": 77,
+        "video": "/bits-files/llm-engineering/s06.mp4",
+        "poster": "/bits-files/llm-engineering/s06.jpg",
+        "page": "/bits-files/llm-engineering/s06.html",
+        "bg": "#1d2428",
+        "ink": "#f3f6f5",
+        "accent": "#ff9a4d",
+        "lesson": {
+          "video": "/bits-files/llm-engineering/s06-lesson.mp4",
+          "poster": "/bits-files/llm-engineering/s06-lesson.jpg",
+          "page": "/bits-files/llm-engineering/s06-lesson.html",
+          "seconds": 987,
+          "chapters": [
+            {
+              "title": "The big picture",
+              "at": 4
+            },
+            {
+              "title": "Basics from zero",
+              "at": 34
+            },
+            {
+              "title": "Prefill and decode",
+              "at": 166
+            },
+            {
+              "title": "The KV cache",
+              "at": 247
+            },
+            {
+              "title": "How much memory",
+              "at": 329
+            },
+            {
+              "title": "A KV cache by hand",
+              "at": 430
+            },
+            {
+              "title": "The memory wall",
+              "at": 492
+            },
+            {
+              "title": "Speculative decoding",
+              "at": 604
+            },
+            {
+              "title": "How long a draft?",
+              "at": 695
+            },
+            {
+              "title": "PagedAttention",
+              "at": 756
+            },
+            {
+              "title": "In production",
+              "at": 841
+            },
+            {
+              "title": "Recap",
+              "at": 965
+            }
+          ]
+        },
+        "solve": "/bits-files/llm-engineering/s06-solve.html"
+      },
+      {
+        "n": 7,
+        "id": "s7",
+        "title": "Stop driving to the far shelf",
+        "topic": "LLM Optimization II: FlashAttention, MQA, GQA, MLA and Quantization",
+        "seconds": 80,
+        "video": "/bits-files/llm-engineering/s07.mp4",
+        "poster": "/bits-files/llm-engineering/s07.jpg",
+        "page": "/bits-files/llm-engineering/s07.html",
+        "bg": "#eceae3",
+        "ink": "#1b2130",
+        "accent": "#1d47b5",
+        "lesson": {
+          "video": "/bits-files/llm-engineering/s07-lesson.mp4",
+          "poster": "/bits-files/llm-engineering/s07-lesson.jpg",
+          "page": "/bits-files/llm-engineering/s07-lesson.html",
+          "seconds": 971,
+          "chapters": [
+            {
+              "title": "The big picture",
+              "at": 4
+            },
+            {
+              "title": "Basics from zero",
+              "at": 38
+            },
+            {
+              "title": "Cost 1: the score table",
+              "at": 146
+            },
+            {
+              "title": "The forklift problem",
+              "at": 212
+            },
+            {
+              "title": "FlashAttention",
+              "at": 260
+            },
+            {
+              "title": "Using FlashAttention",
+              "at": 387
+            },
+            {
+              "title": "Cost 2: sharing the KV cache",
+              "at": 440
+            },
+            {
+              "title": "MLA: squeeze the cache",
+              "at": 536
+            },
+            {
+              "title": "Which fix for which problem",
+              "at": 614
+            },
+            {
+              "title": "Quantization by hand",
+              "at": 643
+            },
+            {
+              "title": "Faster, smaller models",
+              "at": 759
+            },
+            {
+              "title": "In production",
+              "at": 824
+            },
+            {
+              "title": "Recap",
+              "at": 944
+            }
+          ]
+        },
+        "solve": "/bits-files/llm-engineering/s07-solve.html"
+      },
+      {
+        "n": 8,
+        "id": "s8",
+        "title": "Eight stations must say go",
+        "topic": "Sample Q&A",
+        "seconds": 86,
+        "video": "/bits-files/llm-engineering/s08.mp4",
+        "poster": "/bits-files/llm-engineering/s08.jpg",
+        "page": "/bits-files/llm-engineering/s08.html",
+        "bg": "#07090b",
+        "ink": "#eff5ea",
+        "accent": "#ffb739",
+        "lesson": {
+          "video": "/bits-files/llm-engineering/s08-lesson.mp4",
+          "poster": "/bits-files/llm-engineering/s08-lesson.jpg",
+          "page": "/bits-files/llm-engineering/s08-lesson.html",
+          "seconds": 1002,
+          "chapters": [
+            {
+              "title": "The big picture",
+              "at": 4
+            },
+            {
+              "title": "Basics from zero",
+              "at": 35
+            },
+            {
+              "title": "How to write a full answer",
+              "at": 130
+            },
+            {
+              "title": "Question 1: the LM head",
+              "at": 177
+            },
+            {
+              "title": "Question 2: attention shapes",
+              "at": 267
+            },
+            {
+              "title": "Question 3: scaling laws",
+              "at": 365
+            },
+            {
+              "title": "Question 4: prefill and decode",
+              "at": 439
+            },
+            {
+              "title": "Question 5: fragmentation",
+              "at": 490
+            },
+            {
+              "title": "Question 6: top-k or top-p",
+              "at": 571
+            },
+            {
+              "title": "Question 7: the loop, the limits",
+              "at": 636
+            },
+            {
+              "title": "Question 8: the activation",
+              "at": 702
+            },
+            {
+              "title": "Also solved in class",
+              "at": 764
+            },
+            {
+              "title": "In production",
+              "at": 833
+            },
+            {
+              "title": "Recap",
+              "at": 974
+            }
+          ]
+        },
+        "solve": "/bits-files/llm-engineering/s08-solve.html"
+      }
+    ]
   }
 ]
