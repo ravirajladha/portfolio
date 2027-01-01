@@ -160,7 +160,7 @@ page('/bits/', {
 for (const s of bits) page(`/bits/${s.slug}/`, {
   title: `${s.name}: ${s.sessions.length} one-minute study videos`, image: s.sessions[0].poster, extra: hidden,
   description: s.sessions.map(x => x.topic).join(' · ').slice(0, 155),
-  body: `<main class="bits"><h1>${esc(s.name)}</h1><ol>${s.sessions.map(x => `<li><a href="${x.video}">${esc(x.title)}</a></li>`).join('')}</ol></main>`,
+  body: `<main class="bits"><h1>${esc(s.name)}</h1><ol>${s.sessions.map(x => `<li><a href="/bits/${s.slug}/#${x.id}">${esc(x.title)}</a></li>`).join('')}</ol></main>`,
 })
 
 const urls = [...['/', '/daily/', '/blog/', '/learn/', '/projects/', '/epoch/', '/formsdone/', '/lab/', '/dsa/'].map(path => ({ path })), ...pieces.map(p => ({ path: `/lab/${p.slug}/`, date: p.date })), ...days.map(d => ({ path: `/daily/${d.date}/`, date: d.date })), ...posts, ...tracks, ...tracks.flatMap(t => t.lessons)]

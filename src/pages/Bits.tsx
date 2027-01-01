@@ -5,7 +5,8 @@ import NotFound from './NotFound'
 
 // BITS MTech study videos: /bits is the whole folder, /bits/<subject> one course.
 // The videos and interactive pages live in public/bits-files (not in git). bits.json is written by
-// study-films/tools/web.py in the ai-ml repo.
+// study-films/tools/web.py in the ai-ml repo. Videos are for watching here, not for download: the player hides
+// its download option and nginx serves .mp4/.mp3 only to a player on this site (docs/bits-media.nginx.conf).
 type Subject = (typeof subjects)[number]
 type Film = { video: string; poster: string; page: string; seconds: number }
 // a session has a one-minute recap and, once built, a full lesson with chapters and a solve page
@@ -88,7 +89,7 @@ function SessionCard({ s, x }: { s: Subject; x: Session }) {
 
   return (
     <article id={x.id} className="bits-session" style={{ '--sa': x.accent, '--sb': x.bg, '--si': x.ink } as CSSProperties}>
-      <video key={film.video} ref={video} controls playsInline preload="none" poster={film.poster} src={film.video} onPlay={pauseOthers} aria-label={`Session ${x.n}: ${x.title}`} />
+      <video key={film.video} ref={video} controls controlsList="nodownload" onContextMenu={e => e.preventDefault()} playsInline preload="none" poster={film.poster} src={film.video} onPlay={pauseOthers} aria-label={`Session ${x.n}: ${x.title}`} />
       <div>
         {x.lesson && (
           <div className="bits-switch" role="group" aria-label="Which video">
@@ -109,7 +110,6 @@ function SessionCard({ s, x }: { s: Subject; x: Session }) {
         <p className="bits-actions">
           {x.solve && <a className="button primary" href={x.solve}>Solve numericals</a>}
           <a className={x.solve ? 'button' : 'button primary'} href={film.page}>Interactive version</a>
-          <a className="button" href={film.video} download={`${s.slug}-${x.id}${full && x.lesson ? '-lesson' : ''}.mp4`}>Download</a>
           <Share path={`/bits/${s.slug}/#${x.id}`} title={`${s.name}, session ${x.n}: ${x.title}`} label="Share" />
         </p>
       </div>
