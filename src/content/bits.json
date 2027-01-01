@@ -15,7 +15,56 @@
         "page": "/bits-files/edge-ml/s01.html",
         "bg": "#0a1024",
         "ink": "#f4f6ff",
-        "accent": "#ffd23f"
+        "accent": "#ffd23f",
+        "lesson": {
+          "video": "/bits-files/edge-ml/s01-lesson.mp4",
+          "poster": "/bits-files/edge-ml/s01-lesson.jpg",
+          "page": "/bits-files/edge-ml/s01-lesson.html",
+          "seconds": 405,
+          "chapters": [
+            {
+              "title": "The big picture",
+              "at": 4
+            },
+            {
+              "title": "The building blocks",
+              "at": 24
+            },
+            {
+              "title": "Pipeline and life cycle",
+              "at": 60
+            },
+            {
+              "title": "Six levels and BLERP",
+              "at": 105
+            },
+            {
+              "title": "Data per day and its cost",
+              "at": 169
+            },
+            {
+              "title": "Waiting: distance and delay",
+              "at": 215
+            },
+            {
+              "title": "Cloud, fog or edge",
+              "at": 276
+            },
+            {
+              "title": "The edge toolkit",
+              "at": 314
+            },
+            {
+              "title": "Past paper answers",
+              "at": 344
+            },
+            {
+              "title": "Recap",
+              "at": 395
+            }
+          ]
+        },
+        "solve": "/bits-files/edge-ml/s01-solve.html"
       },
       {
         "n": 2,
@@ -28,7 +77,56 @@
         "page": "/bits-files/edge-ml/s02.html",
         "bg": "#0a3670",
         "ink": "#f4fbff",
-        "accent": "#5fe3ff"
+        "accent": "#5fe3ff",
+        "lesson": {
+          "video": "/bits-files/edge-ml/s02-lesson.mp4",
+          "poster": "/bits-files/edge-ml/s02-lesson.jpg",
+          "page": "/bits-files/edge-ml/s02-lesson.html",
+          "seconds": 402,
+          "chapters": [
+            {
+              "title": "The big picture",
+              "at": 4
+            },
+            {
+              "title": "Edge, fog and cloud",
+              "at": 13
+            },
+            {
+              "title": "What edge AI is good at",
+              "at": 56
+            },
+            {
+              "title": "Products and domains",
+              "at": 108
+            },
+            {
+              "title": "Pipeline, chips and tools",
+              "at": 145
+            },
+            {
+              "title": "Sum 1: fleet data and cost",
+              "at": 197
+            },
+            {
+              "title": "Sum 2: will the link carry it?",
+              "at": 235
+            },
+            {
+              "title": "Framing the problem",
+              "at": 297
+            },
+            {
+              "title": "The past paper questions",
+              "at": 356
+            },
+            {
+              "title": "Recap",
+              "at": 392
+            }
+          ]
+        },
+        "solve": "/bits-files/edge-ml/s02-solve.html"
       },
       {
         "n": 3,
@@ -41,7 +139,56 @@
         "page": "/bits-files/edge-ml/s03.html",
         "bg": "#140a22",
         "ink": "#fdf4e3",
-        "accent": "#ffc94d"
+        "accent": "#ffc94d",
+        "lesson": {
+          "video": "/bits-files/edge-ml/s03-lesson.mp4",
+          "poster": "/bits-files/edge-ml/s03-lesson.jpg",
+          "page": "/bits-files/edge-ml/s03-lesson.html",
+          "seconds": 418,
+          "chapters": [
+            {
+              "title": "The big picture",
+              "at": 4
+            },
+            {
+              "title": "Inside an edge device",
+              "at": 21
+            },
+            {
+              "title": "Microcontrollers, DSP and SoC",
+              "at": 66
+            },
+            {
+              "title": "NPU, FPGA and ASIC",
+              "at": 108
+            },
+            {
+              "title": "Look-alike names and data",
+              "at": 131
+            },
+            {
+              "title": "Platforms and how to choose",
+              "at": 169
+            },
+            {
+              "title": "Why memory matters",
+              "at": 230
+            },
+            {
+              "title": "Size, fit and speed sums",
+              "at": 266
+            },
+            {
+              "title": "ASIC or ready-made: break-even",
+              "at": 351
+            },
+            {
+              "title": "Recap",
+              "at": 398
+            }
+          ]
+        },
+        "solve": "/bits-files/edge-ml/s03-solve.html"
       },
       {
         "n": 4,
@@ -54,7 +201,56 @@
         "page": "/bits-files/edge-ml/s04.html",
         "bg": "#fbefd6",
         "ink": "#2b1a10",
-        "accent": "#a83a18"
+        "accent": "#a83a18",
+        "lesson": {
+          "video": "/bits-files/edge-ml/s04-lesson.mp4",
+          "poster": "/bits-files/edge-ml/s04-lesson.jpg",
+          "page": "/bits-files/edge-ml/s04-lesson.html",
+          "seconds": 425,
+          "chapters": [
+            {
+              "title": "The big picture",
+              "at": 4
+            },
+            {
+              "title": "Hardware-software co-design",
+              "at": 13
+            },
+            {
+              "title": "No OS, RTOS or embedded Linux",
+              "at": 46
+            },
+            {
+              "title": "Dependencies and containers",
+              "at": 113
+            },
+            {
+              "title": "TinyML: how a model runs",
+              "at": 134
+            },
+            {
+              "title": "The three profiling metrics",
+              "at": 179
+            },
+            {
+              "title": "Will the model fit?",
+              "at": 240
+            },
+            {
+              "title": "Time, rate, energy, speed-up",
+              "at": 302
+            },
+            {
+              "title": "Chips, security and edge MLOps",
+              "at": 376
+            },
+            {
+              "title": "Recap",
+              "at": 415
+            }
+          ]
+        },
+        "solve": "/bits-files/edge-ml/s04-solve.html"
       },
       {
         "n": 5,
@@ -72,7 +268,7 @@
           "video": "/bits-files/edge-ml/s05-lesson.mp4",
           "poster": "/bits-files/edge-ml/s05-lesson.jpg",
           "page": "/bits-files/edge-ml/s05-lesson.html",
-          "seconds": 290,
+          "seconds": 390,
           "chapters": [
             {
               "title": "The big picture",
@@ -80,35 +276,39 @@
             },
             {
               "title": "Data and where it lives",
-              "at": 22
+              "at": 23
             },
             {
               "title": "Events and failures",
-              "at": 67
+              "at": 94
+            },
+            {
+              "title": "Feature stores and caching",
+              "at": 115
             },
             {
               "title": "Windows",
-              "at": 86
+              "at": 136
             },
             {
-              "title": "Step and overlap",
-              "at": 127
+              "title": "Data pipeline and drift",
+              "at": 212
             },
             {
-              "title": "Features and data saving",
-              "at": 160
+              "title": "Features on the device",
+              "at": 242
             },
             {
               "title": "Sensor fusion",
-              "at": 218
+              "at": 283
             },
             {
-              "title": "Drift",
-              "at": 250
+              "title": "The data sums",
+              "at": 328
             },
             {
               "title": "Recap",
-              "at": 271
+              "at": 372
             }
           ]
         },
@@ -125,7 +325,56 @@
         "page": "/bits-files/edge-ml/s06.html",
         "bg": "#f4e9ce",
         "ink": "#1b2b50",
-        "accent": "#b0302a"
+        "accent": "#b0302a",
+        "lesson": {
+          "video": "/bits-files/edge-ml/s06-lesson.mp4",
+          "poster": "/bits-files/edge-ml/s06-lesson.jpg",
+          "page": "/bits-files/edge-ml/s06-lesson.html",
+          "seconds": 406,
+          "chapters": [
+            {
+              "title": "The big picture",
+              "at": 4
+            },
+            {
+              "title": "The running edge system",
+              "at": 11
+            },
+            {
+              "title": "Databases and message queues",
+              "at": 50
+            },
+            {
+              "title": "MQTT and its delivery levels",
+              "at": 92
+            },
+            {
+              "title": "Kafka, REST and gRPC",
+              "at": 142
+            },
+            {
+              "title": "Edge analytics frameworks",
+              "at": 221
+            },
+            {
+              "title": "Use cases",
+              "at": 282
+            },
+            {
+              "title": "Data, bills and payback",
+              "at": 333
+            },
+            {
+              "title": "Past paper: the fleet",
+              "at": 375
+            },
+            {
+              "title": "Recap",
+              "at": 396
+            }
+          ]
+        },
+        "solve": "/bits-files/edge-ml/s06-solve.html"
       },
       {
         "n": 7,
@@ -138,7 +387,56 @@
         "page": "/bits-files/edge-ml/s07.html",
         "bg": "#f4efe2",
         "ink": "#1c2260",
-        "accent": "#2450d8"
+        "accent": "#2450d8",
+        "lesson": {
+          "video": "/bits-files/edge-ml/s07-lesson.mp4",
+          "poster": "/bits-files/edge-ml/s07-lesson.jpg",
+          "page": "/bits-files/edge-ml/s07-lesson.html",
+          "seconds": 427,
+          "chapters": [
+            {
+              "title": "The big picture",
+              "at": 4
+            },
+            {
+              "title": "The model life cycle",
+              "at": 23
+            },
+            {
+              "title": "Shrinking the model",
+              "at": 57
+            },
+            {
+              "title": "Teacher and student",
+              "at": 130
+            },
+            {
+              "title": "Where training happens",
+              "at": 193
+            },
+            {
+              "title": "Federated learning",
+              "at": 217
+            },
+            {
+              "title": "Updates over the air",
+              "at": 256
+            },
+            {
+              "title": "Frameworks and runtimes",
+              "at": 265
+            },
+            {
+              "title": "Battery and energy",
+              "at": 340
+            },
+            {
+              "title": "Recap",
+              "at": 416
+            }
+          ]
+        },
+        "solve": "/bits-files/edge-ml/s07-solve.html"
       },
       {
         "n": 8,
@@ -151,7 +449,56 @@
         "page": "/bits-files/edge-ml/s08.html",
         "bg": "#ffe3cc",
         "ink": "#0d3138",
-        "accent": "#0f6b73"
+        "accent": "#0f6b73",
+        "lesson": {
+          "video": "/bits-files/edge-ml/s08-lesson.mp4",
+          "poster": "/bits-files/edge-ml/s08-lesson.jpg",
+          "page": "/bits-files/edge-ml/s08-lesson.html",
+          "seconds": 414,
+          "chapters": [
+            {
+              "title": "The big picture",
+              "at": 4
+            },
+            {
+              "title": "Containers",
+              "at": 24
+            },
+            {
+              "title": "Docker, Podman and Dockerfile",
+              "at": 55
+            },
+            {
+              "title": "Microservices",
+              "at": 85
+            },
+            {
+              "title": "Orchestration platforms",
+              "at": 108
+            },
+            {
+              "title": "MLOps and drift",
+              "at": 187
+            },
+            {
+              "title": "Monitoring and CI/CD",
+              "at": 218
+            },
+            {
+              "title": "Releases and rollback",
+              "at": 252
+            },
+            {
+              "title": "Sums from class and webinar",
+              "at": 322
+            },
+            {
+              "title": "Recap",
+              "at": 399
+            }
+          ]
+        },
+        "solve": "/bits-files/edge-ml/s08-solve.html"
       }
     ]
   },
@@ -171,7 +518,56 @@
         "page": "/bits-files/api-driven/s01.html",
         "bg": "#fff3da",
         "ink": "#2c1a17",
-        "accent": "#c4122f"
+        "accent": "#c4122f",
+        "lesson": {
+          "video": "/bits-files/api-driven/s01-lesson.mp4",
+          "poster": "/bits-files/api-driven/s01-lesson.jpg",
+          "page": "/bits-files/api-driven/s01-lesson.html",
+          "seconds": 436,
+          "chapters": [
+            {
+              "title": "The big picture",
+              "at": 4
+            },
+            {
+              "title": "Synchronous or asynchronous",
+              "at": 43
+            },
+            {
+              "title": "HTTP APIs",
+              "at": 98
+            },
+            {
+              "title": "OpenAPI and the workflow",
+              "at": 144
+            },
+            {
+              "title": "REST: resources and addresses",
+              "at": 176
+            },
+            {
+              "title": "GraphQL",
+              "at": 215
+            },
+            {
+              "title": "gRPC and the proto file",
+              "at": 267
+            },
+            {
+              "title": "Choosing a style",
+              "at": 326
+            },
+            {
+              "title": "API versioning",
+              "at": 381
+            },
+            {
+              "title": "Recap",
+              "at": 422
+            }
+          ]
+        },
+        "solve": "/bits-files/api-driven/s01-solve.html"
       },
       {
         "n": 2,
@@ -184,7 +580,56 @@
         "page": "/bits-files/api-driven/s02.html",
         "bg": "#17123a",
         "ink": "#fff4e2",
-        "accent": "#ffc56b"
+        "accent": "#ffc56b",
+        "lesson": {
+          "video": "/bits-files/api-driven/s02-lesson.mp4",
+          "poster": "/bits-files/api-driven/s02-lesson.jpg",
+          "page": "/bits-files/api-driven/s02-lesson.html",
+          "seconds": 452,
+          "chapters": [
+            {
+              "title": "The big picture",
+              "at": 4
+            },
+            {
+              "title": "What modern apps need",
+              "at": 12
+            },
+            {
+              "title": "The four shifts",
+              "at": 64
+            },
+            {
+              "title": "Enabled, based, native",
+              "at": 118
+            },
+            {
+              "title": "Real systems and CNCF",
+              "at": 186
+            },
+            {
+              "title": "Monolith, services, gateway",
+              "at": 265
+            },
+            {
+              "title": "Pipelines and choosing",
+              "at": 328
+            },
+            {
+              "title": "Scaling and state",
+              "at": 364
+            },
+            {
+              "title": "Serverless, first look",
+              "at": 415
+            },
+            {
+              "title": "Recap",
+              "at": 441
+            }
+          ]
+        },
+        "solve": "/bits-files/api-driven/s02-solve.html"
       },
       {
         "n": 3,
@@ -197,7 +642,52 @@
         "page": "/bits-files/api-driven/s03.html",
         "bg": "#15171b",
         "ink": "#f2f5f9",
-        "accent": "#ffd21f"
+        "accent": "#ffd21f",
+        "lesson": {
+          "video": "/bits-files/api-driven/s03-lesson.mp4",
+          "poster": "/bits-files/api-driven/s03-lesson.jpg",
+          "page": "/bits-files/api-driven/s03-lesson.html",
+          "seconds": 431,
+          "chapters": [
+            {
+              "title": "The big picture",
+              "at": 4
+            },
+            {
+              "title": "Microservices and the gateway",
+              "at": 23
+            },
+            {
+              "title": "Calls that wait and fail",
+              "at": 86
+            },
+            {
+              "title": "CI/CD: one pipeline or many",
+              "at": 128
+            },
+            {
+              "title": "Serverless",
+              "at": 176
+            },
+            {
+              "title": "DevOps, CI/CD and teams",
+              "at": 242
+            },
+            {
+              "title": "GitOps",
+              "at": 314
+            },
+            {
+              "title": "Containers, Docker, Kubernetes",
+              "at": 339
+            },
+            {
+              "title": "Recap",
+              "at": 420
+            }
+          ]
+        },
+        "solve": "/bits-files/api-driven/s03-solve.html"
       },
       {
         "n": 4,
@@ -210,7 +700,56 @@
         "page": "/bits-files/api-driven/s04.html",
         "bg": "#f3e5c3",
         "ink": "#3a2414",
-        "accent": "#9a4310"
+        "accent": "#9a4310",
+        "lesson": {
+          "video": "/bits-files/api-driven/s04-lesson.mp4",
+          "poster": "/bits-files/api-driven/s04-lesson.jpg",
+          "page": "/bits-files/api-driven/s04-lesson.html",
+          "seconds": 435,
+          "chapters": [
+            {
+              "title": "The big picture",
+              "at": 4
+            },
+            {
+              "title": "Big data and the five Vs",
+              "at": 12
+            },
+            {
+              "title": "What data science is",
+              "at": 55
+            },
+            {
+              "title": "Roles: who does what",
+              "at": 101
+            },
+            {
+              "title": "Process models",
+              "at": 166
+            },
+            {
+              "title": "Nine stages: the surgery case",
+              "at": 222
+            },
+            {
+              "title": "Preparing the data",
+              "at": 284
+            },
+            {
+              "title": "A life cycle on your data",
+              "at": 366
+            },
+            {
+              "title": "Fit, good systems and DataOps",
+              "at": 389
+            },
+            {
+              "title": "Recap",
+              "at": 426
+            }
+          ]
+        },
+        "solve": "/bits-files/api-driven/s04-solve.html"
       },
       {
         "n": 5,
@@ -223,7 +762,56 @@
         "page": "/bits-files/api-driven/s05.html",
         "bg": "#17191e",
         "ink": "#f6f3e9",
-        "accent": "#ffcc00"
+        "accent": "#ffcc00",
+        "lesson": {
+          "video": "/bits-files/api-driven/s05-lesson.mp4",
+          "poster": "/bits-files/api-driven/s05-lesson.jpg",
+          "page": "/bits-files/api-driven/s05-lesson.html",
+          "seconds": 455,
+          "chapters": [
+            {
+              "title": "The big picture",
+              "at": 4
+            },
+            {
+              "title": "Why DataOps, and definitions",
+              "at": 28
+            },
+            {
+              "title": "Principles, cycle, architecture",
+              "at": 84
+            },
+            {
+              "title": "Five checks and real success",
+              "at": 122
+            },
+            {
+              "title": "Monitor, reproduce, govern",
+              "at": 171
+            },
+            {
+              "title": "Prefect and its words",
+              "at": 211
+            },
+            {
+              "title": "Safe recovery of tasks",
+              "at": 264
+            },
+            {
+              "title": "CI/CD with GitHub Actions",
+              "at": 309
+            },
+            {
+              "title": "Past paper answers",
+              "at": 352
+            },
+            {
+              "title": "Recap",
+              "at": 442
+            }
+          ]
+        },
+        "solve": "/bits-files/api-driven/s05-solve.html"
       },
       {
         "n": 6,
@@ -236,7 +824,56 @@
         "page": "/bits-files/api-driven/s06.html",
         "bg": "#06272e",
         "ink": "#eef8f5",
-        "accent": "#4fdbd0"
+        "accent": "#4fdbd0",
+        "lesson": {
+          "video": "/bits-files/api-driven/s06-lesson.mp4",
+          "poster": "/bits-files/api-driven/s06-lesson.jpg",
+          "page": "/bits-files/api-driven/s06-lesson.html",
+          "seconds": 433,
+          "chapters": [
+            {
+              "title": "The big picture",
+              "at": 4
+            },
+            {
+              "title": "Workflows and data contracts",
+              "at": 20
+            },
+            {
+              "title": "Batch, checkpoint and backfill",
+              "at": 70
+            },
+            {
+              "title": "Safe reruns and retries",
+              "at": 119
+            },
+            {
+              "title": "Incidents and service levels",
+              "at": 175
+            },
+            {
+              "title": "Lineage and safe releases",
+              "at": 236
+            },
+            {
+              "title": "Run it well",
+              "at": 281
+            },
+            {
+              "title": "Disaster, layers and drift",
+              "at": 332
+            },
+            {
+              "title": "The exam design question",
+              "at": 384
+            },
+            {
+              "title": "Recap",
+              "at": 422
+            }
+          ]
+        },
+        "solve": "/bits-files/api-driven/s06-solve.html"
       },
       {
         "n": 7,
@@ -249,7 +886,56 @@
         "page": "/bits-files/api-driven/s07.html",
         "bg": "#2e3f4a",
         "ink": "#f6f3e8",
-        "accent": "#ffe39a"
+        "accent": "#ffe39a",
+        "lesson": {
+          "video": "/bits-files/api-driven/s07-lesson.mp4",
+          "poster": "/bits-files/api-driven/s07-lesson.jpg",
+          "page": "/bits-files/api-driven/s07-lesson.html",
+          "seconds": 427,
+          "chapters": [
+            {
+              "title": "The big picture",
+              "at": 4
+            },
+            {
+              "title": "The ML life cycle",
+              "at": 24
+            },
+            {
+              "title": "Five stages of a model",
+              "at": 105
+            },
+            {
+              "title": "Underfitting and overfitting",
+              "at": 128
+            },
+            {
+              "title": "Metrics: how good is it?",
+              "at": 161
+            },
+            {
+              "title": "MLOps and its neighbours",
+              "at": 253
+            },
+            {
+              "title": "Monitoring, drift, retraining",
+              "at": 307
+            },
+            {
+              "title": "MLflow, Prefect, SageMaker",
+              "at": 341
+            },
+            {
+              "title": "SEMMA and three generations",
+              "at": 389
+            },
+            {
+              "title": "Recap",
+              "at": 416
+            }
+          ]
+        },
+        "solve": "/bits-files/api-driven/s07-solve.html"
       },
       {
         "n": 8,
@@ -262,7 +948,56 @@
         "page": "/bits-files/api-driven/s08.html",
         "bg": "#05030a",
         "ink": "#f7f1ff",
-        "accent": "#ff3bd4"
+        "accent": "#ff3bd4",
+        "lesson": {
+          "video": "/bits-files/api-driven/s08-lesson.mp4",
+          "poster": "/bits-files/api-driven/s08-lesson.jpg",
+          "page": "/bits-files/api-driven/s08-lesson.html",
+          "seconds": 425,
+          "chapters": [
+            {
+              "title": "The big picture",
+              "at": 4
+            },
+            {
+              "title": "AI, ML and generative AI",
+              "at": 19
+            },
+            {
+              "title": "Three generations of ML",
+              "at": 46
+            },
+            {
+              "title": "Pre-trained or fine-tuned",
+              "at": 72
+            },
+            {
+              "title": "Cognitive services",
+              "at": 114
+            },
+            {
+              "title": "Hugging Face",
+              "at": 153
+            },
+            {
+              "title": "Language: NLP",
+              "at": 209
+            },
+            {
+              "title": "Vision and speech",
+              "at": 318
+            },
+            {
+              "title": "Sophia and the claim flow",
+              "at": 356
+            },
+            {
+              "title": "Recap",
+              "at": 402
+            }
+          ]
+        },
+        "solve": "/bits-files/api-driven/s08-solve.html"
       }
     ]
   }
